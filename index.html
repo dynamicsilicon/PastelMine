@@ -111,6 +111,18 @@ body.mobile #toast{bottom:110px}
 .slot b{color:var(--ink)}
 .bk small{display:block;color:var(--soft);font-weight:600}
 .bk.dim{opacity:.5;pointer-events:none}
+.bk.en{background:color-mix(in srgb,var(--ec) 15%,var(--w));border-color:color-mix(in srgb,var(--ec) 50%,var(--line))}
+.bk.en:hover{border-color:var(--coral)}
+.bk.en.sel{background:color-mix(in srgb,var(--ec) 27%,var(--w));border-color:var(--coral)}
+.slot.full.en{background:color-mix(in srgb,var(--ec) 15%,var(--w));border-color:color-mix(in srgb,var(--ec) 60%,var(--line))}
+.bk .star{flex:none;margin-left:auto;padding:0 0 0 4px;border:0;background:none;box-shadow:none;font-size:17px;line-height:1;color:#c9c2da;cursor:pointer;min-width:0;height:auto}
+.bk .star:hover{color:#f2b632}
+.bk .star.on{color:#f2b632}
+.bkf{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.bkfb{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;border-radius:9px;padding:3px 8px;border:2px solid var(--line);background:var(--w);color:var(--ink);cursor:pointer;min-width:0;height:auto;box-shadow:none}
+.bkfb i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.bkfb small{font-weight:600;color:var(--soft)}
+.bkfb.on{border-color:var(--coral);background:var(--tint)}
 .empty{color:var(--soft);font-size:13px}
 .stage{position:relative;border-radius:16px;background:linear-gradient(160deg,var(--st1),var(--st2));border:2px solid var(--line);padding:12px;margin:8px 0 14px;text-align:center;min-height:130px;overflow:hidden}
 .stage svg{margin:0 auto}
@@ -197,6 +209,19 @@ button.warn:hover:not(:disabled){background:#f58f8f;border-color:#e07f7f}
 .cpb.has{background:var(--tint);border-color:var(--coral)}
 #vol{width:130px;accent-color:var(--coral);cursor:pointer}
 #bag .empty{cursor:default}
+.gemgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:10px 0}
+.gcard{border:2px solid var(--line);border-radius:14px;background:var(--w);padding:10px;display:flex;flex-direction:column;gap:7px}
+.gcard.unk{opacity:.55;align-items:center;justify-content:center;min-height:120px;text-align:center}
+.gcard .gh{display:flex;gap:10px;align-items:center}
+.gcard canvas{width:64px;height:64px;flex:none;border-radius:10px;border:2px solid var(--line);image-rendering:auto}
+.gcard .gn{font-weight:900;font-size:15px;line-height:1.15}
+.gcard .gr{display:inline-block;font-size:10.5px;font-weight:800;border-radius:8px;padding:1px 7px;margin-top:3px;background:var(--tint);color:var(--soft)}
+.gcard .gd{font-size:12px;line-height:1.35;color:var(--soft);font-weight:600;margin:0}
+.gcard .gs{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px;align-items:baseline}
+.gcard .gs i{font-style:normal;font-weight:800;color:var(--soft)}
+.gcard .gs span{font-weight:700;line-height:1.25}
+.gcard .gs small{color:var(--soft);font-weight:600}
+.gcard .qm0{font-size:34px;font-weight:900;color:var(--soft)}
 .invgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
 .icard{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:var(--w)}
 .icard.pl{cursor:pointer}.icard.pl:hover{border-color:var(--coral)}
@@ -258,12 +283,42 @@ button.warn:hover:not(:disabled){background:#f58f8f;border-color:#e07f7f}
 .fpanel .bigsell:hover:not(:disabled){background:linear-gradient(180deg,#ffc5e6,#f98ac4);border-color:#e3569e}
 .fpanel .bigsell:active:not(:disabled){box-shadow:0 1px 0 #e3569e}
 .fpanel .bigsell:disabled{background:#d8d3de;border-color:#c3bccb;box-shadow:0 5px 0 #c3bccb}
+#bag{max-height:calc(100vh - 62px - clamp(120px,24vh,200px) - 34px)}
+#stab{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:170px;z-index:4;cursor:pointer;display:none;text-align:center;paint-order:stroke fill;-webkit-text-stroke:3.5px var(--bg);white-space:nowrap}
+#stab .stt{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+#stab .sth{display:flex;justify-content:center;align-items:baseline;gap:8px;font-size:13px;margin-top:1px}
+#stab .sth b{font-weight:800}
+#stab .sth small{color:var(--soft);font-weight:700;font-size:10px}
+#stab .stbar{height:6px;border-radius:4px;background:rgba(255,255,255,.65);border:1.5px solid var(--soft);margin-top:4px;overflow:hidden;box-shadow:0 0 6px var(--bg)}
+body.night #stab .stbar{background:rgba(0,0,0,.35)}
+#stab .stbar i{display:block;height:100%;width:0;border-radius:3px;background:#7fcf9c;transition:width .4s,background .4s}
+#dgauge{position:fixed;left:12px;bottom:12px;width:116px;height:clamp(120px,24vh,200px);pointer-events:none;z-index:4}
+#dgc{width:116px;height:100%;display:block}
+body.mobile #dgauge{bottom:108px;height:clamp(110px,20vh,170px)}
+body.mobile #bag{max-height:calc(100vh - 62px - clamp(110px,20vh,170px) - 130px)}
+@media (max-width:620px){#stab{top:62px;left:178px;transform:none;width:140px;text-align:left}#stab .sth{justify-content:flex-start}}
+#loading{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:var(--veil);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#loading.on{display:flex}
+#loading .lbox{background:var(--box);border:2px solid var(--line);border-radius:18px;padding:22px 30px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 12px 34px rgba(60,40,90,.25)}
+#loading .spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--coral);animation:lspin .8s linear infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}
+#loading small{color:var(--soft);font-weight:700;font-size:12px}
+#gains{position:fixed;left:0;top:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;will-change:transform}
+.gain{display:flex;align-items:center;gap:5px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1px 10px 1px 5px;font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(120,100,140,.14);transition:opacity .3s,transform .3s}
+.gain .ico{width:20px;height:20px}
+.gain.out{opacity:0;transform:translateY(-8px)}
+.gain.lucky{border-color:#f5d878}
+@keyframes gpop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.gain.pulse{animation:gpop .18s ease-out}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
-<div id="stats" class="card"><span><b id="coins">$0.00</b></span><span id="gpS" class="gp"><i id="gpI"></i><b id="gp">0</b><small id="gprate"></small></span><span>↓ <b id="depth">0</b> m</span></div>
+<div id="stats" class="card"><span><b id="coins">$0.00</b></span><span id="gpS" class="gp"><i id="gpI"></i><b id="gp">0</b><small id="gprate"></small></span></div>
+<div id="stab" data-m="stab" title="Mine stability"><div class="stt">Mine stability</div><div class="sth"><b id="stN">Stable</b><small id="stC">0 / 10,000</small></div><div class="stbar"><i id="stF"></i></div></div>
+<div id="dgauge"><canvas id="dgc"></canvas></div>
+<div id="loading"><div class="lbox"><div class="spin"></div><b id="ldT">Loading…</b><small id="ldS"></small></div></div>
 <div id="bag" class="card" data-m="inv" title="Open inventory (B)"></div>
 <div id="menu" class="card"><span id="saveState"></span><button data-m="settings" title="Settings">⚙ Settings</button></div>
 <div id="side" class="card">
@@ -289,7 +344,7 @@ button.warn:hover:not(:disabled){background:#f58f8f;border-color:#e07f7f}
 
 /* ---------- constants ---------- */
 const W = 240, H = 3500, SURF = 32, SHOPX = 120, ENX = 108, FACX = 132;
-const T = { AIR:0, GRASS:1, DIRT:2, STONE:3, COAL:4, COPPER:5, IRON:6, GOLD:7, GEM:8, BED:9, SAPPHIRE:10, EMERALD:11, OPAL:12, AMETHYST:13, JADE:14, TOPAZ:15, DIAMOND:16, MOONSTONE:17, GARNET:18, CHEST:19, IOLITE:20, KUNZITE:21, CHEST2:22, CHEST3:23, CHEST4:24, ANDALUSITE:25, DIOPSIDE:26, RHODOLITE:27, CAMBOLITE:28, AZURITE:29, CHEST5:30, ACHROITE:31, CHRYSOBERYL:32, BLACKZIRCONIA:33, DIASPORE:34, ALEXANDRITE:35, RICHTERITE:36, SODALITE:37, SPHALERITE:38 };
+const T = { AIR:0, GRASS:1, DIRT:2, STONE:3, COAL:4, COPPER:5, IRON:6, GOLD:7, GEM:8, BED:9, SAPPHIRE:10, EMERALD:11, OPAL:12, AMETHYST:13, JADE:14, TOPAZ:15, DIAMOND:16, MOONSTONE:17, GARNET:18, CHEST:19, IOLITE:20, KUNZITE:21, CHEST2:22, CHEST3:23, CHEST4:24, ANDALUSITE:25, DIOPSIDE:26, RHODOLITE:27, CAMBOLITE:28, AZURITE:29, CHEST5:30, ACHROITE:31, CHRYSOBERYL:32, BLACKZIRCONIA:33, DIASPORE:34, ALEXANDRITE:35, RICHTERITE:36, SODALITE:37, SPHALERITE:38, ADULARIA:39, BLOODDIAMOND:40 };
 const INFO = [
   null,
   { n:'Grass',   c:'#bfe3c6', h:.3 },
@@ -327,6 +382,8 @@ INFO[35] = { n:'Alexandrite', c:SC, o:'#ff1f3d', lt:'#ff9a9a', dk:'#a50024', s:'
 INFO[36] = { n:'Richterite',  c:SC, o:'#ff8a1a', lt:'#ffd08a', dk:'#b84a00', s:'rough', tier:2, h:21.5, glow:'#ff9a2a', big:1.5, grad:['#ffe0a8', '#ff8a1a', '#c25200'], line:'#ffb866', gx:'patch', blk:['#ff9a3a', '#ffffff'], far:'#ffc890' };
 INFO[37] = { n:'Sodalite',    c:SC, o:'#1d3a9e', lt:'#6f8cf0', dk:'#07123f', s:'nearcirc', tier:2, h:23, glow:'#2f55d8', big:1.5, line:'#8fa8ff', gx:'scratch', blk:['#a9bbea', '#5e78c6'], bx:'streak', far:'#7f96d8' };
 INFO[38] = { n:'Sphalerite',  c:SC, o:'#ff5a1a', lt:'#ffb070', dk:'#a82000', s:'dodec', tier:2, h:24.5, glow:'#ff6a2a', big:1.5, grad:['#ffc08a', '#ff5a1a', '#b02300'], line:'#ffd0a8', gx:'gleam', gn:12, blk:['#ffe0c6', '#f3a468'], bx:'crys', far:'#f5b684' };
+INFO[39] = { n:'Adularia',    c:SC, o:'#eaf3ff', lt:'#ffffff', dk:'#3f82f0', s:'circle', tier:2, h:26, glow:'#cfe4ff', big:1.5, grad:['#ffffff', '#eef4ff', '#3f82f0'], line:'#b9d4ff', gx:'fog', blk:['#ffffff', '#a9c6f2'], bx:'pearl', far:'#d3e4fa' };
+INFO[40] = { n:'Blood Diamond', c:SC, o:'#8a0610', lt:'#ff5a4a', dk:'#2a0004', s:'diamond', tier:2, h:27.5, glow:'#ff2418', big:1.5, line:'#ff9a86', gx:'gleam', gn:6, blk:['#8c3a46', '#38090f'], far:'#7a2530' };
 INFO[21] = { n:'Kunzite',   c:SC, o:'#ffd0e6', lt:'#ffffff', dk:'#f2a3cd', s:'ovoct',   tier:2, h:8.6, glow:'#ffd9ec', pearl:'pink' };
 INFO[19] = { n:'Old Chest',      c:SC, h:1.2, chest:true, ck:0, cc:'#c98f5a', cb:'#d9a066', cl:'#c0824a', cs:'#8a5a30', cm:'#f5d878' };
 INFO[22] = { n:'Lucky Chest',    c:SC, h:1.8, chest:true, ck:1, cc:'#7fcf9c', cb:'#a4e0b8', cl:'#7fcf9c', cs:'#3f8f61', cm:'#fff3b0' };
@@ -354,7 +411,7 @@ function pickBook(ck, d) {
   for (let k = 0; k < 5; k++) { r -= w[k]; if (r < 0) return k; }
   return 0;
 }
-const ORES = [4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38];
+const ORES = [4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40];
 const isOre = t => ORES.indexOf(t) >= 0;
 const COST_PICK = [50, 160, 400, 1000, 2400, 4800, 10000, 22000, 44000, 88000].map(d => d * 100);   // cents, Lv2 to Lv11. all upgrade prices are double what they used to be
 const PICK_GP = [0, 0, 0, 1500, 3000, 6000, 12000, 24000, 48000, 96000];                        // Gem Power on top of the money, from Lv5 onward
@@ -367,7 +424,7 @@ const COST_LAMP = [60, 200, 600, 1600].map(d => d * 100);
 const PRICE = { 2: 2, 3: 5, 4: 200, 5: 500, 6: 1000, 7: 2500, 8: 3000,
   10: 5000, 11: 8000, 12: 12500, 13: 13750, 14: 15000, 15: 22500, 16: 37500, 17: 62500, 18: 112500, 20: 187500, 21: 300000,
   25: 300000, 26: 430000, 27: 630000, 28: 920000, 29: 1350000, 31: 1850000, 32: 2500000, 33: 3350000, 34: 4500000,
-  35: 6000000, 36: 8000000, 37: 10800000, 38: 14500000 };   // sell price per block, in cents
+  35: 6000000, 36: 8000000, 37: 10800000, 38: 14500000, 39: 19500000, 40: 26000000 };   // sell price per block, in cents
 const money = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const REACH = 5;
 // everything gets tougher with depth: 1.5x from 500 m, 2x from 1000 m, 2.75x from 1500 m, 3.5x from 2000 m
@@ -376,15 +433,16 @@ const STONE_MUL = [1, 1.5, 2, 2.75, 3.5], STONE_COLS = ['#cdd1e6', '#bfc2de', '#
 const hardAt = (x, y, t) => INFO[t].h * STONE_MUL[stoneTier(y - (surf[x] || SURF))];   // everything below a threshold is tougher, ore included
 const INSTA_T = .13;   // a block that would break in under this many seconds just shatters instantly
 let lastTier = -1;
-// every building sits on a 5x3 block foundation that can never be broken
+// every building sits on a 5x3 block foundation that can never be broken (the Reset stand's is 3x3)
 const BUILDINGS = [
   { id: 'shop', x: SHOPX, label: 'Open shop',     sign: 'SHOP',    roof: '#f4a0a0', body: '#f7dcc8', door: '#d7c9ee' },
   { id: 'ench', x: ENX,   label: 'Enchant books', sign: 'ENCHANT', roof: '#b9a6dc', body: '#e6def5', door: '#f4a0a0' },
+  { id: 'reset', x: 126, hw: 1, label: 'Reset mine',  sign: 'RESET',   roof: '#ffc98a', body: '#fdf0e0', door: '#bfe3c6' },
   { id: 'fact', x: FACX,  label: 'Open factory',  sign: 'FACTORY', roof: '#f4b6d6', body: '#fbe6ef', door: '#d7c9ee' }
 ];
-const locked = (x, y) => { for (const b of BUILDINGS) if (x >= b.x - 2 && x <= b.x + 2 && y >= surf[b.x] && y <= surf[b.x] + 2) return true; return false; };
+const locked = (x, y) => { for (const b of BUILDINGS) if (x >= b.x - (b.hw || 2) && x <= b.x + (b.hw || 2) && y >= surf[b.x] && y <= surf[b.x] + 2) return true; return false; };
 function fixFoundation() {
-  for (const b of BUILDINGS) for (let x = b.x - 2; x <= b.x + 2; x++) for (let y = surf[b.x]; y <= surf[b.x] + 2; y++)
+  for (const b of BUILDINGS) for (let x = b.x - (b.hw || 2); x <= b.x + (b.hw || 2); x++) for (let y = surf[b.x]; y <= surf[b.x] + 2; y++)
     if (getTile(x, y) === T.AIR) setTile(x, y, y === surf[b.x] ? T.GRASS : T.DIRT);
 }
 
@@ -426,10 +484,10 @@ const NEW_ORES = [   // [id, first depth, peak chance per block]. every ore past
   [20, 745, .0017], [21, 805, .0016],
   [25, 870, .0015], [26, 935, .0014], [27, 1000, .0013], [28, 1065, .0012], [29, 1130, .0011],
   [31, 1195, .0010], [32, 1260, .0009], [33, 1325, .0008], [34, 1390, .0007],
-  [35, 1455, .0006], [36, 1520, .0005], [37, 1585, .0004], [38, 1650, .0003]
+  [35, 1455, .0006], [36, 1520, .0005], [37, 1585, .0004], [38, 1650, .0003], [39, 1715, .0003], [40, 1780, .0003]
 ].map(o => [o[0], Math.round(o[1] * 1.3 * (o[0] >= 18 && o[0] !== 19 && o[0] !== 22 && o[0] !== 23 && o[0] !== 24 ? 1.4 : 1)), o[2]]);   // Garnet and rarer start another 1.4x deeper
 // ores grow in veins. average blocks per vein: big for the common ores, down to 1-2 for the rarest
-const VEIN = { 4: 7, 5: 6, 6: 5, 7: 4, 8: 3.5, 10: 3, 11: 3, 12: 2.5, 13: 2.5, 14: 2, 15: 2, 16: 2, 17: 1.6, 18: 1.6, 20: 1.5, 21: 1.5, 25: 1.3, 26: 1.3, 27: 1.2, 28: 1.2, 29: 1.1, 31: 1.1, 32: 1.1, 33: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1 };
+const VEIN = { 4: 7, 5: 6, 6: 5, 7: 4, 8: 3.5, 10: 3, 11: 3, 12: 2.5, 13: 2.5, 14: 2, 15: 2, 16: 2, 17: 1.6, 18: 1.6, 20: 1.5, 21: 1.5, 25: 1.3, 26: 1.3, 27: 1.2, 28: 1.2, 29: 1.1, 31: 1.1, 32: 1.1, 33: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1 };
 // [id, first depth, blocks of ore per block of rock] for the older ores. deeper ones are laid over shallower ones
 const OLD_ORES = [[4, 5, .09], [5, 14, .062], [6, 35, .04], [7, 70, .018], [8, 110, .008]];
 const ORE_LAYERS = OLD_ORES.concat(NEW_ORES.map(o => [o[0], o[1], o[2] * 1.0]));
@@ -517,7 +575,7 @@ const unb64 = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i
 function snapshot() {
   const ch = {};
   for (const k of mod) ch[k] = b64(chunks.get(k));
-  return { v: 1, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, bd: bdir, rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r })), fo: fOre, fr: fRate, fa: fAct, fg: GP, fs: fSeen, t: Date.now() };
+  return { v: 1, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, bd: bdir, rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r })), fo: fOre, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
 }
 function idb() {
   return new Promise((res, rej) => {
@@ -602,6 +660,7 @@ function applySave(s) {
   fOre = okO(s.fo); fAct = okO(s.fa);
   fRate = isFinite(s.fr) && s.fr > 0 ? +s.fr : 0; GP = isFinite(s.fg) && s.fg > 0 ? +s.fg : 0; fSeen = (s.fs || GP > 0 || fRate > 0) ? 1 : 0;
   fsim = null; fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
+  mined = Math.max(0, +s.mn || 0); lastStabLv = stabLv(); resetting = false;
   recalcEff();
   shownCash = cash;
   cp = s.cp && isFinite(s.cp.x) && isFinite(s.cp.y) ? { x: s.cp.x, y: s.cp.y } : null;
@@ -617,6 +676,7 @@ function newWorld() {
   seed = (Math.random() * 1e9) | 0; buildSurf();
   inv = {}; cash = 0; pick = 0; lamp = 0; xs = 0; sel = T.DIRT; bdir = [1, 1, 1, 1, 1, 1, 1, 1];
   books = []; slots = [null, null, null, null, null]; bookSeq = 1; found = {}; recalcEff(); cp = null; shownCash = 0;
+  mined = 0; lastStabLv = 0; resetting = false;
   runX = 0; fPc = zeroPc(); fLay = []; fOre = [0, 0, 0]; fAct = [0, 0, 0]; fRate = 0; GP = 0; fSeen = 0; fsim = null; fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
   spawn(); p.vx = p.vy = 0; camx = p.x; camy = p.y;
 }
@@ -672,8 +732,10 @@ function worldAt(sx, sy) { return [ (sx - VW / 2) / TS + camx, (sy - VH / 2) / T
 
 const digSpeed = () => PSPD(pick) * Math.max(.1, 1 + EFF.mine / 100);
 function mine(x, y, noBlast, insta) {
+  if (resetting) return;
   const t = getTile(x, y);
   setTile(x, y, T.AIR);
+  if (y - (surf[x] || SURF) > MINE_MIN_DEPTH) { mined++; stabCheck(); }
   const col = INFO[t].o || INFO[t].c;
   if (insta) {   // instant break: a flash, a square shockwave and a spray of fast shards
     sfx.crunch(t);
@@ -697,9 +759,9 @@ function mine(x, y, noBlast, insta) {
     if (n > 1) sfx.lucky();
     if (n > 1) for (let i = 0; i < 8; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 6, vy: -Math.random() * 5 - 1, life: .7, c: '#ffe27a' });
     if (!found[t]) { found[t] = 1; sfx.discover(); toast('New ore discovered: ' + INFO[t].n + '!'); }
-    else toast('+' + n + ' ' + INFO[t].n + (n > 1 ? ' (lucky!)' : ''));
   }
   inv[give] = (inv[give] || 0) + n;
+  gainPop(give, n, n > 1);
   if (!noBlast) {
     const B = Math.max(0, EFF.blast) / 100;   // up to 100% is the chance of a Blast; past 100% the sides always go and the extra is the chance for the corners too
     if (B > 0 && Math.random() < Math.min(1, B)) blast(x, y, B > 1 && Math.random() < Math.min(1, B - 1));
@@ -754,7 +816,7 @@ function handleTools(dt) {
 }
 
 /* ---------- shop ---------- */
-const nearBuilding = () => { for (const b of BUILDINGS) if (Math.hypot(p.x - (b.x + .5), p.y - (surf[b.x] - 1)) < 4.5) return b; return null; };
+const nearBuilding = () => { let best = null, bd = 4.5; for (const b of BUILDINGS) { const d = Math.hypot(p.x - (b.x + .5), p.y - (surf[b.x] - 1)); if (d < bd) { bd = d; best = b; } } return best; };
 const nearShop = () => { const b = nearBuilding(); return !!b && b.id === 'shop'; };
 const oreValue = () => { let v = 0; for (const id of ORES) v += (inv[id] | 0) * PRICE[id]; return v; };
 function act(a) {
@@ -800,10 +862,104 @@ function teleportTop() {
 
 /* ---------- ui ---------- */
 const $ = s => document.querySelector(s);
+let dgcReady = 0;
 let lastBag = '', lastShop = '';
 const depth = () => Math.max(0, Math.floor(p.y - (surf[Math.floor(p.x)] || SURF)));
+
+/* ---------- mine stability: the mine collapses after 10,000 blocks mined below 2 m ---------- */
+const MINE_MAX = 10000, MINE_MIN_DEPTH = 2, RESET_GP = 1000;
+let mined = 0, resetting = false, lastStabLv = 0;
+const STAB = [['Stable', '#7fcf9c'], ['Unstable', '#f2cf5a'], ['Dangerous', '#ffa94d'], ['Critical', '#e8607a'], ['Collapse', '#c0314f']];
+const stabLv = () => { const f = mined / MINE_MAX; return f >= 1 ? 4 : f >= .85 ? 3 : f >= .6 ? 2 : f >= .25 ? 1 : 0; };
+function stabCheck() {
+  const lv = stabLv();
+  if (lv > lastStabLv) {
+    lastStabLv = lv;
+    if (lv === 1) toast('Mine stability: Unstable');
+    else if (lv === 2) toast('Mine stability: Dangerous. The mine will collapse at ' + MINE_MAX.toLocaleString('en-US') + ' blocks');
+    else if (lv === 3) toast('Mine stability: CRITICAL. The mine is about to collapse!');
+  }
+  if (mined >= MINE_MAX && !resetting) { resetting = true; down = rdown = false; tmine = false; if (modalOpen()) closeModal(); setLoading(true, 'The mine is collapsing!', 'Digging a new mine…'); sfx.blast(); setTimeout(() => doReset(true), 900); }
+}
+function setLoading(on, t, sub) { $('#loading').classList.toggle('on', !!on); if (on) { $('#ldT').textContent = t || 'Loading…'; $('#ldS').textContent = sub || ''; } }
+function doReset(auto) {
+  resetting = true; setLoading(true, auto ? 'The mine collapsed!' : 'Digging a new mine…', auto ? 'You were carried back to the surface' : '');
+  setTimeout(() => {
+    chunks.clear(); mod.clear(); blkReset();
+    seed = (Math.random() * 1e9) | 0; buildSurf(); fixFoundation();
+    for (let cy = (surf[SHOPX] >> 4) - 1; cy <= (surf[SHOPX] >> 4) + 3; cy++) for (let cx = 5; cx <= 9; cx++) getChunk(cx, cy);   // warm up the ground around the shop
+    cp = null; mined = 0; lastStabLv = 0; lastTier = -1; target = null; prog = 0; parts.length = 0; rings.length = 0; snaps.length = 0;
+    p.x = SHOPX + .5; p.y = surf[SHOPX] - 3.5; p.vx = p.vy = 0;
+    let g = 0; while (hit(p.x, p.y) && p.y > 1 && g++ < 100) p.y -= 1;
+    camx = p.x; camy = p.y;
+    resetting = false; ui(); setLoading(false); sfx.teleport();
+    toast(auto ? 'The mine collapsed. A new mine is ready' : 'A brand new mine is ready');
+    save();
+  }, 750);
+}
+function resetModal() {
+  const ok = GP >= RESET_GP, lv = stabLv();
+  openModal('<h3>Reset the mine</h3><p>Collapse the mine yourself and dig a brand new one. Your items, money, pickaxe, books and Factory all stay with you. Only the world is replaced, and your checkpoint is removed.</p>' +
+    '<p>Mine stability: <b style="color:' + STAB[lv][1] + '">' + STAB[lv][0] + '</b> · ' + mined.toLocaleString('en-US') + ' / ' + MINE_MAX.toLocaleString('en-US') + ' blocks mined</p>' +
+    '<p>Cost: <b>' + RESET_GP.toLocaleString('en-US') + ' Gem Power</b> (you have ' + fmtGP(GP) + ')</p>' +
+    '<div class="rowb"><button data-m="doreset"' + (ok ? '' : ' disabled') + '>Reset the mine</button><button data-m="close">Cancel</button></div>', 'reset');
+}
+/* ---------- depth gauge ---------- */
+const dgc = $('#dgc'), dgx = dgc.getContext('2d'); let dgKey = '';
+const GAUGE_COLS = ['#d3c6ec', '#bcaee0', '#a495d2', '#8a79c0', '#6f5eab'];
+function drawGauge() {
+  const cw = dgc.clientWidth, ch = dgc.clientHeight; if (!cw || !ch) return;
+  const d = Math.max(0, p.y - (surf[Math.floor(p.x)] || SURF)), shown = depth(), bot = (Math.floor(d / 1000) + 1) * 1000;
+  const y0 = 10, y1 = ch - 10, py = y0 + d / bot * (y1 - y0), night = document.body.classList.contains('night');
+  const key = cw + 'x' + ch + '|' + dpr + '|' + bot + '|' + Math.round(py * 2) + '|' + shown + '|' + night;
+  if (key === dgKey) return; dgKey = key;
+  if (dgc.width !== Math.round(cw * dpr) || dgc.height !== Math.round(ch * dpr)) { dgc.width = Math.round(cw * dpr); dgc.height = Math.round(ch * dpr); }
+  const c = dgx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cw, ch);
+  const ink = night ? '#ece7f8' : '#5b5470', soft = night ? '#c4bde0' : '#6f6888', halo = night ? 'rgba(23,22,47,.9)' : 'rgba(255,248,240,.92)', X = 46, TW = 9, Y = m => y0 + m / bot * (y1 - y0);
+  c.save(); c.beginPath(); c.roundRect ? c.roundRect(X, y0, TW, y1 - y0, 4) : c.rect(X, y0, TW, y1 - y0); c.clip();
+  const edges = [0, 500, 1000, 1500, 2000, 1e9];
+  for (let k = 0; k < 5; k++) { const a = edges[k], b = Math.min(edges[k + 1], bot); if (a >= bot) break; c.fillStyle = GAUGE_COLS[k]; c.fillRect(X, Y(a), TW, Y(b) - Y(a) + 1); }
+  c.fillStyle = 'rgba(40,30,70,.28)'; c.fillRect(X, y0, TW, py - y0);   // the part you have already dug down through
+  c.restore();
+  c.strokeStyle = soft; c.lineWidth = 1.5; c.beginPath(); c.roundRect ? c.roundRect(X, y0, TW, y1 - y0, 4) : c.rect(X, y0, TW, y1 - y0); c.stroke();
+  c.font = '700 9px Nunito, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'right'; c.fillStyle = soft; c.lineJoin = 'round'; c.strokeStyle = halo; c.lineWidth = 3;
+  for (let m = 0; m <= bot; m += 250) {
+    const y = Y(m), major = m % 1000 === 0; c.strokeStyle = soft; c.lineWidth = 1; c.beginPath(); c.moveTo(X - (major ? 5 : 3), y); c.lineTo(X, y); c.stroke();
+    if (major) { const tx = m.toLocaleString('en-US') + ' m'; c.strokeStyle = halo; c.lineWidth = 3; c.strokeText(tx, X - 8, y); c.fillText(tx, X - 8, y); }
+  }
+  // the player: an arrow pointing left at the track, a line, and the depth
+  const ax = X + TW + 2, coral = night ? '#f09aa6' : '#e8607a';
+  c.fillStyle = coral; c.strokeStyle = coral; c.lineWidth = 2; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(ax, py); c.lineTo(ax + 8, py - 4.5); c.lineTo(ax + 8, py + 4.5); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(ax + 8, py); c.lineTo(ax + 13, py); c.stroke();
+  c.beginPath(); c.moveTo(X - 3, py); c.lineTo(X + TW, py); c.stroke();
+  c.textAlign = 'left'; c.fillStyle = ink; c.font = '800 11px Nunito, sans-serif'; c.strokeStyle = halo; c.lineWidth = 3.5;
+  { const tx = shown.toLocaleString('en-US') + ' m', ty = Math.max(y0 + 4, Math.min(y1 - 4, py)); c.strokeText(tx, ax + 16, ty); c.fillText(tx, ax + 16, ty); }
+}
+/* ---------- pickup feed: every item you get shows up as +N with its icon ---------- */
+const gainBox = document.createElement('div'); gainBox.id = 'gains'; document.body.appendChild(gainBox);
+const gainMap = new Map();
+function gainPop(id, n, lucky) {
+  const now = performance.now(); let g = gainMap.get(id);
+  if (g && now - g.t < 1500) { g.n += n; g.t = now; g.lk = g.lk || lucky; g.el.querySelector('b').textContent = '+' + g.n; }
+  else {
+    const el = document.createElement('div'); el.className = 'gain'; el.innerHTML = iconSVG(id, 20, true) + '<b>+' + n + '</b>';
+    g = { el, n, t: now, lk: !!lucky, to: 0 }; gainMap.set(id, g); gainBox.appendChild(el);
+    while (gainBox.children.length > 10) { const f = gainBox.firstChild; for (const [k, v] of gainMap) if (v.el === f) gainMap.delete(k); f.remove(); }
+  }
+  g.el.classList.toggle('lucky', g.lk); g.el.classList.remove('pulse', 'out'); void g.el.offsetWidth; g.el.classList.add('pulse');
+  clearTimeout(g.to); g.to = setTimeout(() => { g.el.classList.add('out'); setTimeout(() => { g.el.remove(); if (gainMap.get(id) === g) gainMap.delete(id); }, 320); }, 1500);
+}
+function placeGains() {
+  if (!gainBox.firstChild) return;
+  gainBox.style.transform = 'translate(' + Math.round((p.x - camx) * TS + VW / 2) + 'px,' + Math.round((p.y - camy) * TS + VH / 2 - TS * 1.3) + 'px) translate(-50%,-100%)';
+}
+
 function ui() {
-  $('#coins').textContent = money(Math.round(shownCash)); $('#depth').textContent = depth();
+  $('#coins').textContent = money(Math.round(shownCash));
+  $('#stab').style.display = depth() >= 1 && !resetting ? 'block' : 'none';
+  { const lv = stabLv(), f = Math.min(1, mined / MINE_MAX), n = $('#stN'); if (n.textContent !== STAB[lv][0]) { n.textContent = STAB[lv][0]; n.style.color = STAB[lv][1]; $('#stF').style.background = STAB[lv][1]; }
+    $('#stF').style.width = (f * 100).toFixed(1) + '%'; $('#stC').textContent = Math.min(mined, MINE_MAX).toLocaleString('en-US') + ' / ' + MINE_MAX.toLocaleString('en-US'); }
   { const showG = fSeen || GP > 0 || fRate > 0, gs = $('#gpS'); gs.style.display = showG ? 'inline-flex' : 'none';
     if (showG) { $('#gp').textContent = fmtGP(GP); $('#gprate').textContent = fRate > 0 ? '+' + fmtR(fRate) + '/s' : ''; }
     const a = document.getElementById('fgpn'); if (a) { a.textContent = fmtGP(GP); document.getElementById('fgpr').textContent = fRate > 0 ? '+' + fmtR(fRate) + '/s' : ''; }
@@ -834,7 +990,7 @@ function openModal(html, kind) {
   const wasOpen = $('#modal').classList.contains('on');
   const keep = kind && kind === modalKind ? $('#mbox').scrollTop : 0;
   modalKind = kind || '';
-  $('#mbox').className = 'box' + (kind === 'ench' || kind === 'pick' || kind === 'shop' || kind === 'fact' ? ' wide' : '');
+  $('#mbox').className = 'box' + (kind === 'ench' || kind === 'pick' || kind === 'shop' || kind === 'fact' || kind === 'gem' ? ' wide' : '');
   $('#mbox').innerHTML = html; $('#modal').classList.add('on'); $('#mbox').scrollTop = keep;
   if (!wasOpen) sfx.open();
 }
@@ -848,8 +1004,74 @@ function invModal() {
   h += '<div class="invgrid">';
   for (const id of ids) h += '<div class="icard' + (id <= 3 ? ' pl' : '') + (id === sel ? ' sel' : '') + '"' + (id <= 3 ? ' data-sel="' + id + '"' : '') + '>' + iconSVG(id, 40) + '<div class="nm">' + INFO[id].n + '<small>' + money(PRICE[id]) + ' each · ' + money(inv[id] * PRICE[id]) + (id <= 3 ? (id === sel ? ' · building block' : ' · tap to build with') : '') + '</small></div><span class="ct">' + inv[id] + '</span></div>';
   h += '</div><p style="margin:4px 0 0">Books in your bag: <b>' + books.length + '</b>. Open the pickaxe menu (I) to manage them.</p>';
-  h += '<div class="rowb"><button data-m="close">Close</button></div>';
+  h += '<div class="rowb"><button data-m="gemcyc">Gemcyclopedia</button><button data-m="close">Close</button></div>';
   openModal(h, 'inv');
+}
+
+/* ---------- Gemcyclopedia ---------- */
+const GEMTXT = {
+  4: 'Black, crumbly fuel. Everywhere you dig near the surface, and the first ore you will ever find.',
+  5: 'A soft, bendy orange-pink metal. Old wiring ran on it, and so does a little marble magic.',
+  6: 'Grey-lilac and sturdy. A lot of the world is held together with it.',
+  7: 'Heavy, shiny and soft. People have been trading it since long before there were pastel mines.',
+  8: 'A deep rose crystal and the first real gem. Its colour comes from a trace of chromium.',
+  10: 'Rich blue corundum. The same mineral as ruby, only with a different dye.',
+  11: 'Vivid green beryl. Its colour comes from tiny traces of chromium and vanadium.',
+  12: 'A milky stone with a play of colour inside. It is mostly water, held in tiny silica spheres.',
+  13: 'Violet quartz, found in square-cut blocks. A classic purple gem.',
+  14: 'A smooth teal stone, polished into an oval by nature.',
+  15: 'A warm orange gem with eight sides, famous for how hard it is to chip.',
+  16: 'Pure carbon, squeezed hard. Its block glows and throws sparkles when you look at it.',
+  17: 'A pale glowing stone with a floating blue-white sheen, like light on water.',
+  18: 'Blood-red and bean-shaped, with a faint glow. Its name comes from a word for pomegranate seed.',
+  20: 'Deep blue-violet, with hexagon facets. Old sailors were said to use it to find the sun.',
+  21: 'A soft pink-white gem that glows. It likes to fade in strong sunlight.',
+  25: 'A golden-yellow egg of a gem. Its blocks are bigger than the common ones.',
+  26: 'A dark green shard of a stone with a bright inner glow, found in big blocks.',
+  27: 'A raspberry-pink garnet that glows hot pink. It is a rarer relative of Garnet.',
+  28: 'A cool, glassy block with bevelled edges and a pale ice-blue glow. A rare find.',
+  29: 'Deep azure rice-shaped crystals in a block of bright teal.',
+  31: 'A clear, near-white tourmaline shaped like a curved triangle. It shines in the dark.',
+  32: 'A bright lemon-lime gem in a bevelled square. Its name means "golden beryl".',
+  33: 'Black as night, with a cold pale glow. Dark, dense and one of the toughest blocks around.',
+  34: 'A pale pink teardrop of a stone that fades to white at the edges.',
+  35: 'A red gem that gleams and shimmers. In life it changes colour in different light.',
+  36: 'A patchy orange crystal in a rough, uneven block, with white speckles.',
+  37: 'A rich royal-blue stone, scratched with fine white streaks.',
+  38: 'A fiery orange-red crystal that gleams, with crystalline faces. One of the deepest and toughest ores.',
+  39: 'A foggy pearl-white bead that glows blue on one side, the way moonlight shimmers inside the real stone. Found very deep.',
+  40: 'A diamond that has gone a deep, dark blood red, with a glossy shine and a hot red glow. Rarer and deeper than Sphalerite.'
+};
+const GEMDEPTH = {}, GEMCH = {};
+for (const o of OLD_ORES) { GEMDEPTH[o[0]] = o[1]; GEMCH[o[0]] = o[2]; }
+for (const o of NEW_ORES) { GEMDEPTH[o[0]] = o[1]; GEMCH[o[0]] = o[2]; }
+const gemRarity = c => c >= .03 ? 'Common' : c >= .008 ? 'Uncommon' : c >= .003 ? 'Rare' : c >= .0015 ? 'Very rare' : c >= .0007 ? 'Epic' : 'Legendary';
+const fmtSec = t => t < INSTA_T ? 'instant' : t < 10 ? t.toFixed(2) + ' s' : t < 100 ? t.toFixed(1) + ' s' : Math.round(t) + ' s';
+function gemModal() {
+  const ids = ORES.filter(id => found[id] || (inv[id] | 0) > 0), spd = digSpeed();
+  let h = '<div class="rowtop"><h3>Gemcyclopedia</h3><b>' + ids.length + ' <small style="color:var(--soft);font-weight:700">of ' + ORES.length + ' ores found</small></b></div>';
+  h += '<p style="margin:0;font-size:12px">Break times use your current pickaxe and enchants. Rock gets tougher with depth: ×1.5 from 500 m, ×2 from 1,000 m, ×2.75 from 1,500 m and ×3.5 from 2,000 m.</p><div class="gemgrid">';
+  for (const id of ORES) {
+    if (ids.indexOf(id) < 0) { h += '<div class="gcard unk"><span class="qm0">?</span><b>???</b><small style="color:var(--soft)">Not discovered yet</small></div>'; continue; }
+    const I = INFO[id], d = GEMDEPTH[id] || 0, tier = stoneTier(d), base = I.h * STONE_MUL[tier] / spd, deep = I.h * STONE_MUL[4] / spd, P = PERK[id];
+    h += '<div class="gcard"><div class="gh"><canvas data-gc="' + id + '" width="96" height="96"></canvas><div><div class="gn">' + I.n + '</div><span class="gr">' + gemRarity(GEMCH[id] || 0) + '</span></div></div>' +
+      '<p class="gd">' + (GEMTXT[id] || '') + '</p><div class="gs">' +
+      '<i>Sells for</i><span>' + money(PRICE[id]) + ' each<br><small>You own ' + (inv[id] | 0) + '</small></span>' +
+      '<i>Depth</i><span>From ' + d.toLocaleString('en-US') + ' m down<br><small>Peak chance ' + ((GEMCH[id] || 0) * 100).toFixed(2) + '% of blocks</small></span>' +
+      '<i>Break time</i><span>' + fmtSec(base) + ' at ' + d.toLocaleString('en-US') + ' m<br><small>' + fmtSec(deep) + ' below 2,000 m</small></span>' +
+      '<i>Factory bonus</i><span>' + (P ? '<b>' + P.n + '</b>: ' + perkTxt(id) + '<br><small>Needs ×' + FQ[id] + ' ore to switch on</small>' : 'None') + '</span></div></div>';
+  }
+  h += '</div><div class="rowb"><button data-m="inv">Back to inventory</button><button data-m="close">Close</button></div>';
+  openModal(h, 'gem');
+  paintGemCards();
+}
+function paintGemCards() {
+  const saved = ctx;
+  document.querySelectorAll('canvas[data-gc]').forEach(cv => {
+    const id = +cv.dataset.gc, c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height);
+    const x = 10, y = Math.max(0, (surf[x] || SURF)) + (GEMDEPTH[id] || 0);
+    ctx = c; try { paintTile(id, x, y, 0, 0, cv.width, true, 0); } catch (e) {} finally { ctx = saved; }
+  });
 }
 function oreList() { const a = []; for (const id of ORES) if (inv[id] > 0) a.push(INFO[id].n + ' ×' + inv[id]); return a.join(' · ') || 'No ores yet'; }
 let sellQty = {}, sellConfirm = false;
@@ -893,7 +1115,7 @@ function shopModal() {
   paintPieceIcons();
   refreshSell();
 }
-function openShop() { const b = nearBuilding(); if (!b || modalOpen()) return; clearInputs(); if (b.id === 'shop') shopModal(); else if (b.id === 'fact') factoryModal(); else enchModal(); }
+function openShop() { const b = nearBuilding(); if (!b || modalOpen()) return; clearInputs(); if (b.id === 'shop') shopModal(); else if (b.id === 'fact') factoryModal(); else if (b.id === 'reset') resetModal(); else enchModal(); }
 function settingsModal() {
   const m = settings.mode === 'mobile';
   openModal('<h3>Settings</h3><p>Choose how you control the game.</p>' +
@@ -926,7 +1148,7 @@ async function importText(t) {
   } catch (e) { toast('That doesn’t look like a valid backup'); }
 }
 /* ---------- item icons: rarer ore = flashier icon ---------- */
-const FXLV = { 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5, 36: 5, 37: 5, 38: 5, 20: 4, 21: 4, 2: 0, 3: 0, 4: 0, 5: 1, 6: 1, 7: 2, 8: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4, 17: 4, 18: 4 };
+const FXLV = { 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5, 36: 5, 37: 5, 38: 5, 39: 5, 40: 5, 20: 4, 21: 4, 2: 0, 3: 0, 4: 0, 5: 1, 6: 1, 7: 2, 8: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4, 17: 4, 18: 4 };
 const SPARK = 'M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z';
 const SPK = [[31, 9, 1], [8, 13, .75], [33, 31, .85], [9, 31, .6], [20, 2, .7], [4, 24, .6]];
 const LG = (id, a, b, c) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset=".55" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient>';
@@ -966,6 +1188,8 @@ const ICONS = {
   35: { h: '#ff3550', clip: 'M20.00 3.00 L34.72 11.50 L34.72 28.50 L20.00 37.00 L5.28 28.50 L5.28 11.50Z', g: LG('g35', '#ff9aa0', '#ff1f3d', '#a50024'), b: '<polygon points="20.00,3.00 34.72,11.50 34.72,28.50 20.00,37.00 5.28,28.50 5.28,11.50" fill="url(#g35)" stroke="#ffc2c8" stroke-width="1"/><polygon points="20.00,11.00 27.79,15.50 27.79,24.50 20.00,29.00 12.21,24.50 12.21,15.50" fill="#fff" opacity=".2" stroke="#ffd8dc" stroke-width=".8"/><path d="M20.00 11.00 L20.00 3.00 M27.79 15.50 L34.72 11.50 M27.79 24.50 L34.72 28.50 M20.00 29.00 L20.00 37.00 M12.21 24.50 L5.28 28.50 M12.21 15.50 L5.28 11.50" stroke="#ffd8dc" stroke-width=".8" opacity=".6"/><path d="M9 13 Q13 7 21 5" stroke="#fff" stroke-width="2.4" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(14, 14) + GLINT(27, 26) },
   36: { h: '#ff9a2a', clip: 'M12.87 5.28 L17.93 3.90 L23.45 6.20 L28.28 4.82 L29.77 14.25 L27.13 20.92 L30.35 28.28 L27.13 35.41 L20.69 32.88 L15.17 36.10 L10.11 30.92 L12.87 22.88 L9.65 14.25Z', g: LG('g36', '#ffe0a8', '#ff8a1a', '#c25200'), b: '<polygon points="12.87,5.28 17.93,3.90 23.45,6.20 28.28,4.82 29.77,14.25 27.13,20.92 30.35,28.28 27.13,35.41 20.69,32.88 15.17,36.10 10.11,30.92 12.87,22.88 9.65,14.25" fill="url(#g36)" stroke="#ffb866" stroke-width="1"/><polygon points="11.38,7.35 18.85,5.05 16.55,15.98 11.38,18.85" fill="#fff" opacity=".7"/><polygon points="24.02,22.30 29.77,26.90 25.75,33.80 21.15,29.20" fill="#fff" opacity=".45"/><path d="M16.6 16.0 L22.3 22.3 L21.1 29.2" stroke="#7a2c00" stroke-width=".8" opacity=".4" fill="none"/>' + GLINT(14, 13) + GLINT(27, 28) },
   37: { h: '#2f55d8', clip: 'M2.5 20 A17.5 17 0 1 1 37.5 20 A17.5 17 0 1 1 2.5 20Z', g: RG('g37', '#7b94f5', '#1d3a9e', '#07123f') + '<clipPath id="c37"><path d="M2.5 20 A17.5 17 0 1 1 37.5 20 A17.5 17 0 1 1 2.5 20Z"/></clipPath>', b: '<path d="M2.5 20 A17.5 17 0 1 1 37.5 20 A17.5 17 0 1 1 2.5 20Z" fill="url(#g37)" stroke="#8fa8ff" stroke-width="1"/><g clip-path="url(#c37)" fill="none" stroke="#fff" stroke-linecap="round"><path d="M8 14 A11 11 0 0 1 24 8" stroke-width="1.4" opacity=".9"/><path d="M10 15 A8 8 0 0 1 21 11" stroke-width="1" opacity=".7"/><path d="M22 30 A10 10 0 0 0 33 22" stroke-width="1.5" opacity=".85"/><path d="M23 27 A6 6 0 0 0 30 22" stroke-width="1" opacity=".65"/><path d="M14 26 A5 5 0 0 1 20 22" stroke-width=".9" opacity=".7"/><path d="M26 14 A4 4 0 0 1 31 17" stroke-width=".9" opacity=".7"/></g>' + GLINT(13, 12) },
+  39: { h: '#cfe4ff', clip: 'M6 20 A14 14 0 1 0 34 20 A14 14 0 1 0 6 20Z', g: LG('g39', '#ffffff', '#eef4ff', '#3f82f0') + '<radialGradient id="f39" cx=".3" cy=".28" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="e39" cx=".72" cy=".74" r=".5"><stop offset="0" stop-color="#1f6ef0" stop-opacity=".6"/><stop offset="1" stop-color="#1f6ef0" stop-opacity="0"/></radialGradient>', b: '<circle cx="20" cy="20" r="14" fill="url(#g39)"/><circle cx="20" cy="20" r="14" fill="url(#e39)"/><circle cx="20" cy="20" r="14" fill="url(#f39)"/><circle cx="20" cy="20" r="14" fill="none" stroke="#b9d4ff" stroke-width="1.2"/><path d="M11 14 Q16 8 24 9" stroke="#fff" stroke-width="2.2" opacity=".85" fill="none" stroke-linecap="round"/>' + GLINT(13, 13) },
+  40: { h: '#ff2418', clip: 'M8 15 L14 6 L26 6 L32 15 L20 35Z', g: LG('g40', '#ff6a5a', '#9a0a16', '#2a0004'), b: '<path d="M8 15 L14 6 L26 6 L32 15 L20 35Z" fill="url(#g40)"/><path d="M8 15 L32 15 M14 6 L16 15 L20 35 M26 6 L24 15 L20 35 M20 6 L16 15 M20 6 L24 15" stroke="#ff8a7a" stroke-width=".9" opacity=".5" fill="none" stroke-linejoin="round"/><path d="M14 6 L8 15 L20 35" fill="none" stroke="#ffc4b8" stroke-width="1.2" opacity=".7"/>' + GLINT(16, 10) },
   38: { h: '#ff6a2a', clip: 'M20.00 3.00 L28.50 5.28 L34.72 11.50 L37.00 20.00 L34.72 28.50 L28.50 34.72 L20.00 37.00 L11.50 34.72 L5.28 28.50 L3.00 20.00 L5.28 11.50 L11.50 5.28Z', g: LG('g38', '#ffc08a', '#ff5a1a', '#b02300'), b: '<polygon points="20.00,3.00 28.50,5.28 34.72,11.50 37.00,20.00 34.72,28.50 28.50,34.72 20.00,37.00 11.50,34.72 5.28,28.50 3.00,20.00 5.28,11.50 11.50,5.28" fill="url(#g38)" stroke="#ffd0a8" stroke-width="1"/><polygon points="20.00,11.00 24.50,12.21 27.79,15.50 29.00,20.00 27.79,24.50 24.50,27.79 20.00,29.00 15.50,27.79 12.21,24.50 11.00,20.00 12.21,15.50 15.50,12.21" fill="#fff" opacity=".2" stroke="#ffe0c8" stroke-width=".8"/><path d="M20.00 11.00 L20.00 3.00 M24.50 12.21 L28.50 5.28 M27.79 15.50 L34.72 11.50 M29.00 20.00 L37.00 20.00 M27.79 24.50 L34.72 28.50 M24.50 27.79 L28.50 34.72 M20.00 29.00 L20.00 37.00 M15.50 27.79 L11.50 34.72 M12.21 24.50 L5.28 28.50 M11.00 20.00 L3.00 20.00 M12.21 15.50 L5.28 11.50 M15.50 12.21 L11.50 5.28" stroke="#ffe0c8" stroke-width=".7" opacity=".6"/><path d="M9 14 Q13 8 21 6" stroke="#fff" stroke-width="2.2" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(14, 14) + GLINT(28, 24) + GLINT(20, 31) }
 };
 function iconSVG(id, size, still) {
@@ -1227,19 +1451,32 @@ function bookStacks() {   // unenchanted books of one kind share a single entry;
     const k = bookKind(b);
     if (idx[k] != null) out[idx[k]].n++; else { idx[k] = out.length; out.push({ b, n: 1 }); }
   }
+  out.sort((x, y) => (y.b.star && y.b.ench ? 1 : 0) - (x.b.star && x.b.ench ? 1 : 0));   // starred books first (the sort is stable)
   return out;
 }
+const enTint = b => b && b.ench ? ' en" style="--ec:' + ENCH[b.ench.t].color : '';   // appended to a class list just before its closing quote: tints a book's container in its enchant colour
+const starBtn = b => b.ench ? '<button class="star' + (b.star ? ' on' : '') + '" data-star="' + b.id + '" title="' + (b.star ? 'Unstar' : 'Star: keep this book at the top') + '">' + (b.star ? '★' : '☆') + '</button>' : '';
+const BKF = [['all', 'All', ''], ...Object.keys(ENCH).map(k => [k, ENCH[k].name, ENCH[k].color]), ['none', 'Unenchanted', '']];
+const bkFilt = { pick: 'all', ench: 'all' };
+const bkMatch = (b, f) => f === 'all' || (f === 'none' ? !b.ench : !!b.ench && b.ench.t === f);
+function bkFilterBar(u) {
+  if (!books.length) return '';
+  return '<div class="bkf">' + BKF.map(([k, n, c]) => '<button class="bkfb' + (bkFilt[u] === k ? ' on' : '') + '" data-bkf="' + u + ':' + k + '">' + (c ? '<i style="background:' + c + '"></i>' : '') + n + ' <small>' + books.filter(b => bkMatch(b, k)).length + '</small></button>').join('') + '</div>';
+}
+const filteredStacks = u => bookStacks().filter(q => bkMatch(q.b, bkFilt[u]));
 const stackN = n => n > 1 ? ' <b>×' + n + '</b>' : '';
 function enchModal() {
   if (!books.find(b => b.id === enchSel)) enchSel = books.length ? books[0].id : 0;
   let sb = books.find(b => b.id === enchSel);
   const stacks = bookStacks();
   if (sb && !sb.ench) { const rp = stacks.find(q => !q.b.ench && bookKind(q.b) === bookKind(sb)); if (rp) { sb = rp.b; enchSel = sb.id; } }   // a stack is selected through its first book
-  let h = '<div class="rowtop"><h3>Enchanter</h3><b>' + money(cash) + '</b></div><p>Spend ores and a little money to roll an enchantment onto a book. Rolling a book that is already enchanted replaces its old enchantment. Books sitting in your pickaxe slots must be taken out first.</p><div class="bookrow">';
+  let h = '<div class="rowtop"><h3>Enchanter</h3><b>' + money(cash) + '</b></div><p>Spend ores and a little money to roll an enchantment onto a book. Rolling a book that is already enchanted replaces its old enchantment. Books sitting in your pickaxe slots must be taken out first.</p>' + bkFilterBar('ench') + '<div class="bookrow">';
   if (!books.length) h += '<span class="empty">No books in your bag. Chests deep underground hold books.</span>';
-  for (const { b, n } of stacks) {
+  const shown = filteredStacks('ench');
+  if (books.length && !shown.length) h += '<span class="empty">No books match this filter.</span>';
+  for (const { b, n } of shown) {
     const r = rolling && rolling.bid === b.id;
-    h += '<div class="bk' + (b.id === enchSel ? ' sel' : '') + (rolling ? ' dim' : '') + '" data-ebook="' + b.id + '">' + bookSVG(r ? { k: b.k, ench: null } : b, 26) + '<div>' + bookType(b) + stackN(n) + '<small>' + (r ? 'Enchanting…' : bookLabel(b)) + '</small></div></div>';
+    h += '<div class="bk' + (b.id === enchSel ? ' sel' : '') + (rolling ? ' dim' : '') + enTint(r ? null : b) + '" data-ebook="' + b.id + '">' + bookSVG(r ? { k: b.k, ench: null } : b, 26) + '<div>' + bookType(b) + stackN(n) + '<small>' + (r ? 'Enchanting…' : bookLabel(b)) + '</small></div>' + (r ? '' : starBtn(b)) + '</div>';
   }
   h += '</div><div class="stage" id="stage">' + stageHTML(sb) + '</div><div class="rgrid">';
   for (const R of RECIPES) h += recipeCard(R, sb);
@@ -1430,7 +1667,7 @@ function pickModal() {
   let h = '<div class="rowtop"><h3>Pickaxe</h3><b>Level ' + (pick + 1) + '</b></div><p>Put enchanted books into the ' + slotN() + ' slots. Click a book, then a slot (or drag it over). Click a filled slot to take its book back out.</p><div class="pk"><div class="pkstage' + (slotN() > 3 ? ' two' : '') + '">' + pickSVG();
   for (let i = 0; i < slotN(); i++) {
     const b = slots[i];
-    h += '<button class="slot' + (b ? ' full' : '') + (i > 2 ? ' c2' : '') + '" data-slot="' + i + '" style="top:' + (14 + (i % 3) * 98) + 'px">' + (b ? bookSVG(b, 30) + '<span><b>' + bookType(b) + '</b><br>' + bookLabel(b) + '</span>' : '<span>+<br>Slot ' + (i + 1) + '</span>') + '</button>';
+    h += '<button class="slot' + (b ? ' full' + (b.ench ? ' en' : '') : '') + (i > 2 ? ' c2' : '') + '" data-slot="' + i + '" style="top:' + (14 + (i % 3) * 98) + 'px' + (b && b.ench ? ';--ec:' + ENCH[b.ench.t].color : '') + '">' + (b ? bookSVG(b, 30) + '<span><b>' + bookType(b) + '</b><br>' + bookLabel(b) + '</span>' : '<span>+<br>Slot ' + (i + 1) + '</span>') + '</button>';
   }
   h += '</div><div class="pkside"><div class="eff">Dig speed<span>×' + spd.toFixed(2) + '</span><br>Mining speed boost<span>' + fmtPct(EFF.mine) + '</span><br>Luck (extra ore)<span>' + fmtPct(Math.max(0, EFF.luck)) + '</span><br>Blast chance<span>' + fmtPct(Math.max(0, EFF.blast)) + '</span></div>';
   const bt = (i, g, n) => '<button class="bt' + (bdir[i] ? ' on' : '') + '" data-bdir="' + i + '" title="' + n + ': ' + (bdir[i] ? 'Blast breaks it' : 'Blast leaves it alone') + '">' + g + '</button>';
@@ -1438,9 +1675,11 @@ function pickModal() {
   h += '<h4>Blast targets</h4><div class="bsel"><div class="bgrid">' + bt(4, '◤', 'Above left') + bt(0, '▲', 'Above') + bt(5, '◥', 'Above right') + bt(1, '◀', 'Left') + '<span class="bc" title="The block you mined">✸</span>' + bt(2, '▶', 'Right') +
     bt(6, '◣', 'Below left') + bt(3, '▼', 'Below') + bt(7, '◢', 'Below right') + '</div>' +
     '<small>When Blast goes off it breaks the lit blocks around the one you just mined. Turn the one below off to mine along a tunnel without digging out your own floor. Up to 100% is the chance of a Blast on the four sides; past 100% the sides always go, and the extra is the chance that the corners go too' + (bp > 100 ? ' (now ' + Math.min(100, bp - 100).toFixed(1) + '%)' : '') + '.' + (bdir.some(v => v) ? '' : ' With everything off, Blast does nothing.') + '</small></div>';
-  h += '<h4>Books in your bag (' + books.length + ')</h4><div class="booklist">';
+  h += '<h4>Books in your bag (' + books.length + ')</h4>' + bkFilterBar('pick') + '<div class="booklist">';
   if (!books.length) h += '<span class="empty">No books yet. Mine chests deep underground!</span>';
-  for (const { b, n } of bookStacks()) h += '<div class="bk' + (b.id === selBook ? ' sel' : '') + '" data-pbook="' + b.id + '" draggable="true">' + bookSVG(b, 26) + '<div>' + bookType(b) + stackN(n) + '<small>' + (b.ench ? bookLabel(b) : 'Not enchanted: roll it at the Enchanter') + '</small></div></div>';
+  const shownP = filteredStacks('pick');
+  if (books.length && !shownP.length) h += '<span class="empty">No books match this filter.</span>';
+  for (const { b, n } of shownP) h += '<div class="bk' + (b.id === selBook ? ' sel' : '') + enTint(b) + '" data-pbook="' + b.id + '" draggable="true">' + bookSVG(b, 26) + '<div>' + bookType(b) + stackN(n) + '<small>' + (b.ench ? bookLabel(b) : 'Not enchanted: roll it at the Enchanter') + '</small></div>' + starBtn(b) + '</div>';
   h += '</div></div></div><div class="rowb"><button data-m="close">Close</button></div>';
   openModal(h, 'pick');
 }
@@ -1457,7 +1696,7 @@ document.addEventListener('dragover', e => { if (e.target.closest && e.target.cl
 document.addEventListener('drop', e => { const t = e.target.closest && e.target.closest('[data-slot]'); if (!t) return; e.preventDefault(); placeBook(+e.dataTransfer.getData('text/plain'), +t.dataset.slot); });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-time],[data-mctl],[data-bdir],[data-act],[data-m],[data-sel],[data-pbook],[data-slot],[data-ebook],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline]'); if (!t) return;
+  const t = e.target.closest('[data-time],[data-mctl],[data-bdir],[data-act],[data-m],[data-sel],[data-star],[data-bkf],[data-pbook],[data-slot],[data-ebook],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline]'); if (!t) return;
   if (t.blur) t.blur();
   if (modalKind === 'fact' && facClick(t.dataset)) return;
   if (t.dataset.plus) return sellStep(+t.dataset.plus, e.shiftKey ? 10 : 1);
@@ -1466,6 +1705,8 @@ document.addEventListener('click', e => {
   if (t.dataset.sellgo !== undefined) return doSell();
   if (t.dataset.sellall !== undefined) { for (const id of ALLSELL()) sellQty[id] = inv[id] | 0; sfx.maxed(); return refreshSell(); }
   if (t.dataset.roll) return rollRecipe(t.dataset.roll);
+  if (t.dataset.star) { if (rolling) return; const bk = books.find(x => x.id === +t.dataset.star); if (!bk || !bk.ench) return; bk.star = bk.star ? 0 : 1; sfx.ui(); save(); if (modalKind === 'ench') enchModal(); else pickModal(); return; }
+  if (t.dataset.bkf) { const [u, k] = t.dataset.bkf.split(':'); if (u === 'ench' && rolling) return; bkFilt[u] = k; sfx.ui(); if (u === 'ench') enchModal(); else pickModal(); return; }
   if (t.dataset.ebook) { if (!rolling) { enchSel = +t.dataset.ebook; lastResult = null; enchModal(); } return; }
   if (t.dataset.mctl) { settings.mctl = t.dataset.mctl; tmine = false; toff = null; applyMode(); saveSettings(); sfx.ui(); settingsModal(); return; }
   if (t.dataset.time) { settings.time = t.dataset.time; applyTime(); saveSettings(); sfx.ui(); settingsModal(); return; }
@@ -1475,11 +1716,14 @@ document.addEventListener('click', e => {
   if (t.dataset.act) return act(t.dataset.act);
   if (t.dataset.sel) { const id = +t.dataset.sel; if (id === 2 || id === 3) { sel = id; ui(); if (modalKind === 'inv') invModal(); } return; }
   const m = t.dataset.m;
+  if (m === 'gemcyc') { sfx.ui(); gemModal(); return; }
   if (m === 'inv') { clearInputs(); invModal(); }
   if (m === 'pickmenu') { clearInputs(); pickModal(); }
   else if (m === 'settings') settingsModal();
   else if (m === 'shop') openShop();
   else if (m === 'tp') teleportTop();
+  else if (m === 'stab') { const lv = stabLv(); toast('Mine stability: ' + STAB[lv][0] + ' (' + mined.toLocaleString('en-US') + ' / ' + MINE_MAX.toLocaleString('en-US') + ' blocks mined below 2 m). At the limit the mine collapses and a new one begins'); }
+  else if (m === 'doreset') { if (GP >= RESET_GP && !resetting) { GP -= RESET_GP; closeModal(); doReset(false); } }
   else if (m === 'zin') setZoom(zoomT * 1.25);
   else if (m === 'zout') setZoom(zoomT / 1.25);
   else if (m === 'zreset') setZoom(1);
@@ -1913,6 +2157,11 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
         ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.moveTo(cx - r * .75, cy - r * 1.1); ctx.lineTo(cx - r * .1, cy - r * 1.3); ctx.lineTo(cx - r * .3, cy - r * .35); ctx.lineTo(cx - r * .75, cy - r * .1); ctx.closePath(); ctx.fill();
         ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.moveTo(cx + r * .35, cy + r * .2); ctx.lineTo(cx + r * .85, cy + r * .6); ctx.lineTo(cx + r * .5, cy + r * 1.2); ctx.lineTo(cx + r * .1, cy + r * .8); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = 'rgba(120,40,0,.35)'; ctx.lineWidth = Math.max(.7, r * .06); ctx.beginPath(); ctx.moveTo(cx - r * .3, cy - r * .35); ctx.lineTo(cx + r * .2, cy + r * .2); ctx.lineTo(cx + r * .1, cy + r * .8); ctx.stroke();
+      } else if (I.gx === 'fog') {   // a soft white haze with a lush blue glow gathered on one side, like a moonstone
+        const hz = ctx.createRadialGradient(cx - r * .3, cy - r * .35, 0, cx - r * .3, cy - r * .35, r * 1.15); hz.addColorStop(0, 'rgba(255,255,255,.9)'); hz.addColorStop(.6, 'rgba(255,255,255,.35)'); hz.addColorStop(1, 'rgba(255,255,255,0)');
+        const bl = ctx.createRadialGradient(cx + r * .55, cy + r * .5, 0, cx + r * .55, cy + r * .5, r * 1.0); bl.addColorStop(0, 'rgba(25,100,240,.6)'); bl.addColorStop(1, 'rgba(25,100,240,0)');
+        ctx.fillStyle = bl; ctx.fillRect(cx - r * 1.4, cy - r * 1.4, r * 2.8, r * 2.8); ctx.fillStyle = hz; ctx.fillRect(cx - r * 1.4, cy - r * 1.4, r * 2.8, r * 2.8);
+        ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = Math.max(.8, r * .1); ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r * .72, 3.5, 4.6); ctx.stroke();
       } else if (I.gx === 'gleam') {   // facet lines out to the corners and a few bright refraction flares
         const n = I.gn; ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = Math.max(.7, r * .06); ctx.beginPath();
         for (let q = 0; q < n; q++) { const a = q * 6.28318 / n - 1.5708 + rt; ctx.moveTo(cx + Math.cos(a) * r * .5, cy + Math.sin(a) * r * .5); ctx.lineTo(cx + Math.cos(a) * r * 1.3, cy + Math.sin(a) * r * 1.3); }
@@ -2006,6 +2255,9 @@ function paintTile(t, i, j, sx, sy, sz, fine, part) {
   if (I.bx === 'streak') {   // a couple of white streaks across the whole block
     ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineCap = 'round';
     for (let k = 0; k < 3; k++) { ctx.lineWidth = Math.max(1, sz * (.035 + .02 * hash(i, j, 85 + k))); ctx.beginPath(); const y0 = (.1 + .8 * hash(i, j, 80 + k)) * sz, y1 = (.1 + .8 * hash(i, j, 83 + k)) * sz; ctx.moveTo(sx + sz * .05, sy + y0); ctx.quadraticCurveTo(sx + sz * (.35 + .3 * hash(i, j, 88 + k)), sy + (y0 + y1) / 2 + (hash(i, j, 91 + k) - .5) * sz * .5, sx + sz * .95, sy + y1); ctx.stroke(); }
+  } else if (I.bx === 'pearl') {   // pearly: a soft white sheen up in one corner and a cool blue bloom in the other
+    const ph = ctx.createRadialGradient(sx + sz * .3, sy + sz * .25, 0, sx + sz * .3, sy + sz * .25, sz * .75); ph.addColorStop(0, 'rgba(255,255,255,.75)'); ph.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = ph; ctx.fillRect(sx, sy, sz, sz);
+    const pb = ctx.createRadialGradient(sx + sz * .85, sy + sz * .9, 0, sx + sz * .85, sy + sz * .9, sz * .7); pb.addColorStop(0, 'rgba(60,130,240,.35)'); pb.addColorStop(1, 'rgba(60,130,240,0)'); ctx.fillStyle = pb; ctx.fillRect(sx, sy, sz, sz);
   } else if (I.bx === 'crys') {   // crystalline: pale facets and sharp edges
     ctx.lineJoin = 'miter'; const cx0 = sx + sz * (.3 + .4 * hash(i, j, 95)), cy0 = sy + sz * (.3 + .4 * hash(i, j, 96));
     ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx0, cy0); ctx.lineTo(sx + sz, sy); ctx.closePath(); ctx.fill();
@@ -2133,6 +2385,26 @@ function drawSky(time) {
     }
   }
 }
+// the Reset stand: a little post with a big round button on top (cx = centre, gy = top of the ground)
+function drawResetStand(b, cx, gy) {
+  const near = nearBuilding() === b, pr = near ? 1 + .05 * Math.sin(gt * 6) : 1;
+  const night = rgbs(mixc([91, 84, 112], [236, 231, 248], nightA));
+  ctx.fillStyle = '#d9cbb3'; rr(cx - TS * .55, gy - TS * .16, TS * 1.1, TS * .16, TS * .06); ctx.fill();          // foot plate
+  ctx.fillStyle = b.body; rr(cx - TS * .17, gy - TS * 1.2, TS * .34, TS * 1.1, TS * .06); ctx.fill();            // post
+  ctx.fillStyle = 'rgba(160,130,90,.18)'; ctx.fillRect(cx + TS * .02, gy - TS * 1.2, TS * .15, TS * 1.1);
+  ctx.fillStyle = b.roof; rr(cx - TS * .6, gy - TS * 1.9, TS * 1.2, TS * .78, TS * .2); ctx.fill();               // head
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; rr(cx - TS * .52, gy - TS * 1.83, TS * 1.04, TS * .24, TS * .12); ctx.fill();
+  const by = gy - TS * 1.46, R = TS * .27 * pr;                                                                    // the button
+  if (near) { const g = ctx.createRadialGradient(cx, by, R * .6, cx, by, R * 2.1); g.addColorStop(0, 'rgba(255,170,90,.45)'); g.addColorStop(1, 'rgba(255,170,90,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, by, R * 2.1, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, by, R + TS * .06, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f2a65a'; ctx.beginPath(); ctx.arc(cx, by, R, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(cx - R * .25, by - R * .35, R * .5, R * .3, -.4, 0, 7); ctx.fill();
+  const ar = R * .5; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2, TS * .07); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(cx, by, ar, -.4, 4.5); ctx.stroke();
+  const ex = cx + Math.cos(-.4) * ar, ey = by + Math.sin(-.4) * ar; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(ex - TS * .02, ey - TS * .14); ctx.lineTo(ex + TS * .14, ey + TS * .05); ctx.lineTo(ex - TS * .11, ey + TS * .07); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = night; ctx.font = '800 ' + Math.round(TS * .3) + 'px Nunito, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(b.sign, cx, gy - TS * 2.02); ctx.textAlign = 'left';
+}
 function draw(time) {
   gt = time;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2203,6 +2475,7 @@ function draw(time) {
   for (const b of BUILDINGS) {
     const hx = (b.x - 1 - camx) * TS + VW / 2, hy = (surf[b.x] - 2 - camy) * TS + VH / 2;
     if (hx < -TS * 5 || hx > VW + TS * 5) continue;
+    if (b.id === 'reset') { drawResetStand(b, (b.x + .5 - camx) * TS + VW / 2, (surf[b.x] - camy) * TS + VH / 2); continue; }
     ctx.fillStyle = b.body; ctx.fillRect(hx, hy, TS * 3, TS * 2);
     ctx.fillStyle = b.roof; ctx.beginPath();
     ctx.moveTo(hx - TS * .3, hy); ctx.lineTo(hx + TS * 1.5, hy - TS * 1.1); ctx.lineTo(hx + TS * 3.3, hy); ctx.closePath(); ctx.fill();
@@ -2361,37 +2634,38 @@ const COST_RUN = [100, 130, 170, 220, 290, 380, 500, 650, 850, 1100].map(k => k 
 let runX = 0;                                                  // extra trial seconds bought (0-10)
 const runSec = () => RUN_BASE + runX;
 const PIECES = {   // usd is in cents. gp is Gem Power
-  ramp:  { n: 'Ramp',     d: 'A solid triangle. Marbles roll down its slope.',                                       usd: 30000, gp: 4000 },
-  rampf: { n: 'Platform-Compatible Ramp', short: 'Plat. Ramp', d: 'A ramp whose low end is flush with a Platform. Rotate once to flip it left or right.', usd: 36000, gp: 4800 },
-  cramp: { n: 'Curvy Ramp', short: 'Curvy Ramp', d: 'A ramp with a rounded, bowl-shaped slope: marbles drop steeply, then curve smoothly out to the side.', usd: 39000, gp: 5200 },
-  cramf: { n: 'Platform-Compatible Curvy Ramp', short: 'Plat. Curvy', d: 'A Curvy Ramp whose low end is flush with a Platform. Rotate once to flip it left or right.', usd: 48000, gp: 6400 },
-  plat:  { n: 'Platform', d: 'A flat plank: use it as a floor, a ceiling or a wall.',                                usd: 7500,  gp: 1500 },
-  spr:   { n: 'Springer', d: 'A plank on a spring. Hit its top face and a marble bounces off and gains +1 energy, once per marble. Any other hit is a plain plank.', usd: 240000, gp: 32000, ore: [6, 6] },
-  upg:   { n: 'Upgrader', d: 'A tunnel. Each marble that passes through gets ×1.05 energy, once per marble.',      usd: 60000, gp: 8000, ore: [7, 5] },
-  bst:   { n: 'Booster', d: 'A conveyor tunnel. The first Booster a marble rolls through gives it ×1.08 energy and nudges it the way the arrow points. A marble can only be boosted by one Booster.', usd: 96000, gp: 12800, ore: [7, 7] },
-  elz:   { n: 'Energizing Lazer', short: 'Energizing', d: 'A 1×1 emitter that fires a beam through the 3 squares in front of it. The beam can pass through other pieces. A marble crossing a beam for the first time gains +2 energy. A marble can be energized by up to 5 different Energizing Lazers.', usd: 1350000, gp: 180000, ore: [15, 4] },
-  rlz:   { n: 'Refining Lazer', short: 'Refining', d: 'Like the Energizing Lazer, but its beam multiplies a marble\'s energy by ×1.05 the first time the marble crosses it. A marble can be refined by up to 5 different Refining Lazers.', usd: 2700000, gp: 360000, ore: [16, 4] },
-  big:   { n: 'THE BIG-RADER', short: 'BIG-RADER', d: 'A huge 3×3 factory machine with a straight 3-long tunnel through its middle row, like three Upgraders in a row. Each marble gets ×1.5 energy from a given BIG-RADER once (it flows through any further times). A marble can use any number of different BIG-RADERs.', usd: 3600000, gp: 480000, ore: [18, 5], ore2: [17, 5] },
-  spin:  { n: 'Spinner-M', short: 'Spinner-M', d: 'A 2×2 plus-shaped blade that spins slowly (0.8 turns a second) inside a faint green circle, batting marbles around. The first time a marble enters its circle it gains +4 energy, once per marble per Spinner-M.', usd: 1800000, gp: 240000, ore: [20, 4] },
-  cup:   { n: 'C-Upgrader', d: 'A 2×2 curved C tunnel. A marble that rolls round the bend and out the other arm gets ×1.3 energy, once per marble. Works whichever way it faces.', usd: 390000, gp: 52000, ore: [8, 5] },
-  flt:   { n: 'Floater',  d: 'Touch its small centre square and a marble floats upward for 3 s and gains +2 energy. One float per marble per Floater; touching another Floater tops the timer back up.', usd: 840000, gp: 112000, ore: [12, 4] },
-  ifl:   { n: 'Inverse Floater', short: 'Inv. Floater', d: 'The Floater\'s opposite. A floating marble that touches its centre square lands at once, with its float timer set to 0, and gains +2 energy, once per marble. It does nothing to a marble that is not floating.', usd: 510000, gp: 68000, ore: [10, 3] },
-  ffl:   { n: 'Free-Floater', short: 'Free-Floater', d: 'A soft pink bubble of anti-gravity filling its whole square. The moment a marble rolls into the square, gravity flips for 3 s and the marble gains +3 energy. A Free-Floater only works once per marble, and only on a marble that is back under normal gravity.', usd: 2400000, gp: 300000, ore: [21, 3] },
-  sgn:   { n: 'Shotgun Upgrader', short: 'Shotgun', d: 'A 2×1 bowl and barrel. A marble drops in the open top, swings round the curve and is fired out of the barrel at huge speed, gaining ×1.15 energy. A marble can be shot by at most 3 different Shotgun Upgraders, and passes through the same one without a second shot. Rotate it to spin the whole piece, and again to aim the barrel the other way.', usd: 3000000, gp: 360000, ore: [25, 3] },
-  mbl:   { n: 'Mar-Blender', short: 'Mar-Blender', d: 'A 3×3 blender. Marbles drop in the top, a one-armed spinner (one turn every 2 seconds) whirls them round the bowl and they are flung out of the chute at the bottom. A marble that goes through gets ×1.6 energy, once per Mar-Blender, and at most 2 different Mar-Blenders can upgrade a marble.', usd: 6000000, gp: 720000, ore: [26, 4], ore2: [27, 3] },
-  cmb:   { n: 'Cambolizer', short: 'Cambolizer', d: 'A hollow pale-blue ring. The first marble to roll into it is caught and held perfectly still for 1 s, gaining +4 energy five times (+20 in all), then released with no speed. While it holds a marble, other marbles pass straight through. Any number of uses, but never the same marble twice.', usd: 7500000, gp: 900000, ore: [28, 3] }
+  ramp:  { n: 'Ramp',     d: 'A solid triangle. Marbles roll down its slope.',                                       usd: 60000, gp: 4000 },
+  rampf: { n: 'Platform-Compatible Ramp', short: 'Plat. Ramp', d: 'A ramp whose low end is flush with a Platform. Rotate once to flip it left or right.', usd: 72000, gp: 4800 },
+  cramp: { n: 'Curvy Ramp', short: 'Curvy Ramp', d: 'A ramp with a rounded, bowl-shaped slope: marbles drop steeply, then curve smoothly out to the side.', usd: 78000, gp: 5200 },
+  cramf: { n: 'Platform-Compatible Curvy Ramp', short: 'Plat. Curvy', d: 'A Curvy Ramp whose low end is flush with a Platform. Rotate once to flip it left or right.', usd: 96000, gp: 6400 },
+  plat:  { n: 'Platform', d: 'A flat plank: use it as a floor, a ceiling or a wall.',                                usd: 15000,  gp: 1500 },
+  spr:   { n: 'Springer', d: 'A plank on a spring. Hit its top face and a marble bounces off and gains +1 energy, once per marble. Any other hit is a plain plank.', usd: 480000, gp: 32000, ore: [6, 6] },
+  upg:   { n: 'Upgrader', d: 'A tunnel. Each marble that passes through gets ×1.05 energy, once per marble.',      usd: 120000, gp: 8000, ore: [7, 5] },
+  bst:   { n: 'Booster', d: 'A conveyor tunnel. The first Booster a marble rolls through gives it ×1.08 energy and nudges it the way the arrow points. A marble can only be boosted by one Booster.', usd: 192000, gp: 12800, ore: [7, 7] },
+  elz:   { n: 'Energizing Lazer', short: 'Energizing', d: 'A 1×1 emitter that fires a beam through the 3 squares in front of it. The beam can pass through other pieces. A marble crossing a beam for the first time gains +2 energy. A marble can be energized by up to 5 different Energizing Lazers.', usd: 2700000, gp: 180000, ore: [15, 4] },
+  rlz:   { n: 'Refining Lazer', short: 'Refining', d: 'Like the Energizing Lazer, but its beam multiplies a marble\'s energy by ×1.05 the first time the marble crosses it. A marble can be refined by up to 5 different Refining Lazers.', usd: 5400000, gp: 360000, ore: [16, 4] },
+  big:   { n: 'THE BIG-RADER', short: 'BIG-RADER', d: 'A huge 3×3 factory machine with a straight 3-long tunnel through its middle row, like three Upgraders in a row. Each marble gets ×1.5 energy from a given BIG-RADER once (it flows through any further times). A marble can use any number of different BIG-RADERs.', usd: 7200000, gp: 480000, ore: [18, 5], ore2: [17, 5] },
+  spin:  { n: 'Spinner-M', short: 'Spinner-M', d: 'A 2×2 plus-shaped blade that spins slowly (0.8 turns a second) inside a faint green circle, batting marbles around. The first time a marble enters its circle it gains +4 energy, once per marble per Spinner-M.', usd: 3600000, gp: 240000, ore: [20, 4] },
+  cup:   { n: 'C-Upgrader', d: 'A 2×2 curved C tunnel. A marble that rolls round the bend and out the other arm gets ×1.3 energy, once per marble. Works whichever way it faces.', usd: 780000, gp: 52000, ore: [8, 5] },
+  flt:   { n: 'Floater',  d: 'Touch its small centre square and a marble floats upward for 3 s and gains +2 energy. One float per marble per Floater; touching another Floater tops the timer back up.', usd: 1680000, gp: 112000, ore: [12, 4] },
+  ifl:   { n: 'Inverse Floater', short: 'Inv. Floater', d: 'The Floater\'s opposite. A floating marble that touches its centre square lands at once, with its float timer set to 0, and gains +2 energy, once per marble. It does nothing to a marble that is not floating.', usd: 1020000, gp: 68000, ore: [10, 3] },
+  ffl:   { n: 'Free-Floater', short: 'Free-Floater', d: 'A soft pink bubble of anti-gravity filling its whole square. The moment a marble rolls into the square, gravity flips for 3 s and the marble gains +3 energy. A Free-Floater only works once per marble, and only on a marble that is back under normal gravity.', usd: 4800000, gp: 300000, ore: [21, 3] },
+  sgn:   { n: 'Shotgun Upgrader', short: 'Shotgun', d: 'A 2×1 bowl and barrel. A marble drops in the open top, swings round the curve and is fired out of the barrel at huge speed, gaining ×1.15 energy. A marble can be shot by at most 3 different Shotgun Upgraders, and passes through the same one without a second shot. Rotate it to spin the whole piece, and again to aim the barrel the other way.', usd: 6000000, gp: 360000, ore: [25, 3] },
+  mbl:   { n: 'Mar-Blender', short: 'Mar-Blender', d: 'A 3×3 blender. Marbles drop in the top, a one-armed spinner (one turn every 2 seconds) whirls them round the bowl and they are flung out of the chute at the bottom. A marble that goes through gets ×1.6 energy, once per Mar-Blender, and at most 2 different Mar-Blenders can upgrade a marble.', usd: 12000000, gp: 720000, ore: [26, 4], ore2: [27, 3] },
+  azf:   { n: 'Azurifier', short: 'Azurifier', d: 'A solid 2×2 block of azurite machinery with a single Upgrader-sized tunnel running through its middle, half a square off the grid, so you will have to feed it creatively. When a marble reaches the glowing core in the middle it is Azurified: ×2 energy, a blue flash and a glowing blue aura for the rest of its run. A marble can only be Azurified once; further Azurifiers just let it pass.', usd: 18000000, gp: 1080000, ore: [29, 3] },
+  cmb:   { n: 'Cambolizer', short: 'Cambolizer', d: 'A hollow pale-blue ring. The first marble to roll into it is caught and held perfectly still for 1 s, gaining +4 energy five times (+20 in all), then released with no speed. While it holds a marble, other marbles pass straight through. Any number of uses, but never the same marble twice.', usd: 15000000, gp: 900000, ore: [28, 3] }
 };
 for (const t in PIECES) { const P = PIECES[t]; P.ol = [P.ore, P.ore2].filter(Boolean); }   // the ores a piece costs
 const PKEYS = Object.keys(PIECES).sort((a, b) => PIECES[a].usd - PIECES[b].usd),   // cheapest first, in the shop and in the factory toolbar
-   PSIZE = { cup: 2, big: 3, spin: 2, sgn: 2, mbl: 3 }, psz = t => PSIZE[t] || 1, rotMask = t => t === 'mbl' || t === 'cmb' ? 0 : t === 'spin' ? 1 : (isF(t) || t === 'sgn') ? 7 : 3,
+   PSIZE = { cup: 2, big: 3, spin: 2, sgn: 2, mbl: 3, azf: 2 }, psz = t => PSIZE[t] || 1, rotMask = t => t === 'mbl' || t === 'cmb' ? 0 : t === 'spin' || t === 'azf' ? 1 : (isF(t) || t === 'sgn') ? 7 : 3,
   pdim = (t, r) => t === 'sgn' ? (((r >> 1) & 1) ? [1, 2] : [2, 1]) : [psz(t), psz(t)],   // footprint (width, height) in squares: the Shotgun Upgrader is 2×1 and turns to 1×2
   isF = t => t === 'rampf' || t === 'cramf';
 const zeroPc = () => { const o = {}; for (const t of PKEYS) o[t] = 0; return o; };
 const SELICON = '<svg viewBox="0 0 24 24" width="30" height="30" style="vertical-align:middle" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14M7.6 5.4L10 3l2.4 2.4M7.6 14.6L10 17l2.4-2.4M5.4 7.6L3 10l2.4 2.4M14.6 7.6L17 10l-2.4 2.4"/><path d="M13.5 13l8 3.3-3.3 1.2-1.3 3.4z" fill="currentColor" stroke-width="1"/></svg>';
-const PCOL = { mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#f4a0a0', '#d97979'], out: ['#ffc2e1', '#e58bbd'] };
-const PNAME = { in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer' };
+const PCOL = { azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#f4a0a0', '#d97979'], out: ['#ffc2e1', '#e58bbd'] };
+const PNAME = { in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier' };
 // how many of each ore it costs to switch a rate on (rarer ore = fewer, but worth far more)
-const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2 };
+const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2 };
 // what each ore does for the marbles. k: start (+energy), gain (x per metre), conv (x at the Processor), upg (+Upgrader multiplier), speed (+% roll speed), size (bigger marbles + gain), marbles (+count)
 const PERK = {
   4:  { k: 'start',   v: 2,   n: 'Kindling' },  5:  { k: 'upg',    v: .02, n: 'Wired' },
@@ -2408,7 +2682,8 @@ const PERK = {
   31: { k: 'upg',     v: .08, n: 'Overdrive' }, 32: { k: 'start', v: 25, n: 'Spark' },
   33: { k: 'conv',    v: .20, n: 'Obsidian' },  34: { k: 'gain',  v: .20, n: 'Bloom' },
   35: { k: 'start',   v: 40,  n: 'Ember' },     36: { k: 'conv',  v: .25, n: 'Forge' },
-  37: { k: 'upg',     v: .10, n: 'Surge' },     38: { k: 'speed', v: .22, n: 'Tempest' }
+  37: { k: 'upg',     v: .10, n: 'Surge' },     38: { k: 'speed', v: .22, n: 'Tempest' },
+  39: { k: 'conv',  v: .30, n: 'Nacre' },    40: { k: 'gain', v: .32, n: 'Crimson' }
 };
 function perkTxt(id) {
   const P = PERK[id]; if (!P) return '';
@@ -2465,6 +2740,7 @@ function baseGeom(t) {
       for (let k = 0; k < 8; k++) { const a = G(k / 8), b = G((k + 1) / 8); out.push([a, b, [b[0], b[1] + BAR], [a[0], a[1] + BAR]]); }
       return out;
     }
+    case 'azf': return [[[0, 0], [2, 0], [2, .5 + BAR], [0, .5 + BAR]], [[0, 1.5 - BAR], [2, 1.5 - BAR], [2, 2], [0, 2]]];   // 2x2: two solid slabs with an Upgrader-sized tunnel between them, centred (so half a square off the grid)
     case 'spin': case 'ffl': case 'cmb': return [];   // the Spinner moves, so the simulation collides with it separately; the Free-Floater is a field, not a body
     case 'sgn': {   // 2 wide, 1 high: a round bowl on the left, then a barrel (floor + top bar) pointing right
       const A = CARC(1 - BAR), out = [];
@@ -2643,6 +2919,46 @@ function drawMarBlender(c) {
   for (let k = 0; k < 5; k++) { const sx = [.18, 2.82, .5, 2.5, 1.5][k], sy = [.8, .8, 2.3, 2.3, .06][k], tw = .5 + .5 * Math.sin(T * 2.6 + k * 1.9); c.fillStyle = 'rgba(255,255,255,' + (.2 + .7 * tw) + ')'; c.beginPath(); c.arc(sx, sy, .02 + .02 * tw, 0, 7); c.fill(); }
   c.strokeStyle = 'rgba(111,240,160,.9)'; c.lineWidth = .035; c.beginPath(); c.moveTo(1.15, 2.95); c.lineTo(1.5, 2.8); c.lineTo(1.85, 2.95); c.stroke();   // exit chevron
 }
+/* Azurifier: a solid block of azurite machinery with the tunnel through its middle and a suspended core that does the upgrading */
+function drawAzurifier(c) {
+  const T = spinT, tt = .5 + BAR, bb = 1.5 - BAR;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  const g = c.createLinearGradient(0, 0, 2, 2); g.addColorStop(0, '#6cc0ff'); g.addColorStop(.4, '#2f78ea'); g.addColorStop(.8, '#1a3fa8'); g.addColorStop(1, '#1a0f5e');
+  const cav = c.createLinearGradient(0, tt, 0, bb); cav.addColorStop(0, '#0b1650'); cav.addColorStop(.5, '#16308c'); cav.addColorStop(1, '#0b1650');
+  c.fillStyle = cav; c.fillRect(0, tt, 2, bb - tt);                                  // the tunnel
+  const slab = (y0, y1) => { c.fillStyle = g; c.strokeStyle = '#14307a'; c.lineWidth = .05; c.beginPath(); c.roundRect ? c.roundRect(.03, y0 + .03, 1.94, y1 - y0 - .06, .12) : c.rect(.03, y0 + .03, 1.94, y1 - y0 - .06); c.fill(); c.stroke(); };
+  slab(0, tt); slab(bb, 2);
+  c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = .03; c.beginPath(); c.moveTo(.16, .09); c.lineTo(1.84, .09); c.moveTo(.16, bb + .09); c.lineTo(1.84, bb + .09); c.stroke();   // top shine
+  c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .025; c.beginPath(); c.moveTo(.03, tt); c.lineTo(1.97, tt); c.moveTo(.03, bb); c.lineTo(1.97, bb); c.stroke();   // lit tunnel edges
+  // plates, rivets
+  c.strokeStyle = 'rgba(10,25,90,.35)'; c.lineWidth = .02; c.strokeRect(.12, .14, 1.76, tt - .26); c.strokeRect(.12, bb + .12, 1.76, tt - .26);
+  c.fillStyle = '#cfe6ff'; for (const [x, y] of [[.1, .12], [1.9, .12], [.1, tt - .1], [1.9, tt - .1], [.1, bb + .1], [1.9, bb + .1], [.1, 1.88], [1.9, 1.88]]) { c.beginPath(); c.arc(x, y, .018, 0, 7); c.fill(); }
+  // LED streaks: bright dashes that run along straight lines aimed at the core
+  c.save(); c.beginPath(); c.rect(.06, .06, 1.88, tt - .1); c.rect(.06, bb + .04, 1.88, tt - .1); c.clip();
+  const srcs = [[.12, .1], [.5, .06], [1.5, .06], [1.88, .1]];
+  for (let k = 0; k < 8; k++) {
+    const q = srcs[k % 4], sx = q[0], sy = k < 4 ? q[1] : 2 - q[1], dx = 1 - sx, dy = 1 - sy, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    c.strokeStyle = 'rgba(190,225,255,.22)'; c.lineWidth = .018; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + ux * L * .8, sy + uy * L * .8); c.stroke();   // the faint rail
+    const u = ((T * .7 + k * .137) % 1) * .75, tail = .16;
+    for (let j = 0; j < 4; j++) { const a = u - tail * j / 4, b = u - tail * (j + 1) / 4; if (b < 0) continue; c.strokeStyle = 'rgba(150,235,255,' + (.95 - j * .22) + ')'; c.lineWidth = .045 - j * .008; c.beginPath(); c.moveTo(sx + ux * L * a, sy + uy * L * a); c.lineTo(sx + ux * L * b, sy + uy * L * b); c.stroke(); }
+  }
+  c.restore();
+  // the core: held in the middle of the tunnel on thin brackets
+  c.strokeStyle = 'rgba(160,215,255,.8)'; c.lineWidth = .035; c.beginPath(); c.moveTo(1, tt + .02); c.lineTo(1, .78); c.moveTo(1, bb - .02); c.lineTo(1, 1.22); c.stroke();
+  const pu = .6 + .4 * Math.sin(T * 3), gl = c.createRadialGradient(1, 1, 0, 1, 1, .5); gl.addColorStop(0, 'rgba(130,230,255,' + (.55 + .25 * pu) + ')'); gl.addColorStop(1, 'rgba(60,150,255,0)');
+  c.fillStyle = gl; c.beginPath(); c.arc(1, 1, .5, 0, 7); c.fill();
+  c.save(); c.translate(1, 1); c.rotate(T * .8);
+  c.strokeStyle = 'rgba(190,240,255,.8)'; c.lineWidth = .02; c.beginPath(); c.ellipse(0, 0, .3, .13, 0, 0, 7); c.stroke();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(.3, 0, .022, 0, 7); c.arc(-.3, 0, .022, 0, 7); c.fill();
+  c.restore();
+  c.save(); c.translate(1, 1); c.rotate(Math.PI / 4);   // an azurite crystal, cut like a gem
+  const cr = .17, cg = c.createLinearGradient(-cr, -cr, cr, cr); cg.addColorStop(0, '#d6f4ff'); cg.addColorStop(.45, '#33b8ff'); cg.addColorStop(1, '#1e5fe0');
+  c.fillStyle = cg; c.strokeStyle = '#0d2f8f'; c.lineWidth = .03; c.beginPath(); c.rect(-cr, -cr, cr * 2, cr * 2); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.moveTo(-cr, -cr); c.lineTo(cr, -cr); c.lineTo(0, 0); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(10,30,120,.35)'; c.beginPath(); c.moveTo(-cr, cr); c.lineTo(cr, cr); c.lineTo(0, 0); c.closePath(); c.fill();
+  c.restore();
+  const tw = .5 + .5 * Math.sin(T * 5); c.fillStyle = 'rgba(255,255,255,' + (.5 + .5 * tw) + ')'; c.beginPath(); c.arc(.93, .92, .02 + .015 * tw, 0, 7); c.fill();
+}
 function drawPiece(c, t, r, x, y, s, a) {
   const Z = psz(t), rot = t === 'spin' ? 0 : isF(t) ? r >> 1 : r, flip = isF(t) && (r & 1);
   c.save(); c.globalAlpha = a;
@@ -2672,7 +2988,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'cramp' || t === 'cramf') {   // one clean outline (the slices it is built from stay invisible)
     const A = CARC(t === 'cramf' ? 1 - BAR : 1); c.beginPath(); A.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.lineTo(1, 1); c.lineTo(0, 1); c.closePath(); c.fill(); c.stroke();
   } else if (t === 'sgn') drawShotgun(c, col);
-  else if (t === 'mbl') { /* drawn below, in its own colours */ }
+  else if (t === 'mbl' || t === 'azf') { /* drawn below, in its own colours */ }
   else if (t === 'spin') drawSpinnerBody(c, spinT * 6.28318 * .8 * (r & 1 ? -1 : 1));
   else for (const poly of baseGeom(t)) { c.beginPath(); poly.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.closePath(); c.fill(); c.stroke(); }
   if (t === 'bst') {   // conveyor belt: dashes run along both rails the way the Booster pushes, with an arrow in the middle
@@ -2690,6 +3006,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'ffl') drawFreeFloater(c);
   if (t === 'cmb') drawCambolizer(c);
   if (t === 'mbl') drawMarBlender(c);
+  if (t === 'azf') drawAzurifier(c);
   if (t === 'flt' || t === 'ifl') { const bl = t === 'ifl'; c.fillStyle = bl ? '#3552d6' : '#f7b3d3'; c.strokeStyle = bl ? '#1c2f86' : '#e58bbd'; c.lineWidth = .05; c.beginPath(); c.rect(.37, .37, .26, .26); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(.43, .43, .06, .06); }
   if (isLz(t)) {   // emitter: a dark lens facing the beam
     const en = t === 'elz'; c.fillStyle = en ? '#b87800' : '#0f7284'; c.beginPath(); c.arc(.56, .5, .24, -1.5708, 1.5708); c.closePath(); c.fill();
@@ -2745,7 +3062,7 @@ function fCollide(m, poly) {
 function fStart() {
   const inp = fLay.find(q => q.t === 'in'), out = fLay.find(q => q.t === 'out');
   if (!inp || !out) { toast('Place an Input and a Processor first'); return; }
-  const M = fMods(fOre), grid = Array.from({ length: GW * GH }, () => []), upgs = [], cups = [], bsts = [], lzs = [], bigs = [], spins = [], ffls = [], sgs = [], mbls = [], cams = [];
+  const M = fMods(fOre), grid = Array.from({ length: GW * GH }, () => []), upgs = [], cups = [], bsts = [], lzs = [], bigs = [], spins = [], ffls = [], sgs = [], mbls = [], cams = [], azfs = [];
   for (const q of fLay) {
     for (const poly of geom(q.t, q.r)) {
       const w = poly.map(v => [v[0] + q.x, v[1] + q.y]);
@@ -2755,10 +3072,10 @@ function fStart() {
       let x0 = 99, x1 = -1, y0 = 99, y1 = -1; for (const v of w) { x0 = Math.min(x0, v[0]); x1 = Math.max(x1, v[0]); y0 = Math.min(y0, v[1]); y1 = Math.max(y1, v[1]); }
       for (let j = Math.max(0, Math.floor(y0 + 1e-6)); j <= Math.min(GH - 1, Math.floor(y1 - 1e-6)); j++) for (let i = Math.max(0, Math.floor(x0 + 1e-6)); i <= Math.min(GW - 1, Math.floor(x1 - 1e-6)); i++) grid[j * GW + i].push(w);
     }
-    if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q);
+    if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q); else if (q.t === 'azf') azfs.push(q);
   }
-  const marbles = []; for (let i = 0; i < M.N; i++) marbles.push({ at: i * .6, k: i, st: 'wait', x: 0, y: 0, vx: 0, vy: 0, e: M.start, r: M.r, used: new Set(), cs: new Map(), fl: 0, sg: 0, sgt: 0, sgv: 0, mb: 0, cap: null });
-  fsim = { cols: fMarbleCols(fOre), t: 0, M, grid, upgs, cups, bsts, lzs, bigs, spins, ffls, sgs, mbls, cams, cst: new Map(cams.map(q => [q, { cap: null, ct: 0, paid: 0 }])), inp, out, dir: [[0, 1], [-1, 0], [0, -1], [1, 0]][inp.r], marbles, total: 0, done: false, acc: 0, pops: [], quiet: false };
+  const marbles = []; for (let i = 0; i < M.N; i++) marbles.push({ at: i * .6, k: i, st: 'wait', x: 0, y: 0, vx: 0, vy: 0, e: M.start, r: M.r, used: new Set(), cs: new Map(), fl: 0, sg: 0, sgt: 0, sgv: 0, mb: 0, az: 0, cap: null });
+  fsim = { cols: fMarbleCols(fOre), t: 0, M, grid, upgs, cups, bsts, lzs, bigs, spins, ffls, sgs, mbls, cams, azfs, flashes: [], cst: new Map(cams.map(q => [q, { cap: null, ct: 0, paid: 0 }])), inp, out, dir: [[0, 1], [-1, 0], [0, -1], [1, 0]][inp.r], marbles, total: 0, done: false, acc: 0, pops: [], quiet: false };
   fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fPanel(); sfx.fstart(); const mb = document.getElementById('mbox'); if (mb) mb.scrollTop = 0;
 }
 const fHash = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
@@ -2818,6 +3135,10 @@ function fStep(S) {
         const d = BELT[q.r & 3], al = (m.x - q.x - 1.5) * d[0] + (m.y - q.y - 1.5) * d[1], pp = Math.abs(-(m.x - q.x - 1.5) * d[1] + (m.y - q.y - 1.5) * d[0]);
         if (Math.abs(al) < .5 && pp < .34) { const bm = 1.5 + (M.upg - 1.05); m.used.add(q); m.e *= bm; S.pops.push({ x: m.x, y: m.y - .3, txt: '×' + bm.toFixed(2), t: 0, c: '#c4384f' }); if (!S.quiet) sfx.fup(); }
       }
+    }
+    for (const q of S.azfs) {   // the Azurifier: when a marble reaches the core it is Azurified, once in its whole run
+      if (m.az || m.used.has(q)) continue;
+      if (Math.hypot(m.x - q.x - 1, m.y - q.y - 1) < .3) { const am = 2 + (M.upg - 1.05); m.az = 1; m.used.add(q); m.e *= am; S.pops.push({ x: m.x, y: m.y - .3, txt: '×' + am.toFixed(2), t: 0, c: '#1e5fe0' }); if (!S.quiet) { S.flashes.push({ x: q.x + 1, y: q.y + 1, t: 0 }); sfx.fup(); } }
     }
     for (const q of S.lzs) {   // a beam reaches 3 squares out from its emitter, through anything in the way. each marble is changed once per emitter, by at most 5 of each kind
       const d = BELT[q.r & 3], dx = m.x - q.x - .5, dy = m.y - q.y - .5, al = dx * d[0] + dy * d[1], pp = Math.abs(-dx * d[1] + dy * d[0]);
@@ -2941,6 +3262,7 @@ function pieceInfo(t) {
     flt: 'Upgrade: +2 energy and 3 s of floating when a marble touches its centre, once per marble per Floater.',
     ffl: 'Upgrade: +3 energy and 3 s of floating the moment a marble rolls into its square, once per marble per Free-Floater. Only works on a marble that is back under normal gravity.',
     mbl: 'Upgrade: ×' + (1.6 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that is carried through the bowl and out of the chute, once per marble per Mar-Blender. A marble can be upgraded by at most 2 different Mar-Blenders.',
+    azf: 'Upgrade: ×' + (2 + (M.upg - 1.05)).toFixed(2) + ' energy when a marble reaches the glowing core in the middle of the tunnel, plus a blue flash and a blue aura. A marble can only be Azurified once: later Azurifiers let it pass.',
     cmb: 'Upgrade: holds a marble still for 1 s and gives it +4 energy five times (+20), once per marble per Cambolizer. Marbles that arrive while it is busy pass through.',
     sgn: 'Upgrade: ×' + (1.15 + (M.upg - 1.05)).toFixed(2) + ' energy and a very fast shot out of the barrel, once per marble per Shotgun Upgrader. A marble can be shot by at most 3 different Shotguns.' };
   return { n: I ? I.n : P.n, d: I ? I.d : P.d, e: I ? I.e : eff[t], up: !I && /^Upgrade/.test(eff[t]) };
@@ -3124,11 +3446,24 @@ function fDraw(cvs) {
       if (m.st !== 'live') continue;
       const x = m.x * s, y = m.y * s, r = m.r * s;
       c.fillStyle = 'rgba(120,80,130,.18)'; c.beginPath(); c.arc(x + 1.5, y + 2.5, r, 0, 7); c.fill();
+      if (m.az) {   // Azurified: a soft blue aura and a few sparkles
+        const ag = c.createRadialGradient(x, y, r * .5, x, y, r * 2.1); ag.addColorStop(0, 'rgba(90,190,255,.55)'); ag.addColorStop(1, 'rgba(60,140,255,0)'); c.fillStyle = ag; c.beginPath(); c.arc(x, y, r * 2.1, 0, 7); c.fill();
+      }
       if (m.fl > 0) { c.fillStyle = 'rgba(255,170,215,.28)'; c.beginPath(); c.arc(x, y, r * 1.7, 0, 7); c.fill(); }
       drawMarble(c, x, y, r, S.cols, m.x * 2.2 + m.y);
+      if (m.az) for (let k = 0; k < 3; k++) { const ph = (S.t * 1.3 + k / 3 + m.k * .21) % 1, an = k * 2.1 + S.t * 2 + m.k, d = r * (1.25 + .9 * ph), sx = x + Math.cos(an) * d, sy = y + Math.sin(an) * d - ph * r * .6, q = r * .22 * (1 - ph); c.fillStyle = 'rgba(200,240,255,' + (1 - ph) + ')'; c.beginPath(); c.moveTo(sx, sy - q * 2); c.lineTo(sx + q * .6, sy - q * .6); c.lineTo(sx + q * 2, sy); c.lineTo(sx + q * .6, sy + q * .6); c.lineTo(sx, sy + q * 2); c.lineTo(sx - q * .6, sy + q * .6); c.lineTo(sx - q * 2, sy); c.lineTo(sx - q * .6, sy - q * .6); c.closePath(); c.fill(); }
       if (m.fl > 0) { c.strokeStyle = '#ff8fcb'; c.lineWidth = Math.max(2, r * .25); c.beginPath(); c.arc(x, y, r * 1.35, -1.57, -1.57 + 6.283 * m.fl / 3); c.stroke(); }
       c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = Math.max(1.5, r * .22); c.beginPath(); c.arc(x, y, r * .62, 3.6, 4.7); c.stroke();
       if (s >= 24) { c.fillStyle = uiNight ? '#ece7f8' : '#5b5470'; c.font = '800 ' + Math.round(s * .3) + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText(Math.floor(m.e), x, y - r - 4); }
+    }
+    for (let i = S.flashes.length - 1; i >= 0; i--) {   // the Azurify flash: a bloom, a ring and a four-point star
+      const f = S.flashes[i]; f.t += fDt; const e = f.t / .7; if (e >= 1) { S.flashes.splice(i, 1); continue; }
+      const fx0 = f.x * s, fy0 = f.y * s, k = 1 - e, ez = 1 - k * k;
+      const bg = c.createRadialGradient(fx0, fy0, 0, fx0, fy0, s * (.4 + 1.3 * ez)); bg.addColorStop(0, 'rgba(235,250,255,' + .85 * k + ')'); bg.addColorStop(.35, 'rgba(90,190,255,' + .5 * k + ')'); bg.addColorStop(1, 'rgba(40,110,255,0)');
+      c.fillStyle = bg; c.beginPath(); c.arc(fx0, fy0, s * (.4 + 1.3 * ez), 0, 7); c.fill();
+      c.strokeStyle = 'rgba(160,225,255,' + k + ')'; c.lineWidth = Math.max(1.5, s * .05 * k); c.beginPath(); c.arc(fx0, fy0, s * (.2 + 1.1 * ez), 0, 7); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,' + k + ')'; c.lineWidth = Math.max(1.5, s * .06 * k); c.lineCap = 'round'; c.beginPath();
+      const ln = s * (.2 + 1.0 * ez); c.moveTo(fx0 - ln, fy0); c.lineTo(fx0 + ln, fy0); c.moveTo(fx0, fy0 - ln * .8); c.lineTo(fx0, fy0 + ln * .8); c.stroke();
     }
     for (let i = S.pops.length - 1; i >= 0; i--) {
       const p = S.pops[i]; p.t += fDt; if (p.t > 1) { S.pops.splice(i, 1); continue; }
@@ -3188,7 +3523,7 @@ function frame(now) {
   for (let i = snaps.length - 1; i >= 0; i--) { snaps[i].t += dt; if (snaps[i].t > .24) snaps.splice(i, 1); }
   { const tr = stoneTier(depth()); if (lastTier >= 0 && tr > lastTier) toast('Everything down here is tougher: ' + STONE_MUL[tr] + 'x harder to break'); lastTier = tr; }
   uiT -= dt; if (uiT <= 0) { ui(); uiT = .15; }
-  draw(now / 1000);
+  draw(now / 1000); drawGauge(); placeGains();
   requestAnimationFrame(frame);
 }
 
