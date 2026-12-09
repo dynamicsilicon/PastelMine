@@ -977,9 +977,10 @@ function act(a) {
     GP -= COST_RUN[runX]; runX++; sfx.buy(); toast('Factory trial runs now last ' + runSec() + ' seconds');
   } else if (a.startsWith('fb:')) {
     const [, t, how] = a.split(':'), P = PIECES[t]; if (!P) return;
-    if (P.ol.some(o => (inv[o[0]] | 0) < o[1]) || (PMAX[t] && fPc[t] >= PMAX[t])) return;
-    if (how === 'c') { if (cash < P.usd) return; cash -= P.usd; } else { if (GP < P.gp) return; GP -= P.gp; }
-    for (const o of P.ol) inv[o[0]] -= o[1];
+    const Q = pPrice(t);
+    if (Q.ol.some(o => (inv[o[0]] | 0) < o[1]) || (PMAX[t] && fPc[t] >= PMAX[t])) return;
+    if (how === 'c') { if (cash < Q.usd) return; cash -= Q.usd; } else { if (GP < Q.gp) return; GP -= Q.gp; }
+    for (const o of Q.ol) inv[o[0]] -= o[1];
     fPc[t]++; sfx.buy(); toast('Bought a ' + P.n + ' for the Factory');
   } else return;
   ui(); save();
@@ -1384,10 +1385,10 @@ function shopModal() {
     : '<div class="shoprow"><div>Factory trial run · 20 s<small>Longest trial run unlocked</small></div><button disabled>Max</button></div>';
   h += '<h4 style="margin:14px 0 0">Factory pieces</h4><p style="margin:2px 0 0;font-size:12px">Build a marble run at the Factory. Pay with money or Gem Power.</p>';
   for (const t of PKEYS) {
-    const P = PIECES[t], capd = PMAX[t] && fPc[t] >= PMAX[t], okO = !capd && P.ol.every(o => (inv[o[0]] | 0) >= o[1]);
-    const chip = P.ol.length ? '<div class="chips" style="margin:6px 0 0">' + P.ol.map(ore => '<span class="chip ' + ((inv[ore[0]] | 0) >= ore[1] ? 'ok' : 'no') + '">' + iconSVG(ore[0], 16) + ore[1] + ' ' + INFO[ore[0]].n + ' <small>Held: ' + (inv[ore[0]] | 0) + '</small></span>').join('') + '</div>' : '';
+    const P = PIECES[t], Q = pPrice(t), capd = PMAX[t] && fPc[t] >= PMAX[t], okO = !capd && Q.ol.every(o => (inv[o[0]] | 0) >= o[1]);
+    const chip = Q.ol.length ? '<div class="chips" style="margin:6px 0 0">' + Q.ol.map(ore => '<span class="chip ' + ((inv[ore[0]] | 0) >= ore[1] ? 'ok' : 'no') + '">' + iconSVG(ore[0], 16) + ore[1] + ' ' + INFO[ore[0]].n + ' <small>Held: ' + (inv[ore[0]] | 0) + '</small></span>').join('') + '</div>' : '';
     h += '<div class="shoprow fprow"><canvas data-pc="' + t + '" width="88" height="88"></canvas><div>' + P.n + ' · owned ' + fPc[t] + (capd ? ' (max)' : '') + '<small>' + P.d + '</small>' + chip + '</div>' +
-      '<div class="fbuy"><button data-act="fb:' + t + ':c"' + (cash >= P.usd && okO ? '' : ' disabled') + '>' + money(P.usd) + '</button><button data-act="fb:' + t + ':g"' + (GP >= P.gp && okO ? '' : ' disabled') + '>' + gpIcon(15) + fmtGP(P.gp) + '</button></div></div>';
+      '<div class="fbuy"><button data-act="fb:' + t + ':c"' + (cash >= Q.usd && okO ? '' : ' disabled') + '>' + money(Q.usd) + '</button><button data-act="fb:' + t + ':g"' + (GP >= Q.gp && okO ? '' : ' disabled') + '>' + gpIcon(15) + fmtGP(Q.gp) + '</button></div></div>';
   }
   h += '<div class="rowb"><button data-m="close">Close</button></div>';
   openModal(h, 'shop');
@@ -2341,6 +2342,7 @@ const sfx = {
     snd('crunch2', { v: .6, r: .75, j: .05, lp: 7000, gap: .12, key: 'dvg2' }); snd('crunch', { v: .5, r: .6, j: .06, lp: 5000, d: .012, gap: .12, key: 'dvg3' }); snd('crunch2', { v: .35, r: 1.05, j: .06, d: .03, gap: .12, key: 'dvg4' });
     snd('thump', { v: .55, r: .75, lp: 2200, gap: .12, key: 'dvg5' }); snd('clunk', { v: .35, r: .8, gap: .12, key: 'dvg6' });
   },
+  zenith() { [1, 1.26, 1.5, 1.89, 2.52].forEach((r, i) => snd('ching', { v: .3, r, d: i * .075, key: 'zn' + i })); snd('thump', { v: .35, r: 1.4, key: 'znt' }); snd('door', { v: .18, r: 2.2, d: .05, key: 'znd' }); },
   glitch() { snd('click3', { v: .16, r: 2 + Math.random(), j: .3, lp: 7000, gap: .05, key: 'gl1' }); snd('click3', { v: .12, r: 1.2 + Math.random(), d: .045, key: 'gl2' }); snd('clickLo', { v: .3, r: 2.4, d: .09, key: 'gl3' }); },
   fup() { snd('drop', { v: .3, r: 1.9, j: .05, gap: .08, key: 'fup' }); },
   fdel() { snd('drop', { v: .5, r: 1.5, j: .05, gap: .05, key: 'fdl' }); snd('click3', { v: .35, r: 1.3, key: 'fdl2' }); },
@@ -3149,6 +3151,9 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   azf:   { n: 'Azurifier', short: 'Azurifier', d: 'A solid 2×2 block of azurite machinery with a single Upgrader-sized tunnel running through its middle, half a square off the grid, so you will have to feed it creatively. When a marble reaches the glowing core in the middle it is Azurified: ×2 energy, a blue flash and a glowing blue aura for the rest of its run. A marble can only be Azurified once; further Azurifiers just let it pass.', usd: 18000000, gp: 1080000, ore: [29, 3] },
   dcb:   { n: 'Decibowl', short: 'Decibowl', d: 'A 3×2 bowl of Achroite white and Chrysoberyl lime with a hole in its bottom middle, and a little speaker orb blocking the top middle so marbles have to roll round the bowl first. A marble that drops in from the top and falls out through the hole gains +35 energy, once per marble per Decibowl. It only turns upright or upside down.', usd: 24000000, gp: 1440000, ore: [31, 3], ore2: [32, 3] },
   chb:   { n: 'Chromobowl', short: 'Chromobowl', d: 'A 3×2 bowl of glitching green circuitry, laid out like the Decibowl: a hole in its bottom middle and a core blocking the top middle. A marble that drops in from the top is corrupted: it glitches, and its energy readout turns to garbage until it comes out of the hole. Out of the hole it gets a random multiplier: ×0 (15%), ×1.5 (10%), ×2 (20%), ×3 (40%), ×4 (10%) or ×6 (5%). Once per marble per Chromobowl, and a marble can only pass through 3 of them. It only turns upright or upside down.', usd: 66000000, gp: 3960000, ore: [41, 3] },
+  chr:   { n: 'Chronostasis', short: 'Chronostasis', d: 'A 3×3 clockwork tunnel that curves from the top left square down to the bottom right, with an upgrader pad halfway round. A big clock on the piece makes one full turn every second: a marble that touches the pad is multiplied by the hour the hand is pointing at, divided by 2 (11 o\'clock = ×5.5, 12 o\'clock = ×6). Once per marble per Chronostasis, and a marble can only use one Chronostasis.', usd: 78000000, gp: 4680000, ore: [42, 3], ore2: [43, 3] },
+  gmb:   { n: "Gambler's Fallacy", short: "Gambler's", d: 'A 3×3 roulette casino: marbles drop in the top, tumble round a roulette wheel with a four-armed golden spinner in the middle (a quarter turn every second or so) and fall out of the bottom. A marble that comes out gains a lucky-dip amount of energy: every whole number from -50 to +150 is equally likely (it can\'t go below 0). The same run always plays out the same way. Once per marble per Gambler\'s Fallacy, and a marble can pass at most 2 of them.', usd: 60000000, gp: 3600000, ore: [44, 2], ore2: [39, 3] },
+  zen:   { n: 'The Zenith', short: 'The Zenith', d: 'A 2×2 piece with a 1½×1½ rainbow-and-black Ammolite lazer in the middle that fires a 1-wide beam 4 squares ahead. A marble crossing the beam for the first time is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, rising towards ×4 the more you buy (shown on the lazer). Once per marble per Zenith, and a marble can use only one Zenith. Each extra Zenith costs more money and Gem Power than the last, and from the third on more Ammolite too (1, 1, 2, 2, 3, 4...).', usd: 100000000, gp: 6000000, ore: [45, 1] },
   alz:   { n: 'Aleph-Z', short: 'Aleph-Z', d: 'A 4×4 black hole: nothing else fits inside its circle. Marbles that enter the circle are pulled towards the singularity in the middle, harder the closer they get. A marble that leaves the circle gains +1 energy for barely entering, rising exponentially to +100 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-Z, and at most 3 Aleph-Zs can pay a marble.', usd: 36000000, gp: 2160000, ore: [33, 4] },
   rsp:   { n: 'Richter Springer', short: 'Richter Spr.', d: 'A flashy orange Springer that hits three times as hard. Hit its top face and a marble is hurled off at 3× the bounce and gains +3 energy, once per marble per Richter Springer. If the same marble hits it again it just gives a normal Springer bounce and +0 energy. A marble can use any number of different Richter Springers.', usd: 9600000, gp: 640000, ore: [36, 2] },
   pso:   { n: 'Portal-SO', short: 'Portal-SO', d: 'A deep blue arch with a swirling portal inside. A marble that rolls into one Portal-SO comes out of the other, keeping its speed, turned to leave through the other portal\'s mouth, like the Portal games. It gives no upgrade. Marbles can use it as often as they like. Only 2 Portal-SOs can be bought and placed.', usd: 14400000, gp: 960000, ore: [37, 3] },
@@ -3159,16 +3164,18 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   cmb:   { n: 'Cambolizer', short: 'Cambolizer', d: 'A hollow pale-blue ring. The first marble to roll into it is caught and held perfectly still for 1 s, gaining +4 energy five times (+20 in all), then released with no speed. While it holds a marble, other marbles pass straight through. Any number of uses, but never the same marble twice.', usd: 15000000, gp: 900000, ore: [28, 3] }
 };
 for (const t in PIECES) { const P = PIECES[t]; P.ol = [P.ore, P.ore2].filter(Boolean); }   // the ores a piece costs
+const ZEN_G = 1.7, zenMul = n => 4 - 4 / (Math.max(1, n) + 1);   // The Zenith: each one you own makes the next cost 1.7x as much; the multiplier is 4 - 4/(x+1)
+const pPrice = t => { const P = PIECES[t]; if (t !== 'zen') return { usd: P.usd, gp: P.gp, ol: P.ol }; const n = fPc.zen | 0, g = Math.pow(ZEN_G, n); return { usd: Math.round(P.usd * g / 1000) * 1000, gp: Math.round(P.gp * g / 1000) * 1000, ol: [[45, n < 2 ? 1 : n < 4 ? 2 : n - 1]] }; };
 const isDcb = t => t === 'dcb' || t === 'chb';   // the Chromobowl is built exactly like the Decibowl
 const PKEYS = Object.keys(PIECES).sort((a, b) => PIECES[a].usd - PIECES[b].usd),   // cheapest first, in the shop and in the factory toolbar
-   PSIZE = { cup: 2, big: 3, spin: 2, sgn: 2, mbl: 3, azf: 2, dcb: 3, chb: 3, alz: 4, hvg: 3, sta: 2, dvg: 3 }, psz = t => PSIZE[t] || 1, rotMask = t => t === 'mbl' || t === 'cmb' || t === 'alz' ? 0 : t === 'spin' || t === 'azf' || isDcb(t) || t === 'sta' ? 1 : (isF(t) || t === 'sgn') ? 7 : 3,
+   PSIZE = { cup: 2, big: 3, spin: 2, sgn: 2, mbl: 3, azf: 2, dcb: 3, chb: 3, chr: 3, gmb: 3, zen: 2, alz: 4, hvg: 3, sta: 2, dvg: 3 }, psz = t => PSIZE[t] || 1, rotMask = t => t === 'mbl' || t === 'gmb' || t === 'cmb' || t === 'alz' ? 0 : t === 'spin' || t === 'azf' || isDcb(t) || t === 'sta' ? 1 : (isF(t) || t === 'sgn') ? 7 : 3,
   pdim = (t, r) => t === 'sgn' ? (((r >> 1) & 1) ? [1, 2] : [2, 1]) : isDcb(t) ? [3, 2] : [psz(t), psz(t)],   // footprint (width, height) in squares: the Shotgun Upgrader is 2×1 and turns to 1×2
   isF = t => t === 'rampf' || t === 'cramf';
 const zeroPc = () => { const o = {}; for (const t of PKEYS) o[t] = 0; return o; };
 const SELICON = '<svg viewBox="0 0 24 24" width="30" height="30" style="vertical-align:middle" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14M7.6 5.4L10 3l2.4 2.4M7.6 14.6L10 17l2.4-2.4M5.4 7.6L3 10l2.4 2.4M14.6 7.6L17 10l-2.4 2.4"/><path d="M13.5 13l8 3.3-3.3 1.2-1.3 3.4z" fill="currentColor" stroke-width="1"/></svg>';
 const PMAX = { pso: 2, psp: 2 };   // portals come in pairs: no more than two of each kind
-const PCOL = { chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#f4a0a0', '#d97979'], out: ['#ffc2e1', '#e58bbd'] };
-const PNAME = { in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', alz: 'Aleph-Z', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP' };
+const PCOL = { gmb: ['#c4132e', '#f0c040'], zen: ['#1a1030', '#ff7ac8'], chr: ['#fff0a8', '#1c3a8a'], chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#f4a0a0', '#d97979'], out: ['#ffc2e1', '#e58bbd'] };
+const PNAME = { in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', chr: 'Chronostasis', gmb: "Gambler's Fallacy", zen: 'The Zenith', alz: 'Aleph-Z', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP' };
 // how many of each ore it costs to switch a rate on (rarer ore = fewer, but worth far more)
 const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2, 41: 2, 42: 2, 43: 2, 44: 2, 45: 2 };
 // what each ore does for the marbles. k: start (+energy), gain (x per metre), conv (x at the Processor), upg (+Upgrader multiplier), speed (+% roll speed), size (bigger marbles + gain), marbles (+count)
@@ -3227,6 +3234,7 @@ function gpIcon(s) {
 const CARC = h => { const p = []; for (let k = 0; k <= 12; k++) { const u = k / 12; p.push([u, h * Math.sqrt(1 - (1 - u) * (1 - u))]); } return p; };   // the arc of a curvy ramp
 const DB_A = .2, DB_B = .95, DB_Y0 = .45, DB_Y1 = 1.68, DB_H = 1.1, DB_OX = 1.5, DB_OY = .5, DB_OR = .2;   // the Decibowl's wall, floor, hole and orb
 const DCB_L = (() => { const L = [], N = 12; for (let k = 0; k <= N; k++) { const f = k / N * Math.PI / 2; L.push([DB_B - (DB_B - DB_A) * Math.cos(f), DB_Y0 + (DB_Y1 - DB_Y0) * Math.sin(f)]); } return L; })();   // the inside of the left wall, curving from steep to flat
+const CHR_C = [3.6, -.6], CHR_RI = 2.657, CHR_RO = 3.657;   // the Chronostasis's tunnel: centre of its arc and the radii of its inner and outer walls
 const ALZ_R = 2, ALZ_RS = .22, ALZ_K = 3.2;   // the Aleph-Z's zone radius and its singularity's radius
 function baseGeom(t) {
   const bt = [[0, 0], [1, 0], [1, BAR], [0, BAR]], bb = [[0, 1 - BAR], [1, 1 - BAR], [1, 1], [0, 1]], bl = [[0, 0], [BAR, 0], [BAR, 1], [0, 1]], br = [[1 - BAR, 0], [1, 0], [1, 1], [1 - BAR, 1]];
@@ -3251,6 +3259,15 @@ function baseGeom(t) {
       for (let k = 0; k < 8; k++) { const a = G(k / 8), b = G((k + 1) / 8); out.push([a, b, [b[0], b[1] + BAR], [a[0], a[1] + BAR]]); }
       return out;
     }
+    case 'gmb': {   // 3x3: the Mar-Blender's round bowl with the same entry and chute, but nothing to stop a marble: just the spinner in the middle
+      const out = [], P = (r, a) => [1.5 + r * Math.cos(a), 1.5 + r * Math.sin(a)], D = Math.PI / 180, N = 14;
+      const arc = (a0, a1) => { for (let k = 0; k < N; k++) { const t0 = a0 + (a1 - a0) * k / N, t1 = a0 + (a1 - a0) * (k + 1) / N; out.push([P(1.35, t0), P(1.35, t1), P(1.21, t1), P(1.21, t0)]); } };
+      arc(242 * D, 112 * D); arc(298 * D, 428 * D);
+      out.push([[0, 0], [1, 0], [1, BAR], [0, BAR]], [[.84, 0], [1, 0], [1, .45], [.84, .45]], [[2, 0], [3, 0], [3, BAR], [2, BAR]], [[2, 0], [2.16, 0], [2.16, .45], [2, .45]]);
+      out.push([[.95, 2.65], [1.07, 2.65], [1.07, 3], [.95, 3]], [[1.93, 2.65], [2.05, 2.65], [2.05, 3], [1.93, 3]]);
+      return out;
+    }
+    case 'zen': return [[[.25, .25], [1.75, .25], [1.75, 1.75], [.25, 1.75]]];   // 2x2: a 1.5 x 1.5 lazer block in the middle; the beam leaves through its right face
     case 'azf': return [[[0, 0], [2, 0], [2, .5 + BAR], [0, .5 + BAR]], [[0, 1.5 - BAR], [2, 1.5 - BAR], [2, 2], [0, 2]]];   // 2x2: two solid slabs with an Upgrader-sized tunnel between them, centred (so half a square off the grid)
     case 'dcb': case 'chb': {   // 3x2: a bowl with steep thin walls curving into flat floors, a hole in the bottom middle and a small round blocker top middle
       const out = [], L = DCB_L, mir = p => [3 - p[0], p[1]];
@@ -3260,6 +3277,15 @@ function baseGeom(t) {
         out.push([f([0, DB_Y1]), f([DB_H, DB_Y1]), f([DB_H, 2]), f([0, 2])]);
       }
       const o = []; for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; o.push([DB_OX + DB_OR * Math.cos(a), DB_OY + DB_OR * Math.sin(a)]); } out.push(o);
+      return out;
+    }
+    case 'chr': {   // 3x3: a tunnel 1 square wide that is an arc (middle radius 3.157, centre just outside the top right corner) from the top left square to the bottom right square, still sloping down where it leaves
+      const out = [], N = 18, X = (R, a) => [CHR_C[0] + R * Math.cos(a), CHR_C[1] + R * Math.sin(a)], cl = p => [Math.max(0, Math.min(3, p[0])), Math.max(0, Math.min(3, p[1]))];
+      const o0 = Math.PI - Math.asin(.6 / CHR_RO), o1 = Math.PI - Math.asin(3.6 / CHR_RO) + 0, i0 = Math.PI - Math.asin(.6 / CHR_RI), i1 = Math.acos(-.6 / CHR_RI);   // where each wall meets the edges of the piece
+      for (let k = 0; k < N; k++) {
+        const a = o0 + (o1 - o0) * k / N, b = o0 + (o1 - o0) * (k + 1) / N; out.push([cl(X(CHR_RO, a)), cl(X(CHR_RO, b)), [0, 3]]);
+        const c = i0 + (i1 - i0) * k / N, d = i0 + (i1 - i0) * (k + 1) / N; out.push([[3, 0], cl(X(CHR_RI, c)), cl(X(CHR_RI, d))]);
+      }
       return out;
     }
     case 'sta': return [[[0, 0], [2, 0], [2, .25], [0, .25]], [[0, 1.75], [2, 1.75], [2, 2], [0, 2]]];   // 2x2: two slabs with a tunnel 1.5 squares across between them
@@ -3605,6 +3631,146 @@ function drawGlitchMarble(c, x, y, r, S, m) {   // the marble tears into offset 
   }
   c.strokeStyle = 'rgba(60,255,150,.8)'; c.lineWidth = Math.max(1.5, r * .12); for (let k = 0; k < 2; k++) { const a0 = h(70 + k) * 6.283; c.beginPath(); c.arc(x, y, r * 1.3, a0, a0 + .5 + h(75 + k) * 1.2); c.stroke(); }
 }
+function drawChronostasis(c, rot, q) {   // time / clock / analog: a pale-yellow clockwork piece with a navy tunnel, a spinning 12-hour clock and a pad that reads the time
+  const S = typeof fsim !== 'undefined' && fsim && q && fsim.chrs && fsim.chrs.includes(q) && !fsim.done ? fsim : null, T = S ? S.t : performance.now() / 1000, W = performance.now() / 1000, PI = Math.PI;
+  const hit = S && S.chr && S.chr.q === q && S.t - S.chr.t < .8 ? S.chr : null, hk = hit ? 1 - (S.t - hit.t) / .8 : 0;
+  const D = Math.PI / 180, P = (R, a) => [CHR_C[0] + R * Math.cos(a), CHR_C[1] + R * Math.sin(a)];   // a point at radius R and angle a round the tunnel's centre (180° = left, 90° = straight down)
+  c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  const bg = c.createLinearGradient(0, 0, 3, 3); bg.addColorStop(0, '#fffbd0'); bg.addColorStop(.55, '#fbeb98'); bg.addColorStop(1, '#e8cd5a'); c.fillStyle = bg; c.fillRect(0, 0, 3, 3);
+  c.strokeStyle = 'rgba(28,58,138,.12)'; c.lineWidth = .012; for (let k = 1; k < 3; k++) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k, 3); c.moveTo(0, k); c.lineTo(3, k); c.stroke(); }   // faint graph-paper grid
+  const tun = () => { c.beginPath(); const p = P(CHR_RO, 195 * D); c.moveTo(p[0], p[1]); c.arc(CHR_C[0], CHR_C[1], CHR_RO, 195 * D, 75 * D, true); const q2 = P(CHR_RI, 75 * D); c.lineTo(q2[0], q2[1]); c.arc(CHR_C[0], CHR_C[1], CHR_RI, 75 * D, 195 * D, false); c.closePath(); };
+  c.save(); c.beginPath(); c.rect(0, 0, 3, 3); c.clip();   // the arcs run a little past the piece: keep to its square
+  tun(); const tg = c.createRadialGradient(CHR_C[0], CHR_C[1], CHR_RI, CHR_C[0], CHR_C[1], CHR_RO); tg.addColorStop(0, '#2c4fb0'); tg.addColorStop(.5, '#132a68'); tg.addColorStop(1, '#0a1840'); c.fillStyle = tg; c.fill();
+  c.save(); tun(); c.clip();
+  for (let k = 0; k <= 30; k++) { const a = (168 - k * 2.2) * D, big = k % 5 === 0, a0 = P(CHR_RO - (big ? .22 : .12), a), a1 = P(CHR_RO, a), b0 = P(CHR_RI, a), b1 = P(CHR_RI + (big ? .22 : .12), a); c.strokeStyle = big ? 'rgba(255,240,170,.85)' : 'rgba(255,240,170,.4)'; c.lineWidth = big ? .03 : .018; c.beginPath(); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.moveTo(b0[0], b0[1]); c.lineTo(b1[0], b1[1]); c.stroke(); }   // minute track on both walls
+  for (let k = 0; k < 4; k++) { const u = (T * .8 + k / 4) % 1, p = P(3.157, (169 - u * 68) * D); c.fillStyle = 'rgba(255,240,170,' + .55 * Math.sin(u * PI) + ')'; c.beginPath(); c.arc(p[0], p[1], .035, 0, 7); c.fill(); }   // motes drifting down the tunnel
+  c.restore();
+  c.strokeStyle = '#1c3a8a'; c.lineWidth = .055; tun(); c.stroke();
+  c.restore();
+  c.beginPath(); c.moveTo(1, 0); c.lineTo(3, 0); c.lineTo(3, 2); c.moveTo(0, 0); c.lineTo(0, 3); c.lineTo(3, 3); c.strokeStyle = 'rgba(28,58,138,.55)'; c.lineWidth = .04; c.stroke();
+  const pa = P(CHR_RI, 135 * D), pb = P(CHR_RO, 135 * D), dx = .7071, dy = .7071, gl = .35 + .3 * Math.sin(W * 5) + hk * .6;   // the pad: an upgrader bar across the tunnel
+  c.strokeStyle = 'rgba(255,230,110,' + Math.min(.8, gl * .6) + ')'; c.lineWidth = .2; c.beginPath(); c.moveTo(pa[0], pa[1]); c.lineTo(pb[0], pb[1]); c.stroke();
+  c.strokeStyle = '#0e1f5c'; c.lineWidth = .1; c.beginPath(); c.moveTo(pa[0], pa[1]); c.lineTo(pb[0], pb[1]); c.stroke();
+  c.strokeStyle = hit ? '#ffffff' : '#ffe26e'; c.lineWidth = .04; c.beginPath(); c.moveTo(pa[0], pa[1]); c.lineTo(pb[0], pb[1]); c.stroke();
+  c.strokeStyle = '#ffe26e'; c.lineWidth = .045; for (const R of [2.95, 3.157, 3.36]) { const p = P(R, 135 * D), ux = -.7071, uy = .7071; c.beginPath(); c.moveTo(p[0] + ux * .09 - dx * .1, p[1] + uy * .09 - dy * .1); c.lineTo(p[0] + dx * .08, p[1] + dy * .08); c.lineTo(p[0] - ux * .09 - dx * .1, p[1] - uy * .09 - dy * .1); c.stroke(); }
+  c.fillStyle = '#ffe26e'; for (const p of [pa, pb]) { c.beginPath(); c.arc(p[0], p[1], .06, 0, 7); c.fill(); }
+  const cx = 2.2, cy = .85, cr = .6, ha = (T % 1) * PI * 2;   // the clock: one turn per second
+  const cg = c.createRadialGradient(cx - .15, cy - .18, .05, cx, cy, cr + .05); cg.addColorStop(0, '#fffdf0'); cg.addColorStop(1, '#f4e6a6'); c.fillStyle = cg; c.strokeStyle = '#1c3a8a'; c.lineWidth = .06; c.beginPath(); c.arc(cx, cy, cr, 0, 7); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(28,58,138,.35)'; c.lineWidth = .012; c.beginPath(); c.arc(cx, cy, cr - .06, 0, 7); c.stroke();
+  for (let k = 0; k < 60; k++) { const a = k / 60 * PI * 2, big = k % 5 === 0, r0 = cr - (big ? .15 : .1), r1 = cr - .06; c.strokeStyle = big ? '#14286f' : 'rgba(28,58,138,.55)'; c.lineWidth = big ? .026 : .01; c.beginPath(); c.moveTo(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0); c.lineTo(cx + Math.sin(a) * r1, cy - Math.cos(a) * r1); c.stroke(); }
+  const sw = c.createConicGradient ? c.createConicGradient(ha - PI / 2 - 1.1, cx, cy) : null;   // a fading sweep behind the hand
+  if (sw) { sw.addColorStop(0, 'rgba(255,214,70,0)'); sw.addColorStop(.17, 'rgba(255,214,70,.4)'); sw.addColorStop(.1751, 'rgba(255,214,70,0)'); c.fillStyle = sw; c.beginPath(); c.arc(cx, cy, cr - .08, 0, 7); c.fill(); }
+  const near = Math.round((ha / (PI * 2)) * 12) % 12 || 12;
+  c.save(); c.translate(cx, cy); c.scale(.01, .01); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 13px Georgia, "Times New Roman", serif';
+  for (let h = 1; h <= 12; h++) {
+    const a = h / 12 * PI * 2, px = Math.sin(a) * 44, py = -Math.cos(a) * 44, on = h === near || (hit && h === hit.hr);
+    c.save(); c.translate(px, py); c.rotate(-rot * PI / 2);
+    if (on) { c.fillStyle = hit && h === hit.hr ? 'rgba(255,200,40,' + (.4 + .6 * hk) + ')' : 'rgba(255,214,70,.8)'; c.beginPath(); c.arc(0, 0, 8.2, 0, 7); c.fill(); }
+    c.fillStyle = '#10205f'; c.fillText(h, 0, 1); c.restore();
+  }
+  c.restore();
+  c.strokeStyle = '#0e1f5c'; c.lineWidth = .045; c.beginPath(); c.moveTo(cx - Math.sin(ha) * .12, cy + Math.cos(ha) * .12); c.lineTo(cx + Math.sin(ha) * .5, cy - Math.cos(ha) * .5); c.stroke();   // the hand
+  c.strokeStyle = '#ffd23a'; c.lineWidth = .02; c.beginPath(); c.moveTo(cx + Math.sin(ha) * .2, cy - Math.cos(ha) * .2); c.lineTo(cx + Math.sin(ha) * .5, cy - Math.cos(ha) * .5); c.stroke();
+  c.fillStyle = '#0e1f5c'; c.beginPath(); c.arc(cx, cy, .055, 0, 7); c.fill(); c.fillStyle = '#ffd23a'; c.beginPath(); c.arc(cx, cy, .024, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(cx - .2, cy - .3, .2, .09, -.6, 0, 7); c.fill();   // glass glint
+  gear(c, 2.78, 1.45, .15, 8, W * 1.2, '#1c3a8a', '#0e1f5c'); gear(c, .38, 2.62, .3, 10, -W * .5, '#1c3a8a', '#0e1f5c'); gear(c, 1.0, 2.84, .17, 7, W * .5 * 10 / 7 + .3, '#fff3a8', '#b8921a');
+  c.fillStyle = '#0e1f5c'; for (const [x, y] of [[2.88, .12], [2.88, 1.75], [.2, 1.5], [.2, 2.2]]) { c.beginPath(); c.arc(x, y, .03, 0, 7); c.fill(); }
+  c.restore();
+}
+function drawGambler(c) {   // roulette / gamble / Vegas: a red lacquer casino cabinet with gold trim, chasing marquee bulbs, a roulette wheel and a four-armed wooden-and-gold spinner
+  const T = spinT, D = Math.PI / 180, W = performance.now() / 1000, ORD = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26], RED = new Set([32, 19, 21, 25, 34, 27, 36, 30, 23, 5, 16, 1, 14, 9, 18, 7, 12, 3]);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  const GD = c.createLinearGradient(0, 0, 3, 3); GD.addColorStop(0, '#fff2a8'); GD.addColorStop(.35, '#f0c040'); GD.addColorStop(.7, '#b8860b'); GD.addColorStop(1, '#f6d46a');
+  const pg = c.createLinearGradient(0, 0, 3, 3); pg.addColorStop(0, '#f0304a'); pg.addColorStop(.5, '#b0102a'); pg.addColorStop(1, '#4a0612');
+  const pL = () => { c.beginPath(); c.moveTo(0, 0); c.lineTo(.84, 0); c.lineTo(.866, .308); c.arc(1.5, 1.5, 1.35, 242 * D, 112 * D, true); c.lineTo(.99, 3); c.lineTo(0, 3); c.closePath(); };
+  const side = (sd) => {
+    pL(); c.fillStyle = pg; c.fill(); c.strokeStyle = '#f0c040'; c.lineWidth = .045; c.stroke();
+    c.save(); pL(); c.clip();
+    for (let k = 0; k < 16; k++) { c.fillStyle = k % 2 ? '#fff' : '#111'; c.fillRect(.02, .42 + k * .13, .09, .13); c.fillStyle = k % 2 ? '#111' : '#fff'; c.fillRect(.11, .42 + k * .13, .09, .13); }   // black-and-white check strip
+    c.strokeStyle = 'rgba(255,215,90,.55)'; c.lineWidth = .018; c.beginPath(); c.moveTo(.24, .42); c.lineTo(.24, 2.5); c.stroke();
+    c.save(); c.scale(.01, .01); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 34px "Segoe UI Symbol", "DejaVu Sans", serif';
+    [['♠', 100, '#111'], ['♥', 150, '#fff'], ['♦', 200, '#fff'], ['♣', 250, '#111']].forEach(([ch, y, col], i) => { const yy = sd ? [250, 200, 150, 100][i] : y; c.strokeStyle = '#f0c040'; c.lineWidth = 2; c.fillStyle = col; c.strokeText(ch, 48, yy); c.fillText(ch, 48, yy); });
+    c.restore();
+    c.restore();
+  };
+  side(0); c.save(); c.translate(3, 0); c.scale(-1, 1); side(1); c.restore();
+  const die = (x, y, a) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#fff'; c.strokeStyle = '#222'; c.lineWidth = .02; c.beginPath(); c.roundRect ? c.roundRect(-.14, -.14, .28, .28, .05) : c.rect(-.14, -.14, .28, .28); c.fill(); c.stroke(); c.fillStyle = '#111'; for (const [px, py] of [[-.08, -.08], [.08, -.08], [0, 0], [-.08, .08], [.08, .08]]) { c.beginPath(); c.arc(px, py, .027, 0, 7); c.fill(); } c.restore(); };
+  die(.3, 2.62, -.35); die(2.7, 2.62, .4);
+  const chip = (x, y, col) => { c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = .02; c.beginPath(); c.arc(x, y, .12, 0, 7); c.fill(); c.stroke(); c.setLineDash([.06, .06]); c.strokeStyle = '#f0c040'; c.beginPath(); c.arc(x, y, .075, 0, 7); c.stroke(); c.setLineDash([]); };
+  chip(.45, 2.3, '#111'); chip(2.55, 2.3, '#111'); chip(.3, .26, '#fff'); chip(2.7, .26, '#fff');
+  for (let k = 0; k < 28; k++) {   // marquee bulbs chasing round the bowl and along the top plates
+    const a = (k / 28) * 6.2832, deg = (a / D) % 360; if ((deg > 236 && deg < 304) || (deg > 62 && deg < 118)) continue;
+    const on = (Math.floor(W * 7) + k) % 4 === 0, x = 1.5 + Math.cos(a) * 1.44, y = 1.5 + Math.sin(a) * 1.44;
+    if (on) { c.fillStyle = 'rgba(255,230,120,.4)'; c.beginPath(); c.arc(x, y, .085, 0, 7); c.fill(); }
+    c.fillStyle = on ? '#fff6c0' : '#a8841a'; c.beginPath(); c.arc(x, y, .037, 0, 7); c.fill();
+  }
+  for (let k = 0; k < 5; k++) for (const sd of [0, 1]) { const on = (Math.floor(W * 7) + k) % 3 === 0, x = sd ? 3 - (.14 + k * .15) : .14 + k * .15; c.fillStyle = on ? '#fff6c0' : '#a8841a'; c.beginPath(); c.arc(x, .2, .035, 0, 7); c.fill(); }
+  // the wheel
+  c.save(); c.beginPath(); c.arc(1.5, 1.5, 1.21, 0, 7); c.clip();
+  c.fillStyle = '#140a08'; c.fillRect(0, 0, 3, 3);
+  c.save(); c.translate(1.5, 1.5); c.rotate(-T * .35);
+  for (let k = 0; k < 37; k++) { const a0 = (k / 37) * 6.2832 - 1.5708, a1 = ((k + 1) / 37) * 6.2832 - 1.5708, n = ORD[k]; c.fillStyle = n === 0 ? '#1f9a58' : RED.has(n) ? '#d4162e' : '#17121a'; c.beginPath(); c.moveTo(Math.cos(a0) * .8, Math.sin(a0) * .8); c.arc(0, 0, 1.12, a0, a1); c.arc(0, 0, .8, a1, a0, true); c.closePath(); c.fill(); c.strokeStyle = 'rgba(240,192,64,.8)'; c.lineWidth = .012; c.stroke(); }
+  c.save(); c.scale(.01, .01); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 9px Georgia, serif'; c.fillStyle = '#fff6d8';
+  for (let k = 0; k < 37; k++) { const a = ((k + .5) / 37) * 6.2832 - 1.5708; c.save(); c.translate(Math.cos(a) * 96, Math.sin(a) * 96); c.rotate(a + 1.5708); c.fillText(ORD[k], 0, 0); c.restore(); }
+  c.restore(); c.restore();
+  c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.arc(1.5, 1.5, 1.12, 0, 7); c.arc(1.5, 1.5, .8, 0, 7, true); c.fill();
+  const wd = c.createRadialGradient(1.5, 1.5, .5, 1.5, 1.5, .8); wd.addColorStop(0, '#5a2d12'); wd.addColorStop(.7, '#a8672a'); wd.addColorStop(1, '#6e3a14'); c.fillStyle = wd; c.beginPath(); c.arc(1.5, 1.5, .8, 0, 7); c.fill();
+  c.strokeStyle = GD; c.lineWidth = .035; c.beginPath(); c.arc(1.5, 1.5, .8, 0, 7); c.stroke(); c.lineWidth = .02; c.beginPath(); c.arc(1.5, 1.5, 1.12, 0, 7); c.stroke();
+  c.save(); c.translate(1.5, 1.5); c.rotate(T * .5);
+  for (let k = 0; k < 8; k++) { c.save(); c.rotate(k * Math.PI / 4); c.fillStyle = '#f0c040'; c.beginPath(); c.moveTo(.7, 0); c.lineTo(.64, .035); c.lineTo(.58, 0); c.lineTo(.64, -.035); c.closePath(); c.fill(); c.strokeStyle = 'rgba(240,192,64,.5)'; c.lineWidth = .014; c.beginPath(); c.moveTo(.22, 0); c.lineTo(.56, 0); c.stroke(); c.restore(); }
+  c.restore();
+  c.restore();
+  c.strokeStyle = GD; c.lineWidth = .1; c.beginPath(); c.arc(1.5, 1.5, 1.27, 242 * D, 112 * D, true); c.stroke(); c.beginPath(); c.arc(1.5, 1.5, 1.27, 298 * D, 428 * D); c.stroke();   // the golden rim
+  c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .02; c.beginPath(); c.arc(1.5, 1.5, 1.31, 230 * D, 150 * D, true); c.stroke(); c.beginPath(); c.arc(1.5, 1.5, 1.31, 312 * D, 372 * D); c.stroke();
+  c.fillStyle = pg; c.strokeStyle = '#f0c040'; c.lineWidth = .04;
+  for (const r of [[0, 0, 1, BAR], [.84, 0, .16, .45], [2, 0, 1, BAR], [2, 0, .16, .45], [.95, 2.65, .12, .35], [1.93, 2.65, .12, .35]]) { c.beginPath(); c.rect(r[0], r[1], r[2], r[3]); c.fill(); c.stroke(); }
+  c.strokeStyle = '#f0c040'; c.lineWidth = .035; for (let k = 0; k < 2; k++) { const u = (W * 1.2 + k * .5) % 1; c.globalAlpha = Math.sin(u * Math.PI); c.beginPath(); c.moveTo(1.38, .1 + u * .3); c.lineTo(1.5, .22 + u * .3); c.lineTo(1.62, .1 + u * .3); c.stroke(); c.beginPath(); c.moveTo(1.38, 2.72 + u * .22); c.lineTo(1.5, 2.84 + u * .22); c.lineTo(1.62, 2.72 + u * .22); c.stroke(); } c.globalAlpha = 1;
+  // the four-armed spinner (collides in the sim: arms .55 long and .14 thick)
+  c.save(); c.translate(1.5, 1.5); c.rotate(T * 1.8);
+  for (const rt of [0, Math.PI / 2]) {
+    c.save(); c.rotate(rt); const bgd = c.createLinearGradient(0, -.07, 0, .07); bgd.addColorStop(0, '#d9a24e'); bgd.addColorStop(.5, '#8a5320'); bgd.addColorStop(1, '#5a3412');
+    c.fillStyle = bgd; c.strokeStyle = '#f0c040'; c.lineWidth = .025; c.beginPath(); c.roundRect ? c.roundRect(-.57, -.07, 1.14, .14, .07) : c.rect(-.57, -.07, 1.14, .14); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(60,30,10,.45)'; c.lineWidth = .01; for (const gy of [-.03, .01, .04]) { c.beginPath(); c.moveTo(-.5, gy); c.lineTo(.5, gy + .01); c.stroke(); }   // wood grain
+    for (const sx of [-1, 1]) { c.fillStyle = GD; c.strokeStyle = '#7a5a08'; c.lineWidth = .015; c.beginPath(); c.arc(sx * .52, 0, .06, 0, 7); c.fill(); c.stroke(); }
+    c.restore();
+  }
+  const hg = c.createRadialGradient(-.06, -.06, .02, 0, 0, .22); hg.addColorStop(0, '#fff2a8'); hg.addColorStop(.6, '#f0c040'); hg.addColorStop(1, '#9a6c06'); c.fillStyle = hg; c.strokeStyle = '#7a5a08'; c.lineWidth = .02; c.beginPath(); c.arc(0, 0, .2, 0, 7); c.fill(); c.stroke();
+  const jg = c.createRadialGradient(-.025, -.025, .005, 0, 0, .1); jg.addColorStop(0, '#ff8a9a'); jg.addColorStop(1, '#a00a20'); c.fillStyle = jg; c.beginPath(); c.arc(0, 0, .1, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(-.035, -.04, .02, 0, 7); c.fill();
+  c.restore();
+  for (let k = 0; k < 4; k++) { const ph = (W * .7 + k * .27) % 1, a = k * 1.9 + 1; c.fillStyle = 'rgba(255,248,200,' + Math.sin(ph * Math.PI) * .9 + ')'; const x = 1.5 + Math.cos(a) * 1.0, y = 1.5 + Math.sin(a) * 1.0, q = .035 * Math.sin(ph * Math.PI); c.fillRect(x - q * 3, y - q * .5, q * 6, q); c.fillRect(x - q * .5, y - q * 3, q, q * 6); }   // twinkles
+}
+function drawZenith(c, rot) {   // rainbow / pinnacle / extravagant: a black-edged rainbow lazer with a live multiplier readout
+  const W = performance.now() / 1000, PI = Math.PI, n = fPc.zen | 0, mul = zenMul(n), L = lzLen === 3 ? 4 : lzLen, hue = k => 'hsl(' + ((k + W * 50) % 360) + ',100%,62%)';
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  {   // the beam: a rainbow band 1 wide that fades away from the lens, with light pulses
+    const x0 = 1.75, bg = c.createLinearGradient(0, .5, 0, 1.5); for (let k = 0; k <= 6; k++) bg.addColorStop(k / 6, 'hsla(' + ((k * 50 + W * 40) % 360) + ',100%,62%,1)');
+    const N = 24, SL = (.25 + L) / N; for (let k = 0; k < N; k++) { c.globalAlpha = (.62 - .42 * k / N); c.fillStyle = bg; c.fillRect(x0 + k * SL, .5, SL + .01, 1); }
+    c.globalAlpha = .9; c.fillStyle = '#fff'; c.fillRect(x0, .94, .25 + L, .12);
+    for (let k = 0; k < 6; k++) { const u = (W * .8 + k / 6) % 1, px = x0 + u * (.25 + L), py = 1 + Math.sin(W * 3 + k * 2) * .3; c.globalAlpha = (1 - u) * .95; c.fillStyle = '#fff'; c.beginPath(); c.moveTo(px - .1, py); c.lineTo(px, py - .06); c.lineTo(px + .1, py); c.lineTo(px, py + .06); c.closePath(); c.fill(); }
+    c.globalAlpha = .5; c.strokeStyle = '#fff'; c.lineWidth = .02; c.setLineDash([.06, .06]); c.strokeRect(x0, .5, .25 + L, 1); c.setLineDash([]); c.globalAlpha = 1;
+  }
+  const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
+  { const gg = c.createRadialGradient(1, 1, .6, 1, 1, 1.25); for (let k = 0; k <= 6; k++) gg.addColorStop(Math.min(1, .35 + k / 6 * .65), 'hsla(' + ((k * 60 + W * 50) % 360) + ',100%,62%,' + (k === 0 ? .55 : .42 - k * .06) + ')'); gg.addColorStop(1, 'hsla(0,100%,60%,0)'); c.fillStyle = gg; c.globalAlpha = .75 + .25 * Math.sin(W * 2.5); c.beginPath(); c.arc(1, 1, 1.25, 0, 7); c.fill(); c.globalAlpha = 1; }   // soft rainbow halo
+  c.shadowColor = hue(0); c.shadowBlur = .22 * (c.getTransform().a); c.fillStyle = '#05030c'; c.strokeStyle = '#05030c'; c.lineWidth = .08; rr(.25, .25, 1.5, 1.5, .22); c.fill(); c.stroke(); c.shadowBlur = 0;
+  c.save(); rr(.3, .3, 1.4, 1.4, .18); c.clip();
+  const rg = c.createLinearGradient(.3, .3, 1.7, 1.7); for (let k = 0; k <= 7; k++) rg.addColorStop(k / 7, 'hsl(' + ((k * 50 + W * 45) % 360) + ',100%,60%)'); c.fillStyle = rg; c.fillRect(.3, .3, 1.4, 1.4);   // the rainbow gradient, always drifting
+  c.globalCompositeOperation = 'screen'; const sw = (W * .5) % 1.6 - .3; const sg = c.createLinearGradient(sw, 0, sw + .5, .5); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.65)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = sg; c.fillRect(.3, .3, 1.4, 1.4); c.globalCompositeOperation = 'source-over';   // a glossy sweep
+  const fr = c.createRadialGradient(1, 1, .35, 1, 1, .98); fr.addColorStop(0, 'rgba(0,0,0,0)'); fr.addColorStop(.62, 'rgba(0,0,0,.28)'); fr.addColorStop(1, 'rgba(0,0,0,.96)'); c.fillStyle = fr; c.fillRect(.3, .3, 1.4, 1.4);   // black edge fresnel
+  c.restore();
+  c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = .02; c.beginPath(); c.arc(.62, .62, .26, PI * 1.05, PI * 1.55); c.stroke();   // a corner shine
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(.62, .5, .2, .06, -.5, 0, 7); c.fill();
+  for (const [x, y, k] of [[.36, .36, 0], [1.64, .36, 2], [.36, 1.64, 4], [1.64, 1.64, 6]]) { c.fillStyle = hue(k * 50); c.strokeStyle = '#fff'; c.lineWidth = .014; c.beginPath(); c.arc(x, y, .045, 0, 7); c.fill(); c.stroke(); }
+  c.shadowColor = hue(120); c.shadowBlur = .12 * c.getTransform().a; c.fillStyle = 'rgba(4,2,12,.88)'; c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = .025; rr(.55, .55, .9, .9, .12); c.fill(); c.stroke(); c.shadowBlur = 0;   // the multiplier display
+  const pg = c.createLinearGradient(.55, 0, 1.45, 0); for (let k = 0; k <= 4; k++) pg.addColorStop(k / 4, 'hsl(' + ((k * 70 + W * 90) % 360) + ',100%,66%)');
+  c.save(); c.translate(1, 1); c.rotate(-rot * PI / 2); c.scale(.01, .01); c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '800 25px "Courier New", monospace'; c.fillStyle = pg; c.shadowColor = 'hsl(' + ((W * 90 + 140) % 360) + ',100%,60%)'; c.shadowBlur = 7 * Math.min(1, c.getTransform().a / .5 || 1); c.fillText('×' + mul.toFixed(2), 0, -4); c.shadowBlur = 0;
+  c.font = '800 8px "Courier New", monospace'; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('ZENITH', 0, -26); c.fillText(n + (n === 1 ? ' OWNED' : ' OWNED'), 0, 20);
+  c.restore();
+  const lg = c.createRadialGradient(1.58, 1, .01, 1.58, 1, .2); lg.addColorStop(0, '#fff'); lg.addColorStop(.5, hue(30)); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.beginPath(); c.arc(1.6, 1, .2, 0, 7); c.fill();   // the lens the beam leaves through
+  for (let k = 0; k < 6; k++) { const ph = (W * .8 + k * .37) % 1, a = k * 1.7 + 1, x = .25 + (k % 3) * .75 + Math.cos(a) * .1, y = k < 3 ? .27 : 1.73, q = .04 * Math.sin(ph * PI); c.fillStyle = 'rgba(255,255,255,' + Math.sin(ph * PI) + ')'; c.fillRect(x - q * 3, y - q * .5, q * 6, q); c.fillRect(x - q * .5, y - q * 3, q, q * 6); }   // twinkles
+  c.restore();
+}
 function drawAlephZ(c) {
   const T = performance.now() / 1000, cx = 2, cy = 2, hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
   c.save(); c.lineCap = 'round';
@@ -3836,7 +4002,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'cramp' || t === 'cramf') {   // one clean outline (the slices it is built from stay invisible)
     const A = CARC(t === 'cramf' ? 1 - BAR : 1); c.beginPath(); A.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.lineTo(1, 1); c.lineTo(0, 1); c.closePath(); c.fill(); c.stroke();
   } else if (t === 'sgn') drawShotgun(c, col);
-  else if (t === 'mbl' || t === 'azf' || isDcb(t) || t === 'alz' || t === 'hvg' || t === 'rsp' || t === 'pso' || t === 'psp' || t === 'sta' || t === 'dvg') { /* drawn below, in its own colours */ }
+  else if (t === 'mbl' || t === 'azf' || isDcb(t) || t === 'alz' || t === 'hvg' || t === 'rsp' || t === 'pso' || t === 'psp' || t === 'sta' || t === 'dvg' || t === 'chr' || t === 'gmb' || t === 'zen') { /* drawn below, in its own colours */ }
   else if (t === 'spin') drawSpinnerBody(c, spinT * 6.28318 * .8 * (r & 1 ? -1 : 1));
   else for (const poly of baseGeom(t)) { c.beginPath(); poly.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.closePath(); c.fill(); c.stroke(); }
   if (t === 'bst') {   // conveyor belt: dashes run along both rails the way the Booster pushes, with an arrow in the middle
@@ -3857,6 +4023,9 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'azf') drawAzurifier(c);
   if (t === 'dcb') drawDecibowl(c);
   if (t === 'chb') drawChromobowl(c);
+  if (t === 'chr') drawChronostasis(c, rot, drawQ);
+  if (t === 'gmb') drawGambler(c);
+  if (t === 'zen') drawZenith(c, rot);
   if (t === 'hvg') drawHeavensGate(c);
   if (t === 'sta') drawStasis(c);
   if (t === 'dvg') drawDevilsGate(c, drawQ);
@@ -3874,7 +4043,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   c.restore();
 }
 function paintPieceIcons() {
-  document.querySelectorAll('canvas[data-pc]').forEach(cv => { const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); const t = cv.dataset.pc, Z = psz(t); if (isLz(t)) { lzLen = 1; const sz = (cv.width - 16) / 2.5; drawPiece(c, t, 0, 8, (cv.height - sz) / 2, sz, 1); lzLen = 3; } else if (t === 'sgn') { spinT = .02; const sz = (cv.width - 16) / 2; drawPiece(c, t, 0, 8, (cv.height - sz) / 2, sz, 1); } else if (isDcb(t)) { spinT = .02; const sz = (cv.width - 16) / 3; drawPiece(c, t, 0, 8, (cv.height - sz * 2) / 2, sz, 1); } else { spinT = .02; drawPiece(c, t, 0, 8, 8, (cv.width - 16) / Z, 1); } });
+  document.querySelectorAll('canvas[data-pc]').forEach(cv => { const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); const t = cv.dataset.pc, Z = psz(t); if (t === 'zen') { lzLen = 1; const sz = (cv.width - 16) / 3.1; drawPiece(c, t, 0, 8, (cv.height - sz * 2) / 2, sz, 1); lzLen = 3; } else if (isLz(t)) { lzLen = 1; const sz = (cv.width - 16) / 2.5; drawPiece(c, t, 0, 8, (cv.height - sz) / 2, sz, 1); lzLen = 3; } else if (t === 'sgn') { spinT = .02; const sz = (cv.width - 16) / 2; drawPiece(c, t, 0, 8, (cv.height - sz) / 2, sz, 1); } else if (isDcb(t)) { spinT = .02; const sz = (cv.width - 16) / 3; drawPiece(c, t, 0, 8, (cv.height - sz * 2) / 2, sz, 1); } else { spinT = .02; drawPiece(c, t, 0, 8, 8, (cv.width - 16) / Z, 1); } });
 }
 
 /* state */
@@ -3919,7 +4088,7 @@ function fCollide(m, poly) {
 function fStart() {
   const inp = fLay.find(q => q.t === 'in'), out = fLay.find(q => q.t === 'out');
   if (!inp || !out) { toast('Place an Input and a Processor first'); return; }
-  const M = fMods(fOre), grid = Array.from({ length: GW * GH }, () => []), upgs = [], cups = [], bsts = [], lzs = [], bigs = [], spins = [], ffls = [], sgs = [], mbls = [], cams = [], azfs = [], dcbs = [], alzs = [], hvgs = [], ports = [], pp = {}, stas = [], dvgs = [], chbs = [];
+  const M = fMods(fOre), grid = Array.from({ length: GW * GH }, () => []), upgs = [], cups = [], bsts = [], lzs = [], bigs = [], spins = [], ffls = [], sgs = [], mbls = [], cams = [], azfs = [], dcbs = [], alzs = [], hvgs = [], ports = [], pp = {}, stas = [], dvgs = [], chbs = [], chrs = [], gmbs = [], zens = [];
   for (const q of fLay) {
     for (const poly of geom(q.t, q.r)) {
       const w = poly.map(v => [v[0] + q.x, v[1] + q.y]);
@@ -3929,10 +4098,10 @@ function fStart() {
       let x0 = 99, x1 = -1, y0 = 99, y1 = -1; for (const v of w) { x0 = Math.min(x0, v[0]); x1 = Math.max(x1, v[0]); y0 = Math.min(y0, v[1]); y1 = Math.max(y1, v[1]); }
       for (let j = Math.max(0, Math.floor(y0 + 1e-6)); j <= Math.min(GH - 1, Math.floor(y1 - 1e-6)); j++) for (let i = Math.max(0, Math.floor(x0 + 1e-6)); i <= Math.min(GW - 1, Math.floor(x1 - 1e-6)); i++) grid[j * GW + i].push(w);
     }
-    if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q); else if (q.t === 'azf') azfs.push(q); else if (q.t === 'dcb') dcbs.push(q); else if (q.t === 'chb') chbs.push(q); else if (q.t === 'alz') alzs.push(q); else if (q.t === 'hvg') hvgs.push(q); else if (q.t === 'sta') stas.push(q); else if (q.t === 'dvg') dvgs.push(q); else if (q.t === 'pso' || q.t === 'psp') { ports.push(q); (pp[q.t] = pp[q.t] || []).push(q); }
+    if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q); else if (q.t === 'azf') azfs.push(q); else if (q.t === 'dcb') dcbs.push(q); else if (q.t === 'chb') chbs.push(q); else if (q.t === 'chr') chrs.push(q); else if (q.t === 'gmb') gmbs.push(q); else if (q.t === 'zen') zens.push(q); else if (q.t === 'alz') alzs.push(q); else if (q.t === 'hvg') hvgs.push(q); else if (q.t === 'sta') stas.push(q); else if (q.t === 'dvg') dvgs.push(q); else if (q.t === 'pso' || q.t === 'psp') { ports.push(q); (pp[q.t] = pp[q.t] || []).push(q); }
   }
-  const marbles = []; for (let i = 0; i < M.N; i++) marbles.push({ at: i * .6, k: i, st: 'wait', x: 0, y: 0, vx: 0, vy: 0, e: M.start, r: M.r, used: new Set(), cs: new Map(), fl: 0, sg: 0, sgt: 0, sgv: 0, mb: 0, az: 0, cap: null, alz: 0, am: new Map(), hv: 0, pcd: 0, pq: null, fr: 0, ang: 0, dv: 0, dvq: null, dvt: 0, dvd: 1, dvx: 0, cb: 0, gl: null });
-  fsim = { cols: fMarbleCols(fOre), t: 0, M, grid, upgs, cups, bsts, lzs, bigs, spins, ffls, sgs, mbls, cams, azfs, dcbs, chbs, alzs, hvgs, ports, pp, stas, dvgs, flashes: [], cst: new Map(cams.map(q => [q, { cap: null, ct: 0, paid: 0 }])), inp, out, dir: [[0, 1], [-1, 0], [0, -1], [1, 0]][inp.r], marbles, total: 0, done: false, acc: 0, pops: [], quiet: false };
+  const marbles = []; for (let i = 0; i < M.N; i++) marbles.push({ at: i * .6, k: i, st: 'wait', x: 0, y: 0, vx: 0, vy: 0, e: M.start, r: M.r, used: new Set(), cs: new Map(), fl: 0, sg: 0, sgt: 0, sgv: 0, mb: 0, az: 0, cap: null, alz: 0, am: new Map(), hv: 0, pcd: 0, pq: null, fr: 0, ang: 0, dv: 0, dvq: null, dvt: 0, dvd: 1, dvx: 0, cb: 0, gl: null, cr: 0, gf: 0, zn: 0 });
+  fsim = { cols: fMarbleCols(fOre), t: 0, M, grid, upgs, cups, bsts, lzs, bigs, spins, ffls, sgs, mbls, cams, azfs, dcbs, chbs, chrs, chr: null, gmbs, zens, zmul: zenMul(fPc.zen | 0), alzs, hvgs, ports, pp, stas, dvgs, flashes: [], cst: new Map(cams.map(q => [q, { cap: null, ct: 0, paid: 0 }])), inp, out, dir: [[0, 1], [-1, 0], [0, -1], [1, 0]][inp.r], marbles, total: 0, done: false, acc: 0, pops: [], quiet: false };
   fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fPanel(); sfx.fstart(); const mb = document.getElementById('mbox'); if (mb) mb.scrollTop = 0;
 }
 const mulE = (m, f, S) => {   // an Anguished marble that has its energy multiplied loses it all
@@ -4060,6 +4229,53 @@ function fStep(S) {
       if (ly < .75 && lx > .3 && lx < 2.7) b |= 1; else if ((b & 1) && ly > 1.9 && Math.abs(lx - 1.5) < .45) b |= 2;
       m.cs.set(q, b);
       if (b === 3) { m.used.add(q); m.e += 35; S.pops.push({ x: m.x, y: m.y - .3, txt: '+35', t: 0, c: '#7f9a00', big: 1 }); if (!S.quiet) { S.flashes.push({ x: q.x + (q.r ? 1.5 : 1.5), y: q.y + (q.r ? .15 : 1.85), t: 0, k: 'dc' }); sfx.fup(); } }
+    }
+    for (const q of S.gmbs) {   // Gambler's Fallacy: a spinner with four arms in a roulette bowl; out of the chute the marble gets -50..+150 energy, drawn from the sim's own clock so a rerun gives the same numbers
+      const w = 1.8, th = w * S.t, co = Math.cos(th), si = Math.sin(th), dx = m.x - q.x - 1.5, dy = m.y - q.y - 1.5;
+      if (dx * dx + dy * dy < 1.4 * 1.4) {
+        const lx = dx * co + dy * si, ly = -dx * si + dy * co, hits = [], LA = .55, TH = .07;
+        for (const [ax, ay] of [[1, 0], [0, 1]]) {
+          const bx = ax ? Math.max(-LA, Math.min(LA, lx)) : Math.max(-TH, Math.min(TH, lx)), by = ay ? Math.max(-LA, Math.min(LA, ly)) : Math.max(-TH, Math.min(TH, ly)); let ex = lx - bx, ey = ly - by; const dl = Math.hypot(ex, ey);
+          if (dl < m.r) { if (dl < 1e-6) hits.push([ax ? 0 : 1, ax ? 1 : 0, m.r + TH, bx, by]); else hits.push([ex / dl, ey / dl, m.r - dl, bx, by]); }
+        }
+        const hd = Math.hypot(lx, ly); if (hd < .22 + m.r) hits.push(hd < 1e-6 ? [0, 1, .22 + m.r, 0, 0] : [lx / hd, ly / hd, .22 + m.r - hd, 0, 0]);
+        for (const [ux, uy, pen, qx, qy] of hits) {
+          const nx = ux * co - uy * si, ny = ux * si + uy * co, rx = qx * co - qy * si, ry = qx * si + qy * co;
+          m.x += nx * pen; m.y += ny * pen;
+          const vn = (m.vx + w * ry) * nx + (m.vy - w * rx) * ny;
+          if (vn < 0) { m.vx -= 1.25 * vn * nx; m.vy -= 1.25 * vn * ny; hit = true; imp = Math.max(imp, -vn); }
+        }
+      }
+      if (m.used.has(q) || m.gf >= 2) continue;
+      let b = m.cs.get(q) | 0;
+      if (dx * dx + dy * dy < 1.1 * 1.1) b |= 1; else if (dx > -.5 && dx < .5 && dy > 1.28) b |= 2;
+      m.cs.set(q, b);
+      if (b === 3) {
+        let n = Math.imul(Math.round(S.t / SIMDT), 73856093) ^ Math.imul(q.x * 64 + q.y + 1, 19349663) ^ Math.imul(m.k + 1, 83492791);
+        n = Math.imul(n ^ n >>> 15, 2246822507); n = Math.imul(n ^ n >>> 13, 3266489909); n = (n ^ n >>> 16) >>> 0;
+        const g = Math.floor(n / 4294967296 * 201) - 50;   // every whole number from -50 to 150 is equally likely
+        m.used.add(q); m.gf++; m.e = Math.max(0, m.e + g);
+        S.pops.push({ x: m.x, y: m.y - .3, txt: (g > 0 ? '+' : '') + g, t: 0, c: g > 0 ? '#1f9a58' : g < 0 ? '#c4132e' : '#8a8a8a', big: 1 });
+        if (!S.quiet) { S.flashes.push({ x: q.x + 1.5, y: q.y + 2.8, t: 0, k: 'gm', d: .5 }); sfx.fup(); }
+      }
+    }
+    for (const q of S.zens) {   // The Zenith: a 1-wide beam reaching 4 squares past the piece. the first Zenith beam a marble crosses multiplies it by 4 - 4/(x+1)
+      const d = BELT[q.r & 3], dx = m.x - q.x - 1, dy = m.y - q.y - 1, al = dx * d[0] + dy * d[1], pp = Math.abs(-dx * d[1] + dy * d[0]);
+      if (al < .8 || al > 5 || pp > .45) continue;
+      if (m.fr > 0) { m.fr = 0; S.pops.push({ x: m.x, y: m.y - .3, txt: 'melted', t: 0, c: '#e0802a' }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'ml', d: .4 }); sfx.fup(); } }
+      if (m.used.has(q) || m.zn) continue;
+      m.used.add(q); m.zn = S.t + .001; mulE(m, S.zmul, S);
+      S.pops.push({ x: m.x, y: m.y - .4, txt: '×' + S.zmul.toFixed(2), t: 0, c: '#ff4fa8', big: 1, rb: 1 });
+      if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'zn', d: 1 }); sfx.zenith(); }
+    }
+    for (const q of S.chrs) {   // Chronostasis: touching the pad halfway round the tunnel multiplies the marble by the hour the clock hand points at, divided by 2
+      if (m.cr || m.used.has(q)) continue;
+      const lp = toBox(q, m.x, m.y, 3, 3), dx = lp[0] - CHR_C[0], dy = lp[1] - CHR_C[1], rr = Math.hypot(dx, dy);
+      if (rr < CHR_RI - .1 || rr > CHR_RO + .1 || Math.abs(Math.atan2(dy, dx) - 2.35619) * rr > m.r + .05) continue;
+      const hr = Math.round((S.t % 1) * 12) || 12, f = hr / 2;
+      m.cr = 1; m.used.add(q); mulE(m, f, S); S.chr = { q, hr, t: S.t };
+      S.pops.push({ x: m.x, y: m.y - .3, txt: '×' + f, t: 0, c: f >= 4 ? '#b8860b' : f >= 1 ? '#3a5bb8' : '#8a0f1f', big: 1 });
+      if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'ck', d: .5 }); sfx.fup(); }
     }
     for (const q of S.chbs) {   // Chromobowl: dropping in from the top corrupts the marble (its energy readout turns to garbage); out of the hole it gets a random multiplier, at most 3 Chromobowls per marble
       const lx = q.r ? 3 - (m.x - q.x) : m.x - q.x, ly = q.r ? 2 - (m.y - q.y) : m.y - q.y;
@@ -4211,6 +4427,9 @@ function pieceInfo(t) {
     pso: 'Teleports: a marble that rolls into one Portal-SO comes out of the other, keeping its speed and turning to leave through the other\'s mouth. Gives no energy. Needs both portals placed (2 at most).',
     psp: 'Teleports: exactly like the Portal-SO but its own orange pair. Gives no energy. Needs both portals placed (2 at most).',
     chb: 'Upgrade: corrupts a marble that drops in from the top (it glitches and its energy readout shows garbage) until it comes out of the hole at the bottom, where it gets a random multiplier: ×0 15%, ×1.5 10%, ×2 20%, ×3 40%, ×4 10%, ×6 5%. Once per marble per Chromobowl, and a marble can use at most 3 Chromobowls. A marble that leaves any other way is restored, with no multiplier. It only turns upright or upside down.',
+    chr: 'Upgrade: a marble that touches the pad halfway round the curved tunnel is multiplied by the hour the clock hand points at, divided by 2 (1 o\'clock = ×0.5 up to 12 o\'clock = ×6). The hand makes one turn every second. Once per marble per Chronostasis, and a marble can use only one Chronostasis.',
+    gmb: 'Upgrade: a marble that tumbles through the roulette bowl and out of the chute gains a lucky-dip amount of energy: any whole number from -50 to +150, all equally likely (it can\'t go below 0). The result comes from the simulation clock, so the same run always gives the same numbers. Once per marble per Gambler\'s Fallacy, and a marble can pass at most 2.',
+    zen: 'Upgrade: a marble that crosses the beam (1 wide, 4 squares past the piece) is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, ×2.67 with two, ×3.00 with three, closing in on ×4. Once per marble per Zenith, and a marble can use only one Zenith. The beam melts Frozen marbles. Rotate it to aim the beam.',
     dcb: 'Upgrade: +35 energy to a marble that drops in from the top of the bowl and falls out through the hole at the bottom, once per marble per Decibowl. A marble can use any number of different Decibowls. It only turns upright or upside down.',
     alz: 'Upgrade: pulls marbles inside its circle towards the singularity. A marble that leaves the circle gains +1 energy for barely entering, growing exponentially to +100 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-Z, and at most 3 Aleph-Zs can pay a marble.',
     cmb: 'Upgrade: holds a marble still for 1 s and gives it +4 energy five times (+20), once per marble per Cambolizer. Marbles that arrive while it is busy pass through.',
@@ -4378,7 +4597,7 @@ function fDraw(cvs) {
   c.strokeStyle = uiNight ? '#3b3664' : '#f1e5d8'; c.lineWidth = 1; c.beginPath();
   for (let i = 1; i < GW; i++) { c.moveTo(i * s + .5, 0); c.lineTo(i * s + .5, H2); } for (let j = 1; j < GH; j++) { c.moveTo(0, j * s + .5); c.lineTo(W2, j * s + .5); } c.stroke();
   spinT = fsim && !fsim.done ? fsim.t : performance.now() / 1000;
-  for (const q of fLay.filter(q => !isLz(q.t)).concat(fLay.filter(q => isLz(q.t)))) {   // beams are drawn last so they show over everything
+  for (const q of fLay.filter(q => !isLz(q.t) && q.t !== 'zen').concat(fLay.filter(q => isLz(q.t) || q.t === 'zen'))) {   // beams are drawn last so they show over everything
     drawQ = q; drawPiece(c, q.t, q.r, q.x * s, q.y * s, s, fDrag && (fDrag.q === q || (fDrag.group && fDrag.group.includes(q))) ? .3 : 1); drawQ = null;
     if (q.t === 'cmb' && fsim && fsim.cst) { const st = fsim.cst.get(q); if (st && st.cap) { c.strokeStyle = '#2a9ac8'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.arc((q.x + .5) * s, (q.y + .5) * s, s * .42, -1.5708, -1.5708 + 6.2832 * st.ct); c.stroke(); } }
     if (fSel === q || fMulti.includes(q)) { const d = pdim(q.t, q.r); c.strokeStyle = '#f4a0a0'; c.lineWidth = 2.5; c.setLineDash([6, 4]); c.strokeRect(q.x * s + 1.5, q.y * s + 1.5, s * d[0] - 3, s * d[1] - 3); c.setLineDash([]); }
@@ -4399,6 +4618,7 @@ function fDraw(cvs) {
       if (m.az) {   // Azurified: a soft blue aura and a few sparkles
         const ag = c.createRadialGradient(x, y, r * .5, x, y, r * 2.1); ag.addColorStop(0, 'rgba(90,190,255,.55)'); ag.addColorStop(1, 'rgba(60,140,255,0)'); c.fillStyle = ag; c.beginPath(); c.arc(x, y, r * 2.1, 0, 7); c.fill();
       }
+      if (m.zn) { const zk = Math.min(1, (S.t - m.zn) / .3), hz = (S.t * 220 + m.k * 40) % 360, zg = c.createRadialGradient(x, y, r * .5, x, y, r * 2.3); zg.addColorStop(0, 'hsla(' + hz + ',100%,70%,' + .5 * zk + ')'); zg.addColorStop(.6, 'hsla(' + (hz + 90) % 360 + ',100%,65%,' + .25 * zk + ')'); zg.addColorStop(1, 'hsla(' + (hz + 180) % 360 + ',100%,60%,0)'); c.fillStyle = zg; c.beginPath(); c.arc(x, y, r * 2.3, 0, 7); c.fill(); }   // The Zenith: a hue-cycling rainbow aura
       if (m.fl > 0) { c.fillStyle = 'rgba(255,170,215,.28)'; c.beginPath(); c.arc(x, y, r * 1.7, 0, 7); c.fill(); }
       if (m.gl) drawGlitchMarble(c, x, y, r, S, m); else drawMarble(c, x, y, r, S.cols, m.x * 2.2 + m.y);
       if (m.fr > 0) {   // Frozen: an ice shell with frost, crystals and snowflakes
@@ -4416,6 +4636,7 @@ function fDraw(cvs) {
         c.fillStyle = 'rgba(110,0,18,.42)'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
         c.strokeStyle = 'rgba(140,10,30,.9)'; c.lineWidth = Math.max(2, r * .2); c.beginPath(); c.arc(x, y, r * 1.5, -1.57, -1.57 + 6.283 * m.ang / 3); c.stroke(); c.restore();
       }
+      if (m.zn) for (let k = 0; k < 4; k++) { const ph = (S.t * 1.1 + k / 4 + m.k * .17) % 1, an = k * 1.57 + S.t * 2.4 + m.k, d = r * (1.2 + .9 * ph), sx = x + Math.cos(an) * d, sy = y + Math.sin(an) * d - ph * r * .5, q = r * .24 * (1 - ph); c.fillStyle = 'hsla(' + (k * 80 + S.t * 200) % 360 + ',100%,72%,' + (1 - ph) + ')'; c.beginPath(); c.moveTo(sx, sy - q * 2); c.lineTo(sx + q * .6, sy - q * .6); c.lineTo(sx + q * 2, sy); c.lineTo(sx + q * .6, sy + q * .6); c.lineTo(sx, sy + q * 2); c.lineTo(sx - q * .6, sy + q * .6); c.lineTo(sx - q * 2, sy); c.lineTo(sx - q * .6, sy - q * .6); c.closePath(); c.fill(); }
       if (m.az) for (let k = 0; k < 3; k++) { const ph = (S.t * 1.3 + k / 3 + m.k * .21) % 1, an = k * 2.1 + S.t * 2 + m.k, d = r * (1.25 + .9 * ph), sx = x + Math.cos(an) * d, sy = y + Math.sin(an) * d - ph * r * .6, q = r * .22 * (1 - ph); c.fillStyle = 'rgba(200,240,255,' + (1 - ph) + ')'; c.beginPath(); c.moveTo(sx, sy - q * 2); c.lineTo(sx + q * .6, sy - q * .6); c.lineTo(sx + q * 2, sy); c.lineTo(sx + q * .6, sy + q * .6); c.lineTo(sx, sy + q * 2); c.lineTo(sx - q * .6, sy + q * .6); c.lineTo(sx - q * 2, sy); c.lineTo(sx - q * .6, sy - q * .6); c.closePath(); c.fill(); }
       if (m.fl > 0) { c.strokeStyle = '#ff8fcb'; c.lineWidth = Math.max(2, r * .25); c.beginPath(); c.arc(x, y, r * 1.35, -1.57, -1.57 + 6.283 * m.fl / 3); c.stroke(); }
       c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = Math.max(1.5, r * .22); c.beginPath(); c.arc(x, y, r * .62, 3.6, 4.7); c.stroke();
@@ -4425,6 +4646,20 @@ function fDraw(cvs) {
     for (let i = S.flashes.length - 1; i >= 0; i--) {   // the Azurify flash: a bloom, a ring and a four-point star
       const f = S.flashes[i]; f.t += fDt; const e = f.t / (f.d || .7); if (e >= 1) { S.flashes.splice(i, 1); continue; }
       const fx0 = f.x * s, fy0 = f.y * s, k = 1 - e, ez = 1 - k * k;
+      if (f.k === 'zn') {   // The Zenith: a white bloom, rings of every colour, a twelve-point rainbow star and a burst of confetti
+        const R = s * (.5 + 2 * ez), hu = i => (i * 60 + e * 400) % 360;
+        const bg = c.createRadialGradient(fx0, fy0, 0, fx0, fy0, R); bg.addColorStop(0, 'rgba(255,255,255,' + .95 * k + ')'); bg.addColorStop(.35, 'hsla(' + hu(2) + ',100%,70%,' + .5 * k + ')'); bg.addColorStop(1, 'hsla(' + hu(4) + ',100%,60%,0)');
+        c.fillStyle = bg; c.beginPath(); c.arc(fx0, fy0, R, 0, 7); c.fill();
+        for (let n = 0; n < 6; n++) { c.strokeStyle = 'hsla(' + hu(n) + ',100%,62%,' + k * .9 + ')'; c.lineWidth = Math.max(1.5, s * .05 * k); c.beginPath(); c.arc(fx0, fy0, R * (.25 + n * .13), 0, 7); c.stroke(); }
+        c.lineCap = 'round'; for (let a = 0; a < 12; a++) { const an = a * .5236 + e * .8, r0 = s * (.2 + 1.1 * ez), r1 = r0 + s * (a % 2 ? .35 : .6) * k; c.strokeStyle = 'hsla(' + hu(a / 2) + ',100%,70%,' + k + ')'; c.lineWidth = Math.max(1.5, s * .06 * k); c.beginPath(); c.moveTo(fx0 + Math.cos(an) * r0, fy0 + Math.sin(an) * r0); c.lineTo(fx0 + Math.cos(an) * r1, fy0 + Math.sin(an) * r1); c.stroke(); }
+        for (let n = 0; n < 26; n++) { const an = n * 2.399 + .4, sp = .45 + (n * 37 % 10) / 10 * 1.4, d = s * sp * ez * 1.7, px = fx0 + Math.cos(an) * d, py = fy0 + Math.sin(an) * d + s * .5 * e * e, q = s * (.04 + (n % 3) * .018) * (1 + k); c.save(); c.translate(px, py); c.rotate(an + e * 9); c.fillStyle = 'hsla(' + (n * 47 + e * 300) % 360 + ',100%,62%,' + k + ')'; c.fillRect(-q, -q / 2, q * 2, q); c.restore(); }
+        continue;
+      }
+      if (f.k === 'gm') {   // Gambler's Fallacy: a burst of gold coins
+        c.fillStyle = 'rgba(255,215,90,' + .6 * k + ')'; c.beginPath(); c.arc(fx0, fy0, s * (.2 + .6 * ez), 0, 7); c.fill();
+        for (let n = 0; n < 9; n++) { const an = -1.57 + (n - 4) * .32, d = s * (.3 + .9 * ez), px = fx0 + Math.cos(an) * d, py = fy0 + Math.sin(an) * d + s * .8 * e * e; c.fillStyle = 'rgba(240,190,50,' + k + ')'; c.strokeStyle = 'rgba(150,100,0,' + k + ')'; c.lineWidth = 1; c.beginPath(); c.ellipse(px, py, s * .08, s * .08 * Math.abs(Math.cos(e * 12 + n)), 0, 0, 7); c.fill(); c.stroke(); }
+        continue;
+      }
       if (f.k === 'alz' || f.k === 'alzp') {   // a marble swallowed by Aleph-Z (or paid by it): a violet burst with sparks
         const big = f.k === 'alz' ? 1 : .55, R = s * (.3 + 1.1 * ez) * big;
         const bg = c.createRadialGradient(fx0, fy0, 0, fx0, fy0, R); bg.addColorStop(0, 'rgba(255,255,255,' + .9 * k + ')'); bg.addColorStop(.4, 'rgba(160,110,255,' + .55 * k + ')'); bg.addColorStop(1, 'rgba(90,40,200,0)');
@@ -4434,7 +4669,7 @@ function fDraw(cvs) {
         for (let a = 0; a < 10; a++) { const an = a * .6283 + .3, r0 = s * (.15 + .9 * ez) * big, r1 = r0 + s * .22 * k * big; c.beginPath(); c.moveTo(fx0 + Math.cos(an) * r0, fy0 + Math.sin(an) * r0); c.lineTo(fx0 + Math.cos(an) * r1, fy0 + Math.sin(an) * r1); c.stroke(); }
         continue;
       }
-      const pal = ({ dc: ['250,255,220', '190,240,40', '120,180,0', '225,255,120'], pb: ['225,236,255', '110,160,255', '40,80,230', '170,200,255'], po: ['255,244,225', '255,170,70', '220,100,0', '255,210,130'], rs: ['255,245,220', '255,170,60', '220,100,0', '255,210,130'], hv: ['255,240,246', '255,120,160', '200,30,80', '255,190,210'], ic: ['245,252,255', '160,210,255', '90,150,240', '210,235,255'], ml: ['255,245,220', '255,190,90', '230,120,20', '255,220,150'], dv: ['255,235,235', '255,50,70', '150,0,30', '255,160,170'], cg: ['230,255,240', '34,224,122', '0,120,60', '150,255,200'] })[f.k] || ['235,250,255', '90,190,255', '40,110,255', '160,225,255'];
+      const pal = ({ dc: ['250,255,220', '190,240,40', '120,180,0', '225,255,120'], pb: ['225,236,255', '110,160,255', '40,80,230', '170,200,255'], po: ['255,244,225', '255,170,70', '220,100,0', '255,210,130'], rs: ['255,245,220', '255,170,60', '220,100,0', '255,210,130'], hv: ['255,240,246', '255,120,160', '200,30,80', '255,190,210'], ic: ['245,252,255', '160,210,255', '90,150,240', '210,235,255'], ml: ['255,245,220', '255,190,90', '230,120,20', '255,220,150'], dv: ['255,235,235', '255,50,70', '150,0,30', '255,160,170'], cg: ['230,255,240', '34,224,122', '0,120,60', '150,255,200'], ck: ['255,253,228', '255,226,110', '40,70,170', '255,246,170'] })[f.k] || ['235,250,255', '90,190,255', '40,110,255', '160,225,255'];
       const bg = c.createRadialGradient(fx0, fy0, 0, fx0, fy0, s * (.4 + 1.3 * ez)); bg.addColorStop(0, 'rgba(' + pal[0] + ',' + .85 * k + ')'); bg.addColorStop(.35, 'rgba(' + pal[1] + ',' + .5 * k + ')'); bg.addColorStop(1, 'rgba(' + pal[2] + ',0)');
       c.fillStyle = bg; c.beginPath(); c.arc(fx0, fy0, s * (.4 + 1.3 * ez), 0, 7); c.fill();
       c.strokeStyle = 'rgba(' + pal[3] + ',' + k + ')'; c.lineWidth = Math.max(1.5, s * .05 * k); c.beginPath(); c.arc(fx0, fy0, s * (.2 + 1.1 * ez), 0, 7); c.stroke();
@@ -4443,7 +4678,8 @@ function fDraw(cvs) {
     }
     for (let i = S.pops.length - 1; i >= 0; i--) {
       const p = S.pops[i]; p.t += fDt; if (p.t > 1) { S.pops.splice(i, 1); continue; }
-      c.globalAlpha = 1 - p.t; c.fillStyle = p.c; c.font = '800 ' + Math.round(s * (p.big ? .5 : .36)) + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText(p.txt, p.x * s, p.y * s - p.t * s * .9); c.globalAlpha = 1;
+      c.globalAlpha = 1 - p.t; c.fillStyle = p.c; c.font = '800 ' + Math.round(s * (p.big ? .5 : .36)) + 'px Nunito, sans-serif'; c.textAlign = 'center';
+      if (p.rb) { const tw = c.measureText(p.txt).width, gg = c.createLinearGradient(p.x * s - tw / 2, 0, p.x * s + tw / 2, 0); for (let n = 0; n <= 5; n++) gg.addColorStop(n / 5, 'hsl(' + (n * 60 + p.t * 300) % 360 + ',100%,58%)'); c.fillStyle = gg; c.strokeStyle = 'rgba(40,20,60,.6)'; c.lineWidth = 3; c.lineJoin = 'round'; c.strokeText(p.txt, p.x * s, p.y * s - p.t * s * .9); } c.fillText(p.txt, p.x * s, p.y * s - p.t * s * .9); c.globalAlpha = 1;
     }
     c.textAlign = 'left';
   }
