@@ -190,6 +190,19 @@ body.mobile #toast{bottom:110px}
   .pkb .booklist{max-height:max(190px,calc(90vh - 400px))}
 }
 .cfm{position:fixed;inset:0;z-index:40;background:rgba(40,30,60,.45);display:flex;align-items:center;justify-content:center}
+.festb{width:min(430px,94vw)!important;max-height:92vh;overflow:auto}
+.festb .fesn{font-size:12.5px;margin:0 0 8px;color:var(--soft);line-height:1.45}
+.festb .fl{display:block;font-size:12px;font-weight:800;color:var(--soft)}
+.festb input{display:block;width:100%;margin-top:4px;height:34px;border:2px solid var(--line);border-radius:10px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:var(--w);padding:0 10px;box-sizing:border-box}
+.festb input:focus{outline:none;border-color:var(--coral)}
+.festb .fres{margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:var(--tint);font-size:14px;font-weight:700;min-height:20px}
+.festb .fres b{font-size:16px}.festb .fres small{display:block;color:var(--soft);font-size:11.5px;font-weight:700;margin-top:2px}
+.festb .rowb{display:flex;gap:8px;justify-content:flex-end;margin:10px 0 0}
+.festb .rowtop{display:flex;justify-content:space-between;align-items:center}
+.festb .fdiv{height:2px;background:var(--line);margin:10px 0 8px;border-radius:2px}
+.festb .festt{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+.festb .festt button{display:flex;justify-content:space-between;gap:6px;padding:4px 8px;font-size:12px;border-radius:9px}
+.festb .festt span{color:var(--soft);font-weight:800}
 .cfm .cfb{background:var(--box);border:2px solid var(--coral);border-radius:16px;padding:16px;width:min(380px,90vw);box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .cfm h3{margin:0 0 6px}.cfm ul{margin:6px 0 10px;padding-left:18px;font-size:13px;font-weight:800;line-height:1.5}
 .cfm .fxtog{justify-content:flex-start;margin:8px 0 0}
@@ -201,8 +214,8 @@ body.mobile #toast{bottom:110px}
 .pr input{flex:1;min-width:0;height:26px;border:2px solid var(--line);border-radius:8px;font:inherit;font-weight:800;font-size:12px;color:var(--ink);background:var(--box);padding:0 6px}
 .pr input:focus{outline:none;border-color:var(--coral)}
 .pr .pst{font-size:11px;font-weight:800;margin:4px 0;min-height:15px;display:flex;flex-wrap:wrap;gap:2px 8px}
-.pr .pbk{display:flex;gap:4px;align-items:center}
-.pr .pbk i{flex:none;width:26px;height:30px;border:2px dashed #cdbfe0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#b6aecb}
+.pr .pbk{display:flex;gap:3px;align-items:center}
+.pr .pbk i{flex:none;width:24px;height:30px;border:2px dashed #cdbfe0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#b6aecb}
 .pr .pbk i.lk{opacity:.55;background:#e6e3ee;border-style:solid;border-color:#d3cde0}
 .pr .pbk i.fl{border:0;background:none}
 .pr .pbk button{margin-left:auto;padding:4px 10px;font-size:12px}
@@ -375,6 +388,58 @@ body.mobile #bag{max-height:calc(100vh - 62px - clamp(110px,20vh,170px) - 130px)
 .gain.lucky{border-color:#f5d878}
 @keyframes gpop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
 .gain.pulse{animation:gpop .18s ease-out}
+
+/* collapsible UI */
+.nouit,.nouit *{transition:none!important}
+.cbt{display:inline-flex;align-items:center;justify-content:center;padding:0;min-width:0;border-radius:6px;border-width:1.5px;line-height:1;color:var(--soft);cursor:pointer}
+.cbt svg{display:block;transition:transform .25s}
+.cbt:hover:not(:disabled){color:var(--ink)}
+#bag .chd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 3px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+#bag .chd .cbt{width:20px;height:16px}
+#bag.cc{min-width:0;padding:6px 7px}
+#bag.cc .chd{justify-content:center;margin:0 0 3px}
+#bag .row.cr{gap:6px;padding:2px 5px;font-weight:800}
+#bag .row.cr b{font-weight:800}
+#bag.cc .more{padding:2px 2px 0}
+#bag.cc .empty{text-align:center;padding:0 2px}
+#side .cbt{width:42px;height:14px;border-radius:7px;margin:-1px 0 -3px}
+#side.mini [data-m="pickmenu"],#side.mini hr,#side.mini [data-m="zin"],#side.mini #zr,#side.mini [data-m="zout"]{display:none}
+#dgauge{transition:transform .38s cubic-bezier(.4,0,.2,1)}
+#dgauge.hid{transform:translateX(calc(-100% - 12px))}
+#dgT{background:none!important;border:0!important;box-shadow:none!important;pointer-events:auto;position:absolute;left:100%;top:0;width:18px;height:46px;border-radius:0 10px 10px 0;border-left-width:0;background:var(--card);border-width:2px;border-left-width:0;border-color:var(--line);box-shadow:0 4px 12px rgba(120,100,140,.12)}
+#dgT:hover:not(:disabled){background:none!important;border:0!important;color:var(--ink)}
+#dgT svg{width:13px;height:13px}
+#prw{right:12px;bottom:12px;width:222px;padding:5px 6px 6px;z-index:4;transition:transform .38s cubic-bezier(.4,0,.2,1),background-color .5s,border-color .5s}
+#prw.hid{transform:translateX(calc(100% + 12px))}
+body.mobile #prw{bottom:146px}
+#prT{position:absolute;right:calc(100% - 2px);top:10px;width:18px;height:46px;border-radius:10px 0 0 10px;background:var(--card);border-width:2px;border-right-width:0;border-color:var(--line);box-shadow:-3px 4px 12px rgba(120,100,140,.1)}
+#prb .prr{display:block;width:100%;text-align:left;padding:3px 6px 4px;border-radius:10px;margin-top:4px;font-weight:800;line-height:1.2}
+#prb .prr:first-child{margin-top:0}
+#prb .prr.on{background:var(--tint);border-color:var(--coral);box-shadow:0 0 0 2px rgba(244,160,160,.22)}
+#prb .prr.em{opacity:.55;cursor:default}
+#prb .prn{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#prb .prn>span:first-child{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#prb .bks{display:flex;gap:1px;flex:none}
+#prb .bks i{display:block;width:14px;height:18px;font-style:normal;text-align:center;font-size:9px;color:var(--soft);line-height:18px}
+#prb .bks i.lk{opacity:.55}
+#prb .bks i.ee{border-radius:4px;border:1.5px dashed var(--line)}
+#prb .prf{display:flex;flex-wrap:wrap;gap:1px 7px;font-size:10.5px;font-weight:800;margin-top:1px;min-height:13px;color:var(--soft)}
+.cpb.has{background:rgba(111,207,151,.28);border-color:#6fcf97}
+.cpb.has:hover:not(:disabled){background:rgba(111,207,151,.4);border-color:#4fbf84}
+.cpb svg{transform-origin:50% 100%;overflow:visible}
+.cpb .gnd{opacity:0;transition:opacity .25s}
+.cpb.has .gnd{opacity:1}
+@keyframes cpPlant{0%{transform:scale(1)}28%{transform:scale(.88)}62%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes cpGlow{0%{box-shadow:0 0 0 0 rgba(111,207,151,.7)}100%{box-shadow:0 0 0 15px rgba(111,207,151,0)}}
+@keyframes cpFlagDrop{0%{transform:translateY(-13px) rotate(-16deg);opacity:0}30%{opacity:1}58%{transform:translateY(2px) rotate(5deg)}80%{transform:translateY(-1px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes cpFlagLift{0%{transform:translateY(0);opacity:1}45%{transform:translateY(-11px) rotate(9deg);opacity:0}46%{transform:translateY(7px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes cpLiftPulse{0%{box-shadow:0 0 0 0 rgba(244,160,160,.65)}100%{box-shadow:0 0 0 13px rgba(244,160,160,0)}}
+.cpb.plant{animation:cpPlant .55s ease-out,cpGlow .75s ease-out}
+.cpb.plant svg{animation:cpFlagDrop .55s cubic-bezier(.3,.7,.4,1)}
+.cpb.lift{animation:cpLiftPulse .6s ease-out}
+.cpb.lift svg{animation:cpFlagLift .6s ease-in-out}
+#vol,#cphold{width:130px;accent-color:var(--coral);cursor:pointer}
+#cphold{width:200px}
 </style>
 </head>
 <body>
@@ -382,19 +447,21 @@ body.mobile #bag{max-height:calc(100vh - 62px - clamp(110px,20vh,170px) - 130px)
 
 <div id="stats" class="card"><span><b id="coins">$0.00</b></span><span id="gpS" class="gp"><i id="gpI"></i><b id="gp">0</b><small id="gprate"></small></span></div>
 <div id="stab" data-m="stab" title="Mine stability"><div class="stt">Mine stability</div><div class="sth"><b id="stN">Stable</b><small id="stC">0 / 10,000</small></div><div class="stbar"><i id="stF"></i></div></div>
-<div id="dgauge"><canvas id="dgc"></canvas></div>
+<div id="dgauge"><canvas id="dgc"></canvas><button class="cbt" id="dgT" data-uit="dg"></button></div>
 <div id="loading"><div class="lbox"><div class="spin"></div><b id="ldT">Loading…</b><small id="ldS"></small></div></div>
 <div id="bag" class="card" data-m="inv" title="Open inventory (B)"></div>
 <div id="menu" class="card"><span id="saveState"></span><button data-m="settings" title="Settings">⚙ Settings</button></div>
 <div id="side" class="card">
   <button data-m="tp" title="Back to the shop (T)">⤒</button>
   <button data-m="pickmenu" title="Pickaxe &amp; books (I)" style="position:relative">⛏<span id="bkBadge"></span></button>
-  <button id="cpbtn" class="cpb" title="Set a checkpoint here (C)"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 3 V21" stroke="#5b5470" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 4 H19 L15 8.7 L19 13.5 H6.5Z" fill="#f4a0a0" stroke="#e07f7f" stroke-width="1" stroke-linejoin="round"/></svg></button>
+  <button id="cpbtn" class="cpb" title="Set a checkpoint here (C)"><svg viewBox="0 0 24 24" width="20" height="20"><path class="gnd" d="M2 21.6 H22" stroke="#9a7b58" stroke-width="2" stroke-linecap="round"/><path class="gnd" d="M1.8 21.4 Q3.2 18.2 6 18.4 Q8.8 18.2 10.2 21.4Z" fill="#c9a37a" stroke="#a98660" stroke-width=".8" stroke-linejoin="round"/><path d="M6 3 V20.5" stroke="#5b5470" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 4 H19 L15 8.7 L19 13.5 H6.5Z" fill="#f08a8a" stroke="#d96a6a" stroke-width="1" stroke-linejoin="round"/></svg></button>
   <hr>
   <button data-m="zin" title="Zoom in">+</button>
   <div class="zr" id="zr" data-m="zreset" title="Reset zoom">1×</div>
   <button data-m="zout" title="Zoom out">−</button>
+  <button class="cbt" id="sideT" data-uit="side"></button>
 </div>
+<div id="prw" class="card"><button class="cbt" id="prT" data-uit="pr"></button><div id="prb"></div></div>
 <div id="prompt" data-m="shop"><kbd>E</kbd><span>Open shop</span></div>
 <div id="toast"></div>
 
@@ -493,7 +560,7 @@ const COST_PICK = [50, 160, 400, 1000, 2400, 4800, 10000, 22000, 44000, 88000, 1
 const PICK_GP = [0, 0, 0, 1500, 3000, 6000, 12000, 24000, 48000, 96000, 192000, 384000, 768000, 1536000];                        // Gem Power on top of the money, from Lv5 onward
 const PICK_MAX = COST_PICK.length;
 const PSPD = n => 1 + .2 * n;   // dig speed of pickaxe level n+1: +0.2x per level
-const COST_SLOT = [24000, 72000].map(d => d * 100);
+const COST_SLOT = [24000, 72000, 216000].map(d => d * 100);
 let xs = 0;                                                           // extra book slots bought (0-2)
 const slotN = () => 3 + xs;
 const COST_LAMP = [60, 200, 600, 1600].map(d => d * 100);
@@ -542,9 +609,24 @@ let deep = 0;   // the deepest the player has been, in metres (unlocks elevator 
 let rdOff = {};   // ore ids Radar should not ping
 let bdir = [1, 1, 1, 1, 1, 1, 1, 1];   // which neighbours Blast breaks: up, left, right, down, then the corners up-left, up-right, down-left, down-right
 const BDIRS = [[0, -1], [-1, 0], [1, 0], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
-let books = [], slots = [null, null, null, null, null], bookSeq = 1, found = {};
+let books = [], slots = [null, null, null, null, null, null], bookSeq = 1, found = {};
 const EFF = { mine: 0, luck: 0, blast: 0, radar: 0 };
 let shownCash = 0, saleHold = 0, lastSC = -1, cp = null;
+const uis = { bag: 0, side: 0, dg: 0, pr: 0 };   // saved panel states: 1 = inventory/side panel compressed, depth meter/preset switcher hidden
+const chev = d => '<svg viewBox="0 0 10 10" width="9" height="9" style="transform:rotate(' + ({ left: 0, up: 90, right: 180, down: 270 }[d]) + 'deg)"><path d="M6.5 1.5 L3 5 L6.5 8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function applyUis(instant) {
+  const B = document.body; if (instant) B.classList.add('nouit');
+  document.getElementById('bag').classList.toggle('cc', !!uis.bag);
+  document.getElementById('side').classList.toggle('mini', !!uis.side);
+  document.getElementById('dgauge').classList.toggle('hid', !!uis.dg);
+  document.getElementById('prw').classList.toggle('hid', !!uis.pr);
+  document.getElementById('sideT').innerHTML = chev(uis.side ? 'down' : 'up'); document.getElementById('sideT').title = uis.side ? 'Show all buttons' : 'Compress to Back to top and Checkpoint';
+  document.getElementById('dgT').innerHTML = chev(uis.dg ? 'right' : 'left'); document.getElementById('dgT').title = uis.dg ? 'Show depth meter' : 'Hide depth meter';
+  document.getElementById('prT').innerHTML = chev(uis.pr ? 'left' : 'right'); document.getElementById('prT').title = uis.pr ? 'Show presets' : 'Hide presets';
+  lastBag = '';
+  if (instant) { void B.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => B.classList.remove('nouit'))); }
+}
+function toggleUi(k) { if (!(k in uis)) return; uis[k] = uis[k] ? 0 : 1; applyUis(); ui(); save(); }
 function recalcEff() { EFF.mine = EFF.luck = EFF.blast = EFF.radar = 0; for (const b of slots) if (b && b.ench) EFF[b.ench.t] += b.ench.v; }
 const p = { x: 114.5, y: SURF - .5, vx: 0, vy: 0, w: .7, h: .9, on: false };
 let camx = p.x, camy = p.y;
@@ -667,7 +749,7 @@ const unb64 = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i
 function snapshot() {
   const ch = {};
   for (const k of mod) ch[k] = b64(chunks.get(k));
-  return { v: 1, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r })), fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
+  return { v: 1, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r })), cph: settings.cphold, us: { b: uis.bag, s: uis.side, d: uis.dg, p: uis.pr }, fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
 }
 function idb() {
   return new Promise((res, rej) => {
@@ -729,12 +811,12 @@ function applySave(s) {
   fixFoundation(); if (!s.ev) carveElev();
   deep = Math.max(0, +s.dp || 0);
   inv = s.inv && typeof s.inv === 'object' ? s.inv : {};
-  cash = s.cents != null ? s.cents | 0 : (s.coins | 0) * 100; pick = Math.max(0, Math.min(PICK_MAX, s.pick | 0)); lamp = Math.max(0, Math.min(4, s.lamp | 0)); xs = Math.max(0, Math.min(2, s.xs | 0));
+  cash = s.cents != null ? s.cents | 0 : (s.coins | 0) * 100; pick = Math.max(0, Math.min(PICK_MAX, s.pick | 0)); lamp = Math.max(0, Math.min(4, s.lamp | 0)); xs = Math.max(0, Math.min(3, s.xs | 0));
   const okB = b => b && isFinite(b.id) && (b.ench == null || (ENCH[b.ench.t] && isFinite(b.ench.v)));
   const fixK = b => { if (b) b.k = bookKind(b); return b; };
   books = (Array.isArray(s.books) ? s.books : []).filter(okB).map(fixK);
-  slots = [0, 1, 2, 3, 4].map(i => fixK((s.slots && okB(s.slots[i]) && s.slots[i]) || null));
-  for (let i = slotN(); i < 5; i++) if (slots[i]) { books.push(slots[i]); slots[i] = null; }
+  slots = [0, 1, 2, 3, 4, 5].map(i => fixK((s.slots && okB(s.slots[i]) && s.slots[i]) || null));
+  for (let i = slotN(); i < 6; i++) if (slots[i]) { books.push(slots[i]); slots[i] = null; }
   presetNames = [0, 1, 2].map(i => s.pn && typeof s.pn[i] === 'string' && s.pn[i].trim() ? s.pn[i].trim().slice(0, 16) : 'Preset ' + (i + 1));
   presets = [0, 1, 2].map(i => cleanPreset(s.pr && s.pr[i]));
   bookSeq = Math.max(s.bookSeq | 0, 1, ...books.concat(slots.filter(Boolean)).map(b => b.id + 1));
@@ -758,6 +840,8 @@ function applySave(s) {
   fsim = null; fres = s.fq && isFinite(s.fq.t) && isFinite(s.fq.r) && s.fq.r > 0 ? { total: +s.fq.t, rate: +s.fq.r, sec: s.fq.s > 0 ? +s.fq.s : runSec() } : null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
   mined = Math.max(0, +s.mn || 0); lastStabLv = stabLv(); resetting = false;
   recalcEff();
+  if (isFinite(s.cph)) { settings.cphold = Math.max(.3, Math.min(3, +s.cph)); saveSettings(); }
+  { const u = s.us || {}; uis.bag = u.b ? 1 : 0; uis.side = u.s ? 1 : 0; uis.dg = u.d ? 1 : 0; uis.pr = u.p ? 1 : 0; applyUis(true); }
   shownCash = cash;
   cp = s.cp && isFinite(s.cp.x) && isFinite(s.cp.y) ? { x: s.cp.x, y: s.cp.y } : null;
   if (isFinite(s.x) && isFinite(s.y)) { p.x = s.x; p.y = s.y; } else spawn();
@@ -771,7 +855,7 @@ function newWorld() {
   chunks.clear(); mod.clear(); dmg.clear(); blkReset();
   seed = (Math.random() * 1e9) | 0; buildSurf();
   inv = {}; cash = 0; pick = 0; lamp = 0; xs = 0; sel = T.DIRT; deep = 0; rdOff = {}; bdir = [1, 1, 1, 1, 1, 1, 1, 1];
-  books = []; slots = [null, null, null, null, null]; presets = [null, null, null]; presetNames = ['Preset 1', 'Preset 2', 'Preset 3']; bookSeq = 1; found = {}; recalcEff(); cp = null; shownCash = 0;
+  books = []; slots = [null, null, null, null, null, null]; presets = [null, null, null]; presetNames = ['Preset 1', 'Preset 2', 'Preset 3']; bookSeq = 1; found = {}; recalcEff(); cp = null; shownCash = 0;
   mined = 0; lastStabLv = 0; resetting = false;
   runX = 0; fPc = zeroPc(); fLay = []; fOre = [0, 0, 0]; fAct = [0, 0, 0]; fRate = 0; GP = 0; fSeen = 0; fsim = null; fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
   spawn(); p.vx = p.vy = 0; camx = p.x; camy = p.y;
@@ -1011,7 +1095,7 @@ function act(a) {
     const id = +a.slice(5), n = inv[id] | 0;
     if (!PRICE[id] || !n) return;
     inv[id] = 0; cash += n * PRICE[id]; toast('Sold ' + n + ' ' + INFO[id].n + ' for ' + money(n * PRICE[id]));
-  } else if (a === 'slot' && xs < 2 && cash >= COST_SLOT[xs]) {
+  } else if (a === 'slot' && xs < 3 && cash >= COST_SLOT[xs]) {
     cash -= COST_SLOT[xs]; xs++; sfx.buy(); toast('Your pickaxe now has ' + slotN() + ' book slots');
   } else if (a === 'pick' && pick < PICK_MAX && cash >= COST_PICK[pick] && GP >= PICK_GP[pick]) {
     cash -= COST_PICK[pick]; GP -= PICK_GP[pick]; pick++; sfx.buy(); toast('Pickaxe upgraded – digging is faster');
@@ -1272,18 +1356,21 @@ function ui() {
     const a = document.getElementById('fgpn'); if (a) { a.textContent = fmtGP(GP); document.getElementById('fgpr').textContent = fRate > 0 ? '+' + fmtR(fRate) + '/s' : ''; }
     const b2 = document.getElementById('mgpn'); if (b2) b2.textContent = fmtGP(GP); }
   const cb = $('#cpbtn'); cb.classList.toggle('has', !!cp);
-  const ctt = cp ? 'Go to checkpoint ' + cpCoords(cp) + ' (hold 1.2s to pick it up) [C]' : 'Set a checkpoint here [C]'; if (cb.title !== ctt) cb.title = ctt;
+  const ctt = cp ? 'Go to checkpoint ' + cpCoords(cp) + ' (hold ' + settings.cphold.toFixed(1) + 's to pick it up) [C]' : 'Set a checkpoint here [C]'; if (cb.title !== ctt) cb.title = ctt;
   const bb = $('#bkBadge'); bb.textContent = books.length; bb.style.display = books.length ? 'flex' : 'none';
   let bag = '';
   const held = [2, 3, ...ORES].filter(id => (inv[id] | 0) > 0);
   let show = held.slice().sort((a, b) => PRICE[b] - PRICE[a]).slice(0, 7);    // preview: the 7 most valuable stacks (plus the block you're building with)
   if (held.indexOf(sel) >= 0 && show.indexOf(sel) < 0) show[6] = sel;
   show.sort((a, b) => a - b);
-  for (const id of show) bag += '<div class="row' + (id === sel ? ' sel' : '') + '">' + iconSVG(id, 22) + '<span>' + INFO[id].n + '</span><b>' + inv[id] + '</b></div>';
-  if (held.length > show.length) bag += '<div class="more">+' + (held.length - show.length) + ' more · tap for all</div>';
-  else if (bag) bag += '<div class="more">tap to open inventory</div>';
-  if (!bag) bag = '<div class="empty">Click blocks to dig</div>';
+  const bc = !!uis.bag;
+  for (const id of show) bag += bc ? '<div class="row cr' + (id === sel ? ' sel' : '') + '" title="' + INFO[id].n + '">' + iconSVG(id, 22) + '<b>' + inv[id] + '</b></div>' : '<div class="row' + (id === sel ? ' sel' : '') + '">' + iconSVG(id, 22) + '<span>' + INFO[id].n + '</span><b>' + inv[id] + '</b></div>';
+  if (held.length > show.length) bag += bc ? '<div class="more" title="' + (held.length - show.length) + ' more stacks">+' + (held.length - show.length) + '</div>' : '<div class="more">+' + (held.length - show.length) + ' more · tap for all</div>';
+  else if (bag && !bc) bag += '<div class="more">tap to open inventory</div>';
+  if (!bag) bag = bc ? '<div class="empty" title="Click blocks to dig">⛏</div>' : '<div class="empty">Click blocks to dig</div>';
+  bag = (bc ? '<div class="chd"><button class="cbt" data-uit="bag" title="Show full inventory" style="width:20px;height:16px">' + chev('right') + '</button></div>' : '<div class="chd"><span>Inventory</span><button class="cbt" data-uit="bag" title="Compress inventory" style="width:20px;height:16px">' + chev('left') + '</button></div>') + bag;
   if (bag !== lastBag) { $('#bag').innerHTML = bag; lastBag = bag; }
+  prwRender();
 }
 let toastT = 0;
 function toast(m) {
@@ -1301,7 +1388,7 @@ function openModal(html, kind) {
   $('#mbox').innerHTML = html; $('#modal').classList.add('on'); $('#mbox').scrollTop = keep;
   if (!wasOpen) sfx.open();
 }
-function closeModal() { if ($('#modal').classList.contains('on')) sfx.close(); if (modalKind === 'fact') { fStop(); save(); } modalKind = ''; enchConf = null; prMode = false; prArm = -1; lastResult = null; sellQty = {}; sellConfirm = false; $('#modal').classList.remove('on'); $('#mbox').innerHTML = ''; }
+function closeModal() { { const fe = document.getElementById('fest'); if (fe) fe.remove(); } if ($('#modal').classList.contains('on')) sfx.close(); if (modalKind === 'fact') { fStop(); save(); } modalKind = ''; enchConf = null; prMode = false; prArm = -1; lastResult = null; sellQty = {}; sellConfirm = false; $('#modal').classList.remove('on'); $('#mbox').innerHTML = ''; }
 const modalOpen = () => $('#modal').classList.contains('on');
 function invModal() {
   const ids = [2, 3, ...ORES].filter(id => (inv[id] | 0) > 0);
@@ -1427,9 +1514,9 @@ function shopModal() {
   h += lamp < 4
     ? '<div class="shoprow"><div>Lantern · Lv ' + (lamp + 1) + '<small>Light radius ' + lr(lamp) + ' → ' + lr(lamp + 1) + ' blocks</small></div><button data-act="lamp"' + (cash >= COST_LAMP[lamp] ? '' : ' disabled') + '>' + money(COST_LAMP[lamp]) + '</button></div>'
     : '<div class="shoprow"><div>Lantern · Lv 5<small>Fully upgraded (' + lr(4) + ' blocks)</small></div><button disabled>Max</button></div>';
-  h += xs < 2
-    ? '<div class="shoprow"><div>Extra book slot · ' + (slotN() + 1) + ' of 5<small>Carry one more enchanted book on your pickaxe</small></div><button data-act="slot"' + (cash >= COST_SLOT[xs] ? '' : ' disabled') + '>' + money(COST_SLOT[xs]) + '</button></div>'
-    : '<div class="shoprow"><div>Extra book slots<small>All 5 slots unlocked</small></div><button disabled>Max</button></div>';
+  h += xs < 3
+    ? '<div class="shoprow"><div>Extra book slot · ' + (slotN() + 1) + ' of 6<small>Carry one more enchanted book on your pickaxe</small></div><button data-act="slot"' + (cash >= COST_SLOT[xs] ? '' : ' disabled') + '>' + money(COST_SLOT[xs]) + '</button></div>'
+    : '<div class="shoprow"><div>Extra book slots<small>All 6 slots unlocked</small></div><button disabled>Max</button></div>';
   h += runX < 10
     ? '<div class="shoprow"><div>Factory trial run · ' + runSec() + ' s<small>Marbles get ' + (runSec() + 1) + ' seconds to reach the Processor in a trial run. Paid with Gem Power only.</small></div><button data-act="run" style="white-space:nowrap;flex:none;min-width:max-content"' + (GP >= COST_RUN[runX] ? '' : ' disabled') + '>' + gpIcon(15) + fmtGP(COST_RUN[runX]) + '</button></div>'
     : '<div class="shoprow"><div>Factory trial run · 20 s<small>Longest trial run unlocked</small></div><button disabled>Max</button></div>';
@@ -1454,6 +1541,7 @@ function settingsModal() {
     '<div class="segl">Time of day</div><div class="seg">' + [['day', '☀ Day'], ['night', '☾ Night'], ['auto', '☀☾ Auto']].map(q => '<button data-time="' + q[0] + '" class="' + (settings.time === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join('') + '</div>' +
     (settings.time === 'auto' ? '<p style="text-align:center;margin:0 0 4px;font-size:12px">Auto follows your clock: night from 7 pm to 6 am. It is ' + (isNightNow() ? 'night' : 'day') + ' right now.</p>' : '') +
     '<div class="modeRow"><span class="' + (settings.mute ? '' : 'on') + '">Sound</span><label class="switch"><input type="checkbox" id="sndSwitch"' + (settings.mute ? '' : ' checked') + '><i></i></label><input type="range" id="vol" min="0" max="100" value="' + Math.round(settings.vol * 100) + '" aria-label="Volume"></div>' +
+    '<div class="segl">Checkpoint pick-up hold: <b id="cpholdv">' + settings.cphold.toFixed(1) + ' s</b></div><div class="modeRow"><input type="range" id="cphold" min="3" max="30" step="1" value="' + Math.round(settings.cphold * 10) + '" aria-label="Checkpoint pick-up hold time"></div><p style="text-align:center;margin:0 0 6px;font-size:12px">How long to hold the checkpoint button (or C) to pick the flag up. A quick tap still teleports you to it.</p>' +
     '<p><b>PC:</b> A/D to move, W or Space to jump, click to dig, right-click to build, E to interact, T to teleport, scroll to zoom.<br><br>' +
     '<b>Mobile:</b> hold the left or right edge of the screen to move, use the big Jump button, and tap blocks in the middle to dig. The button at the bottom right switches between digging and building. Tap the shop prompt to open the shop.</p>' +
     '<div class="rowb"><button data-m="backup">Backup &amp; restore</button><button data-m="new">New world</button><button data-m="close">Close</button></div>', 'settings');
@@ -1580,8 +1668,9 @@ function refreshSell() {
 }
 function sellStep(id, d) { const n = inv[id] | 0, b = sellQty[id] | 0; sellQty[id] = Math.max(0, Math.min(n, b + d)); if (sellQty[id] !== b) sfx.step(id, d, n ? sellQty[id] / n : 0); else snd('thump', { v: .2, r: 1.8, key: 'lim' }); refreshSell(); }
 document.addEventListener('input', e => {
+  if (e.target.id === 'cphold') { settings.cphold = Math.max(.3, Math.min(3, e.target.value / 10)); const v = document.getElementById('cpholdv'); if (v) v.textContent = settings.cphold.toFixed(1) + ' s'; saveSettings(); return; }
   if (e.target.id === 'vol') { settings.vol = e.target.value / 100; setVol(); snd('clickLo', { v: .8, gap: .09, key: 'volt', r: .9 + settings.vol * .4 }); return; }
-  if (e.target && e.target.dataset && e.target.dataset.pname != null) { presetNames[+e.target.dataset.pname] = e.target.value.slice(0, 16); sfx.type(); return; }
+  if (e.target && e.target.dataset && e.target.dataset.pname != null) { presetNames[+e.target.dataset.pname] = e.target.value.slice(0, 16); prwRender(); sfx.type(); return; }
   const t = e.target; if (!t || !t.dataset || !t.dataset.qty) return;
   const id = +t.dataset.qty, n = inv[id] | 0;
   let v = parseInt(t.value, 10); if (isNaN(v) || v < 0) v = 0; if (v > n) v = n;
@@ -1624,9 +1713,12 @@ const cpb = document.getElementById('cpbtn');
 let cpDownAt = 0, cpTimer = 0;
 const cpRing = f => { cpb.style.setProperty('--p', f * 100); cpb.style.setProperty('--po', f > 0 ? 1 : 0); };
 function cpPoof(x, y) { for (let i = 0; i < 10; i++) parts.push({ x, y, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, life: .6, c: '#f4a0a0' }); }
+let cpAT = 0, cpT0 = -9, cpGhost = null;
+function cpAnim(k) { cpb.classList.remove('plant', 'lift'); void cpb.offsetWidth; cpb.classList.add(k); clearTimeout(cpAT); cpAT = setTimeout(() => cpb.classList.remove(k), 800); }
+function cpDust(x, y) { for (let i = 0; i < 9; i++) parts.push({ x: x + (Math.random() - .5) * .5, y, vx: (Math.random() - .5) * 4.5, vy: -Math.random() * 2.2 - .4, life: .45, c: i % 2 ? '#c9a37a' : '#e0c9a6' }); }
 function cpPlace() {
   if (nearBuilding()) { toast("Checkpoints can't be placed at the shop or enchanter"); return; }
-  cp = { x: p.x, y: p.y }; cpPoof(p.x, p.y);
+  cp = { x: p.x, y: p.y }; cpPoof(p.x, p.y); cpT0 = gt; cpGhost = null; cpAnim('plant'); { const fx = cp.x, fy = cp.y + p.h / 2; setTimeout(() => cpDust(fx, fy), 230); }
   sfx.cpSet(); toast('Checkpoint set at ' + cpCoords(cp)); save(); ui();
 }
 function cpGo() {
@@ -1636,9 +1728,9 @@ function cpGo() {
   camx = p.x; camy = p.y; cpPoof(p.x, p.y);
   sfx.teleport(); toast('Teleported to checkpoint at ' + cpCoords(cp)); save();
 }
-function cpRemove() { const c = cp; cp = null; sfx.cpGone(); toast('Checkpoint removed at ' + cpCoords(c)); save(); ui(); }
+function cpRemove() { const c = cp; cpGhost = { x: c.x, y: c.y, t: gt }; cpAnim('lift'); cp = null; sfx.cpGone(); toast('Checkpoint removed at ' + cpCoords(c)); save(); ui(); }
 function cpTick(now) {
-  const f = Math.min(1, (now - cpDownAt) / 1200);
+  const f = Math.min(1, (now - cpDownAt) / (settings.cphold * 1000));
   cpRing(f);
   if (f >= 1) { cpDownAt = 0; cpRing(0); cpRemove(); } else cpTimer = requestAnimationFrame(cpTick);
 }
@@ -2039,7 +2131,7 @@ function pickSVG() {
 }
 let presetNames = ['Preset 1', 'Preset 2', 'Preset 3'], presets = [null, null, null], prMode = false, prArm = -1, prArmT = 0;   // saved pickaxe setups: each preset is 5 entries [book id, kind, enchant type, value] or 0
 const escA = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const cleanPreset = q => Array.isArray(q) ? q.slice(0, 5).concat([0, 0, 0, 0, 0]).slice(0, 5).map(e => Array.isArray(e) && isFinite(e[0]) && (e[2] === '' || (ENCH[e[2]] && isFinite(e[3]))) ? [e[0] | 0, Math.max(0, Math.min(4, e[1] | 0)), e[2], +e[3] || 0] : 0) : null;
+const cleanPreset = q => Array.isArray(q) ? q.slice(0, 6).concat([0, 0, 0, 0, 0, 0]).slice(0, 6).map(e => Array.isArray(e) && isFinite(e[0]) && (e[2] === '' || (ENCH[e[2]] && isFinite(e[3]))) ? [e[0] | 0, Math.max(0, Math.min(4, e[1] | 0)), e[2], +e[3] || 0] : 0) : null;
 function presetHTML() {
   let h = '<div class="prh"><h4>Presets</h4><button data-pset="save"' + (prMode ? ' disabled' : '') + '>Save current setup</button></div>';
   if (prMode) {
@@ -2055,7 +2147,7 @@ function presetHTML() {
     const ks = Object.keys(tot);
     h += P ? (ks.length ? ks.map(t => '<span style="color:' + ENCH[t].color + '">' + ENCH[t].icon + ' ' + ENCH[t].name + ' ' + fmtPct(tot[t]) + '</span>').join('') : '<span style="color:var(--soft)">No enchantments</span>') : '<span style="color:var(--soft)">Empty</span>';
     h += '</div><div class="pbk">';
-    for (let j = 0; j < 5; j++) {
+    for (let j = 0; j < 6; j++) {
       const e = P && P[j];
       if (j >= slotN()) h += '<i class="lk" title="Locked: buy more book slots at the shop">🔒</i>';
       else if (e) h += '<i class="fl" title="' + (e[2] ? ENCH[e[2]].name + ' ' + fmtPct(e[3]) : 'Not enchanted') + '">' + bookSVG({ id: e[0], k: e[1], ench: e[2] ? { t: e[2], v: e[3] } : null }, 24) + '</i>';
@@ -2065,21 +2157,41 @@ function presetHTML() {
   }
   return h + '</div>';
 }
+let prwKey = '';
+function presetActive(i) {
+  const P = presets[i]; if (!P) return false;
+  for (let j = 0; j < 6; j++) { const e = P[j], b = slots[j]; if (j >= slotN()) continue; if (!e !== !b) return false; if (e && (b.id !== e[0] || (b.ench ? b.ench.t : '') !== e[2])) return false; }
+  return true;
+}
+function prwRender() {
+  const el = document.getElementById('prb'); if (!el) return;
+  let h = '';
+  for (let i = 0; i < 3; i++) {
+    const P = presets[i], tot = {};
+    if (P) for (const e of P) if (e && e[2]) tot[e[2]] = (tot[e[2]] || 0) + e[3];
+    const ks = Object.keys(tot), act = presetActive(i);
+    const full = P ? (ks.length ? ks.map(t => ENCH[t].name + ' ' + fmtPct(tot[t])).join(' · ') : 'No enchantments') : 'Empty preset: save one in the pickaxe menu';
+    h += '<button class="prr' + (act ? ' on' : '') + (P ? '' : ' em') + '" data-prs="' + i + '"' + (P ? '' : ' disabled') + ' title="' + escA(presetNames[i] + ': ' + full + (P ? (act ? ' (equipped)' : ' (click to equip)') : '')) + '"><div class="prn"><span>' + escA(presetNames[i]) + '</span><span class="bks">';
+    for (let j = 0; j < slotN(); j++) { const e = P && P[j]; h += e ? '<i>' + bookSVG({ id: e[0], k: e[1], ench: e[2] ? { t: e[2], v: e[3] } : null }, 14) + '</i>' : '<i class="ee"></i>'; }
+    h += '</span></div><div class="prf">' + (P ? (ks.length ? ks.map(t => '<span style="color:' + ENCH[t].color + '">' + ENCH[t].icon + fmtPct(tot[t]) + '</span>').join('') : 'No enchants') : 'Empty') + '</div></button>';
+  }
+  if (h !== prwKey) { el.innerHTML = h; prwKey = h; }
+}
 function savePreset(i) {
   presets[i] = slots.map(b => b ? [b.id, bookKind(b), b.ench ? b.ench.t : '', b.ench ? b.ench.v : 0] : 0);
-  prMode = false; prArm = -1; clearTimeout(prArmT); save(); sfx.book(); toast('Saved to ' + presetNames[i]); pickModal();
+  prMode = false; prArm = -1; clearTimeout(prArmT); save(); sfx.book(); toast('Saved to ' + presetNames[i]); pickModal(); ui();
 }
-function equipPreset(i) {
+function equipPreset(i, quiet) {
   const P = presets[i]; if (!P) return;
   const want = P.map((e, j) => e && j < slotN() ? e : 0), total = want.filter(Boolean).length;
-  for (let j = 0; j < 5; j++) if (slots[j]) { books.push(slots[j]); slots[j] = null; }
+  for (let j = 0; j < 6; j++) if (slots[j]) { books.push(slots[j]); slots[j] = null; }
   let got = 0;
   want.forEach((e, j) => {
     if (!e) return;
     const k = books.findIndex(b => b.id === e[0] && (b.ench ? b.ench.t : '') === e[2] && (!e[2] || Math.abs(b.ench.v - e[3]) < 1e-9));
     if (k >= 0) { slots[j] = books.splice(k, 1)[0]; got++; }
   });
-  selBook = 0; recalcEff(); ui(); save(); sfx.book(); pickModal();
+  selBook = 0; recalcEff(); ui(); save(); sfx.book(); if (!quiet) pickModal();
   toast(got === total ? 'Equipped ' + presetNames[i] : 'Equipped ' + got + ' of ' + total + ' books: the rest were rerolled or are gone');
 }
 function presetClick(a) {
@@ -2137,8 +2249,11 @@ document.addEventListener('dragover', e => { if (e.target.closest && e.target.cl
 document.addEventListener('drop', e => { const t = e.target.closest && e.target.closest('[data-slot]'); if (!t) return; e.preventDefault(); placeBook(+e.dataTransfer.getData('text/plain'), +t.dataset.slot); });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-fxtog],[data-act],[data-m],[data-sel],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline]'); if (!t) return;
+  const t = e.target.closest('[data-fest],[data-uit],[data-prs],[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-fxtog],[data-act],[data-m],[data-sel],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline]'); if (!t) return;
   if (t.blur) t.blur();
+  if (t.dataset.fest != null) { openEstimator(); return; }
+  if (t.dataset.uit) { toggleUi(t.dataset.uit); return; }
+  if (t.dataset.prs != null) { if (modalOpen()) return; equipPreset(+t.dataset.prs, true); return; }
   if (modalKind === 'fact' && facClick(t.dataset)) return;
   if (t.dataset.plus) return sellStep(+t.dataset.plus, e.shiftKey ? 10 : 1);
   if (t.dataset.minus) return sellStep(+t.dataset.minus, e.shiftKey ? -10 : -1);
@@ -2269,11 +2384,11 @@ $('#mmode').addEventListener('click', () => { buildMode = !buildMode; $('#mmode'
 /* ---------- rendering ---------- */
 let VW = 0, VH = 0, TS = 28, baseTS = 28, dpr = 1;
 const SKEY = 'pastel-dig-settings';
-const settings = { mode: 'pc', zoom: 1, vol: .7, mute: false, time: 'day', mctl: 'hold' };
+const settings = { mode: 'pc', zoom: 1, vol: .7, mute: false, time: 'day', mctl: 'hold', cphold: 1 };
 try { if (matchMedia('(pointer:coarse)').matches) settings.mode = 'mobile'; } catch (e) {}
 try {
   const st = JSON.parse(localStorage.getItem(SKEY) || 'null');
-  if (st) { if (st.mode === 'pc' || st.mode === 'mobile') settings.mode = st.mode; if (isFinite(st.zoom)) settings.zoom = Math.max(.25, Math.min(4, st.zoom)); if (isFinite(st.vol)) settings.vol = Math.max(0, Math.min(1, st.vol)); settings.mute = !!st.mute; if (st.mctl === 'hold' || st.mctl === 'target') settings.mctl = st.mctl; if (st.time === 'day' || st.time === 'night' || st.time === 'auto') settings.time = st.time; }
+  if (st) { if (st.mode === 'pc' || st.mode === 'mobile') settings.mode = st.mode; if (isFinite(st.zoom)) settings.zoom = Math.max(.25, Math.min(4, st.zoom)); if (isFinite(st.vol)) settings.vol = Math.max(0, Math.min(1, st.vol)); settings.mute = !!st.mute; if (isFinite(st.cphold)) settings.cphold = Math.max(.3, Math.min(3, +st.cphold)); if (st.mctl === 'hold' || st.mctl === 'target') settings.mctl = st.mctl; if (st.time === 'day' || st.time === 'night' || st.time === 'auto') settings.time = st.time; }
 } catch (e) {}
 /* ---------- time of day: day / night / auto ---------- */
 let nightT = 0, nightA = 0, lastNT = 0, uiNight = false;
@@ -2432,7 +2547,7 @@ const sfx = {
 };
 document.addEventListener('pointerdown', e => {
   const b = e.target.closest && e.target.closest('button,label.switch,[data-sel],[data-pbook],[data-slot],[data-ebook]');
-  if (!b || b.disabled || b.matches('[data-plus],[data-minus],[data-max],[data-sellgo],[data-act],#mjump')) return;
+  if (!b || b.disabled || b.matches('[data-plus],[data-minus],[data-max],[data-sellgo],[data-act],[data-prs],#mjump')) return;
   sfx.ui();
 }, true);
 document.addEventListener('pointerover', e => {
@@ -3197,12 +3312,26 @@ function draw(time) {
     }
   }
 
-  if (cp) {   // checkpoint flag
-    const cfx = (cp.x - camx) * TS + VW / 2, cfy = (cp.y + p.h / 2 - camy) * TS + VH / 2, wv = Math.sin(gt * 4) * TS * .06;
+  for (const F of [cp, cpGhost && gt - cpGhost.t < .5 ? cpGhost : null]) if (F) {   // checkpoint flag: drops in and plants firmly on a little mound, floats away when picked up
+    const ghost = F === cpGhost, age = ghost ? gt - F.t : gt - cpT0;
+    let off = 0, al = 1;
+    if (ghost) { off = -(age / .5) * 1.3; al = Math.max(0, 1 - age / .5); }
+    else if (age < .62) { const q = age / .62; off = q < .55 ? -1.5 * Math.pow(1 - q / .55, 2) : .1 * Math.sin((q - .55) / .45 * Math.PI) * -1; }
+    const cfx = (F.x - camx) * TS + VW / 2, cfy = (F.y + p.h / 2 - camy) * TS + VH / 2, wv = Math.sin(gt * 4) * TS * .06, top = cfy + off * TS;
+    ctx.save(); ctx.globalAlpha = al;
+    if (!ghost || age < .5) {   // the mound stays on the ground
+      ctx.fillStyle = 'rgba(80,60,40,.18)'; ctx.beginPath(); ctx.ellipse(cfx, cfy + TS * .02, TS * .34, TS * .08, 0, 0, 7); ctx.fill();
+    }
     ctx.strokeStyle = '#8d86a3'; ctx.lineWidth = Math.max(2, TS * .08); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(cfx, cfy); ctx.lineTo(cfx, cfy - TS * 1.4); ctx.stroke();
-    ctx.fillStyle = '#f4a0a0'; ctx.beginPath(); ctx.moveTo(cfx, cfy - TS * 1.4); ctx.lineTo(cfx + TS * .75, cfy - TS * 1.15 + wv); ctx.lineTo(cfx, cfy - TS * .9); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#8d86a3'; ctx.beginPath(); ctx.arc(cfx, cfy, TS * .09, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cfx, top + TS * .02); ctx.lineTo(cfx, top - TS * 1.4); ctx.stroke();
+    ctx.fillStyle = '#f08a8a'; ctx.beginPath(); ctx.moveTo(cfx, top - TS * 1.4); ctx.lineTo(cfx + TS * .75, top - TS * 1.15 + wv); ctx.lineTo(cfx, top - TS * .9); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#d96a6a'; ctx.lineWidth = Math.max(1, TS * .035); ctx.lineJoin = 'round'; ctx.stroke();
+    if (!ghost) {   // a small dirt mound hugging the base of the pole
+      ctx.fillStyle = '#c9a37a'; ctx.strokeStyle = '#a98660'; ctx.lineWidth = Math.max(1, TS * .04);
+      ctx.beginPath(); ctx.moveTo(cfx - TS * .3, cfy + TS * .02); ctx.quadraticCurveTo(cfx - TS * .2, cfy - TS * .2, cfx, cfy - TS * .17); ctx.quadraticCurveTo(cfx + TS * .2, cfy - TS * .2, cfx + TS * .3, cfy + TS * .02); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e0c9a6'; ctx.beginPath(); ctx.arc(cfx - TS * .09, cfy - TS * .09, TS * .035, 0, 7); ctx.arc(cfx + TS * .12, cfy - TS * .06, TS * .028, 0, 7); ctx.fill();
+    }
+    ctx.restore();
   }
 
   // hover + crack
@@ -5057,8 +5186,62 @@ function fStep(S) {
   }
   if (S.t >= runSec()) S.done = true;
 }
-// the offer: log base (1.005 + 5/x) of x, where x is the energy the Processor collected. nothing is offered at x <= 1 (the log is 0 or negative)
-function offerRate(x) { if (!(x > 1) || !isFinite(x)) return 0; const r = Math.log(x) / Math.log(1.005 + 5 / x); return isFinite(r) && r > 0 ? Math.round(r * 100) / 100 : 0; }
+// the offer: log base (1.002 + 10/x) of x, plus 1, where x is the energy the Processor collected. nothing is offered at x <= 1
+const offerRaw = x => Math.log(x) / Math.log(1.002 + 10 / x) + 1;
+function offerRate(x) { if (!(x > 1) || !isFinite(x)) return 0; const r = offerRaw(x); return isFinite(r) && r > 0 ? Math.round(r * 100) / 100 : 0; }
+// the Energy Estimator: the offer rises with energy, so the energy for a wanted rate is found by bisection (in ln x)
+function energyFor(y) {
+  if (!(y > 1)) return 1;
+  const g = lx => lx / Math.log(1.002 + 10 / Math.exp(lx)) + 1; let lo = 0, hi = 690;
+  if (!(g(hi) >= y)) return Infinity;
+  for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (g(m) < y) lo = m; else hi = m; }
+  return Math.exp(hi);
+}
+function fmtEn(v) {
+  if (!isFinite(v)) return 'out of reach';
+  if (v >= 1e15) return v.toExponential(3).replace('e+', ' × 10^');
+  if (v < 100) return (Math.round(v * 100) / 100).toLocaleString('en-US');
+  const full = Math.ceil(v).toLocaleString('en-US'), U = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M']];
+  for (const [k, u] of U) if (v >= k) return full + ' (≈ ' + (v / k).toFixed(2).replace(/\.?0+$/, '') + ' ' + u + ')';
+  return full;
+}
+function openEstimator() {
+  if (document.getElementById('fest')) return;
+  const d = document.createElement('div'); d.id = 'fest'; d.className = 'cfm'; d.style.zIndex = 45;
+  const rows = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000];
+  d.innerHTML = '<div class="cfb festb"><div class="rowtop"><h3>Energy Estimator</h3><button class="cbt" data-festx style="width:26px;height:22px;font-size:14px" title="Close">✕</button></div>' +
+    '<p class="fesn">Offer = log<sub>(1.002 + 10/x)</sub>(x) + 1 Gem Power per second, where <b>x</b> is the energy your marbles collect in one run.</p>' +
+    '<label class="fl">I want this Gem Power per second<input id="festY" inputmode="decimal" autocomplete="off" value="100"></label>' +
+    '<div class="fres" id="festR"></div>' +
+    '<div class="fdiv"></div>' +
+    '<label class="fl">Or: if my run collects this much energy<input id="festX" inputmode="decimal" autocomplete="off" placeholder="e.g. 50000"></label>' +
+    '<div class="fres" id="festO"></div>' +
+    '<h4 style="margin:10px 0 4px;font-size:13px">Quick reference</h4><div class="festt">' + rows.map(r => '<button data-festq="' + r + '"><b>' + r.toLocaleString('en-US') + '/s</b><span>' + fmtEn(energyFor(r)).replace(/ \(.*/, '') + '</span></button>').join('') + '</div>' +
+    (fres && fres.total > 0 ? '<p class="fesn" style="margin:8px 0 0">Your last run: <b>' + fmtR(fres.total) + '</b> energy → <b>' + fmtR(fres.rate) + '</b>/s</p>' : '') +
+    '<div class="rowb" style="justify-content:flex-end"><button data-festx>Close</button></div></div>';
+  document.body.appendChild(d);
+  const Y = d.querySelector('#festY'), X = d.querySelector('#festX'), R = d.querySelector('#festR'), O = d.querySelector('#festO');
+  const num = v => parseFloat(String(v).replace(/[,\s_]/g, ''));
+  const upd = () => {
+    const y = num(Y.value);
+    if (!(y > 0)) R.innerHTML = '<small>Type a Gem Power rate to see the energy you need.</small>';
+    else if (y <= 1) R.innerHTML = 'Any run that collects more than <b>1</b> energy offers at least that.';
+    else { const x = energyFor(y); R.innerHTML = isFinite(x) ? 'Collect about <b>' + fmtEn(x) + '</b> energy<small>Gives ' + fmtR(offerRate(Math.ceil(x * 1.0000001))) + ' Gem Power per second</small>' : '<b>Out of reach</b><small>No run can offer that much (the most is about 345,000/s)</small>'; }
+    const x = num(X.value);
+    O.innerHTML = !(x > 0) ? '<small>Type an energy amount to see the offer.</small>' : x <= 1 ? 'No offer: the run needs more than 1 energy.' : 'Offer: <b>' + fmtR(offerRate(x)) + '</b> Gem Power per second';
+  };
+  Y.addEventListener('input', upd); X.addEventListener('input', upd); upd();
+  const close = () => d.remove();
+  d.addEventListener('keydown', e => { e.stopPropagation(); if (e.code === 'Escape') close(); }, false);
+  d.addEventListener('keyup', e => e.stopPropagation());
+  d.addEventListener('click', e => {
+    e.stopPropagation();
+    if (e.target === d || e.target.closest('[data-festx]')) { close(); return; }
+    const q = e.target.closest('[data-festq]'); if (q) { Y.value = q.dataset.festq; upd(); }
+  });
+  setTimeout(() => { try { Y.select(); } catch (er) {} }, 30);
+}
+
 function fFinish() {
   const S = fsim; fres = { total: S.total, rate: offerRate(S.total), sec: runSec() }; save();
   sfx.rollEnd(); fPanel(); const mb = document.getElementById('mbox'); if (mb) mb.scrollTop = 0;
@@ -5203,7 +5386,7 @@ function factoryModal() {
     ui(); return;
   }
   fCs = Math.max(20, Math.min(40, Math.floor((innerHeight - 250) / GH), Math.floor((innerWidth - 70) / GW))); fDpr = Math.min(2, devicePixelRatio || 1);
-  openModal(head + '<p>Build a marble run. Marbles gather energy as they travel, and the Processor turns it into Gem Power.</p><div class="fac"><div class="fboard"><canvas id="fcv"></canvas></div><div class="fpanel" id="fpanel"></div></div><div class="rowb"><button data-m="close">Close</button></div>', 'fact');
+  openModal(head + '<p>Build a marble run. Marbles gather energy as they travel, and the Processor turns it into Gem Power.</p><div class="fac"><div class="fboard"><canvas id="fcv"></canvas></div><div class="fpanel" id="fpanel"></div></div><div class="rowb"><button data-fest>🔢 Energy Estimator</button><button data-m="close">Close</button></div>', 'fact');
   const cvs = document.getElementById('fcv'); cvs.width = GW * fCs * fDpr; cvs.height = GH * fCs * fDpr; cvs.style.width = GW * fCs + 'px'; cvs.style.height = GH * fCs + 'px';
   const cell = e => { const r = cvs.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / fCs), y = Math.floor((e.clientY - r.top) / fCs); return x >= 0 && x < GW && y >= 0 && y < GH ? [x, y] : null; };
   const busy = () => fsim && !fsim.done;
@@ -5534,7 +5717,7 @@ function frame(now) {
 /* ---------- boot ---------- */
 async function boot() {
   applyTime(); nightA = nightT; setInterval(applyTime, 20000);
-  resize(); applyMode(); setZoom(settings.zoom); $('#gpI').innerHTML = gpIcon(18);
+  resize(); applyMode(); applyUis(true); setZoom(settings.zoom); $('#gpI').innerHTML = gpIcon(18);
   const s = await loadSave();
   if (s && s.v === 1) { try { applySave(s); toast('Welcome back'); } catch (e) { newWorld(); } }
   else { newWorld(); toast(settings.mode === 'mobile' ? 'Hold the screen edges to move · tap blocks to dig' : 'Click to dig · A/D move · W jump · E interact · scroll to zoom'); }
