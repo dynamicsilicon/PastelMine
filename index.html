@@ -391,6 +391,10 @@ body.mobile #bag{max-height:calc(100vh - 62px - clamp(110px,20vh,170px) - 130px)
 
 /* collapsible UI */
 .nouit,.nouit *{transition:none!important}
+.gtog{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;border-radius:12px;font-size:13px}
+.gtog .gsw{width:26px;height:15px;border-radius:9px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.gtog .gsw::after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.gtog.on .gsw{background:#6fcf97}.gtog.on .gsw::after{transform:translateX(11px)}
 .cbt{display:inline-flex;align-items:center;justify-content:center;padding:0;min-width:0;border-radius:6px;border-width:1.5px;line-height:1;color:var(--soft);cursor:pointer}
 .cbt svg{display:block;transition:transform .25s}
 .cbt:hover:not(:disabled){color:var(--ink)}
@@ -475,8 +479,8 @@ body.mobile #prw{bottom:146px}
 'use strict';
 
 /* ---------- constants ---------- */
-const W = 240, H = 5500, SURF = 32, SHOPX = 120, ENX = 108, FACX = 132, ELX = 114;
-const T = { AIR:0, GRASS:1, DIRT:2, STONE:3, COAL:4, COPPER:5, IRON:6, GOLD:7, GEM:8, BED:9, SAPPHIRE:10, EMERALD:11, OPAL:12, AMETHYST:13, JADE:14, TOPAZ:15, DIAMOND:16, MOONSTONE:17, GARNET:18, CHEST:19, IOLITE:20, KUNZITE:21, CHEST2:22, CHEST3:23, CHEST4:24, ANDALUSITE:25, DIOPSIDE:26, RHODOLITE:27, CAMBOLITE:28, AZURITE:29, CHEST5:30, ACHROITE:31, CHRYSOBERYL:32, BLACKZIRCONIA:33, DIASPORE:34, ALEXANDRITE:35, RICHTERITE:36, SODALITE:37, SPHALERITE:38, ADULARIA:39, BLOODDIAMOND:40, CHROMTOURMALINE:41, CLINOZOISITE:42, HAUYNE:43, PAINITE:44, AMMOLITE:45, CHANGLITE:46, SHOREONIA:47, CHISALINE:48, DENIALITE:49, LILYSTONE:50, STELLARITE:51 };
+const W = 240, H = 5790, SURF = 32, SHOPX = 120, ENX = 108, FACX = 132, ELX = 114;
+const T = { AIR:0, GRASS:1, DIRT:2, STONE:3, COAL:4, COPPER:5, IRON:6, GOLD:7, GEM:8, BED:9, SAPPHIRE:10, EMERALD:11, OPAL:12, AMETHYST:13, JADE:14, TOPAZ:15, DIAMOND:16, MOONSTONE:17, GARNET:18, CHEST:19, IOLITE:20, KUNZITE:21, CHEST2:22, CHEST3:23, CHEST4:24, ANDALUSITE:25, DIOPSIDE:26, RHODOLITE:27, CAMBOLITE:28, AZURITE:29, CHEST5:30, ACHROITE:31, CHRYSOBERYL:32, BLACKZIRCONIA:33, DIASPORE:34, ALEXANDRITE:35, RICHTERITE:36, SODALITE:37, SPHALERITE:38, ADULARIA:39, BLOODDIAMOND:40, CHROMTOURMALINE:41, CLINOZOISITE:42, HAUYNE:43, PAINITE:44, AMMOLITE:45, CHANGLITE:46, SHOREONIA:47, CHISALINE:48, DENIALITE:49, LILYSTONE:50, STELLARITE:51, HIKARIA:52, TAIRITSUNIA:53, DANJINITE:54 };
 const INFO = [
   null,
   { n:'Grass',   c:'#bfe3c6', h:.3 },
@@ -509,7 +513,7 @@ INFO[29] = { n:'Azurite',    c:SC, o:'#1e5fe0', lt:'#33b8ff', dk:'#1a0f5e', s:'r
 INFO[31] = { n:'Achroite',    c:SC, o:'#f4faff', lt:'#ffffff', dk:'#a8d8f5', s:'curvtri', tier:2, h:14.4, glow:'#dff2ff', big:1.5, grad:['#ffffff', '#eaf6ff', '#a6d6f6'], line:'#86b4d6', blk:['#ffffff', '#d3e6f4'], far:'#e8f3fb' };
 INFO[32] = { n:'Chrysoberyl', c:SC, o:'#d7f21a', lt:'#f6ff6a', dk:'#a6d400', s:'bevsq',   tier:2, h:15.6, glow:'#f2ff3a', big:1.5, grad:['#fbffa0', '#f2ff1f', '#b6e800'], line:'#8fae00', blk:['#fbffc0', '#e3f46e'], far:'#ecf88a' };
 INFO[33] = { n:'Black Zirconia', c:SC, o:'#20202c', lt:'#9aa2d0', dk:'#040407', s:'decagon', tier:2, h:17, glow:'#9aa8ee', big:1.5, fac:1, line:'#cfd6ff', blk:['#585870', '#22222e'], far:'#383848' };
-INFO[34] = { n:'Diaspore',    c:SC, o:'#ffd2e6', lt:'#ffffff', dk:'#f08fbf', s:'teardrop', tier:2, h:18.5, glow:'#ffc4de', big:1.5, grad:['#ffffff', '#ffe9f3', '#f7a6cb'], line:'#de7fae', blk:['#ffffff', '#ffb9d6'], far:'#ffdbea' };
+INFO[34] = { n:'Diaspore',    c:SC, o:'#ff7ab8', lt:'#ffffff', dk:'#e0287f', s:'teardrop', tier:2, h:18.5, glow:'#ff5aa6', big:1.5, grad:['#ffe9f4', '#ff6fb0', '#d81f78'], line:'#c01a68', blk:['#ffd6ea', '#ff4f9a'], far:'#ff8cc4' };
 INFO[35] = { n:'Alexandrite', c:SC, o:'#ff1f3d', lt:'#ff9a9a', dk:'#a50024', s:'hex6', tier:2, h:20, glow:'#ff3550', big:1.5, grad:['#ff9aa0', '#ff1f3d', '#a50024'], line:'#ffc2c8', gx:'gleam', gn:6, blk:['#f6d2d4', '#e69aa4'], far:'#ee8d98' };
 INFO[36] = { n:'Richterite',  c:SC, o:'#ff8a1a', lt:'#ffd08a', dk:'#b84a00', s:'rough', tier:2, h:21.5, glow:'#ff9a2a', big:1.5, grad:['#ffe0a8', '#ff8a1a', '#c25200'], line:'#ffb866', gx:'patch', blk:['#ff9a3a', '#ffffff'], far:'#ffc890' };
 INFO[37] = { n:'Sodalite',    c:SC, o:'#1d3a9e', lt:'#6f8cf0', dk:'#07123f', s:'nearcirc', tier:2, h:23, glow:'#2f55d8', big:1.5, line:'#8fa8ff', gx:'scratch', blk:['#a9bbea', '#5e78c6'], bx:'streak', far:'#7f96d8' };
@@ -527,7 +531,10 @@ INFO[48] = { n:'Chisaline', c:SC, o:'#2a0a10', lt:'#7a1a24', dk:'#050102', s:'no
 INFO[49] = { n:'Denialite', c:SC, o:'#ffb6d8', lt:'#ffffff', dk:'#e87ab0', s:'eye', tier:2, h:43, glow:'#ffd0e6', eg:'#ff4fa6', big:1.5, grad:['#ffffff', '#ffd2e8', '#bff3ff'], line:'#ffc8e4', fr:'0,0,0', dn:1, sp:1, sh:1, blk:['#ffffff', '#f6b2d3'], bx:'dpearl', far:'#f3b8d4' };
 INFO[50] = { n:'Lilystone', c:SC, o:'#c8a8f8', lt:'#ffffff', dk:'#8a64d0', s:'circle', tier:2, h:45, glow:'#b48cf2', eg:'#e6ccff', big:1.5, grad:['#9c78ee', '#f6eeff', '#ffa8d2'], line:'#e8d4ff', fr:'0,0,0', lp:1, sp:1, sh:2, blk:['#a888f0', '#ff98cc'], bx:'lily', far:'#d2b4f4' };
 INFO[51] = { n:'Stellarite', c:SC, o:'#2a62d8', lt:'#d4f4ff', dk:'#02041c', s:'d8', tier:2, h:47, glow:'#1e96ff', eg:'#1e8cff', big:1.5, grad:['#c4ecff', '#1f4fd8', '#010419'], line:'#ffd25a', fr:'255,196,50', st:1, sh:2, blk:['#10298a', '#020726'], bx:'stellar', far:'#1a3cc8' };
-INFO[21] = { n:'Kunzite',   c:SC, o:'#ffd0e6', lt:'#ffffff', dk:'#f2a3cd', s:'ovoct',   tier:2, h:8.6, glow:'#ffd9ec', pearl:'pink' };
+INFO[52] = { n:'Hikaria', c:SC, o:'#ffd6ea', lt:'#ffffff', dk:'#ffa6cf', s:'oct8', tier:2, h:50, glow:'#ffc8e6', eg:'#ffb4dc', big:1.5, grad:['#ffffff', '#ffffff', '#ffc2e0'], line:'#ffffff', fr:'255,110,190', gx:'gleam', gn:8, sh:2, hk:1, blk:['#ffffff', '#ffe0ee'], bx:'hk', bd:'rgba(255,255,255,.98)', far:'#ffd0e6' };
+INFO[53] = { n:'Tairitsunia', c:SC, o:'#16296e', lt:'#5a6a9a', dk:'#04061a', s:'oct8', tier:2, h:52, glow:'#2ec4f0', eg:'#1aa8dc', big:1.5, grad:['#3a3d48', '#0e7ba8', '#05081f'], line:'#23afd7', fr:'4,8,48', gx:'gleam', gn:8, sh:2, ta:1, blk:['#0a0f2a', '#02030e'], bx:'ta', bd:'rgba(50,195,240,1)', far:'#0b1238' };
+INFO[54] = { n:'Danjinite', c:SC, o:'#e0284c', lt:'#ffc0cc', dk:'#6a0820', s:'diamond', tier:2, h:54, glow:'#ff3a5a', eg:'#ff2a4c', big:1.5, grad:['#ffb8c6', '#e8244a', '#5c0620'], line:'#ff8aa0', fr:'255,30,70', sh:2, dj:1, blk:['#8c142e', '#380410'], bx:'dj', bd:'rgba(255,100,130,.95)', far:'#780f26' };
+INFO[21] = { n:'Kunzite',   c:SC, o:'#ffd0e6', lt:'#ffffff', dk:'#f2a3cd', s:'ovoct',   tier:2, h:8.6, glow:'#ff6fb4', pearl:'hot' };
 INFO[19] = { n:'Old Chest',      c:SC, h:1.2, chest:true, ck:0, cc:'#c98f5a', cb:'#d9a066', cl:'#c0824a', cs:'#8a5a30', cm:'#f5d878' };
 INFO[22] = { n:'Lucky Chest',    c:SC, h:1.8, chest:true, ck:1, cc:'#7fcf9c', cb:'#a4e0b8', cl:'#7fcf9c', cs:'#3f8f61', cm:'#fff3b0' };
 INFO[23] = { n:"Gambler's Chest", c:SC, h:2.4, chest:true, ck:2, cc:'#d96a7a', cb:'#ec93a0', cl:'#d96a7a', cs:'#8e3347', cm:'#ffffff' };
@@ -554,7 +561,7 @@ function pickBook(ck, d) {
   for (let k = 0; k < 5; k++) { r -= w[k]; if (r < 0) return k; }
   return 0;
 }
-const ORES = [4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51];
+const ORES = [4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54];
 const isOre = t => ORES.indexOf(t) >= 0;
 const COST_PICK = [50, 160, 400, 1000, 2400, 4800, 10000, 22000, 44000, 88000, 176000, 352000, 704000, 1400000].map(d => d * 100);   // cents, Lv2 to Lv15. all upgrade prices are double what they used to be
 const PICK_GP = [0, 0, 0, 1500, 3000, 6000, 12000, 24000, 48000, 96000, 192000, 384000, 768000, 1536000];                        // Gem Power on top of the money, from Lv5 onward
@@ -567,7 +574,7 @@ const COST_LAMP = [60, 200, 600, 1600].map(d => d * 100);
 const PRICE = { 2: 2, 3: 5, 4: 200, 5: 500, 6: 1000, 7: 2500, 8: 3000,
   10: 5000, 11: 8000, 12: 12500, 13: 13750, 14: 15000, 15: 22500, 16: 37500, 17: 62500, 18: 112500, 20: 187500, 21: 300000,
   25: 300000, 26: 430000, 27: 630000, 28: 920000, 29: 1350000, 31: 1850000, 32: 2500000, 33: 3350000, 34: 4500000,
-  35: 6000000, 36: 8000000, 37: 10800000, 38: 14500000, 39: 19500000, 40: 21000000, 41: 24000000, 42: 27500000, 43: 31500000, 44: 42500000, 45: 62500000, 46: 85000000, 47: 115000000, 48: 155000000, 49: 210000000, 50: 280000000, 51: 380000000 };   // sell price per block, in cents
+  35: 6000000, 36: 8000000, 37: 10800000, 38: 14500000, 39: 19500000, 40: 21000000, 41: 24000000, 42: 27500000, 43: 31500000, 44: 42500000, 45: 62500000, 46: 85000000, 47: 115000000, 48: 155000000, 49: 210000000, 50: 280000000, 51: 380000000, 52: 520000000, 53: 700000000, 54: 950000000 };   // sell price per block, in cents
 const money = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const REACH = 5;
 // everything gets tougher with depth: 1.5x from 500 m, 2x from 1000 m, 2.75x from 1500 m, 3.5x from 2000 m
@@ -587,7 +594,7 @@ const BUILDINGS = [
   { id: 'reset', x: 126, hw: 1, label: 'Reset mine',  sign: 'RESET',   roof: '#ffc98a', body: '#fdf0e0', door: '#bfe3c6' },
   { id: 'fact', x: FACX,  label: 'Open factory',  sign: 'FACTORY', roof: '#f4b6d6', body: '#fbe6ef', door: '#d7c9ee' }
 ];
-const ELD = [1000, 2000, 3000, 4000, 5000];   // the elevator stops underground, in metres below the surface
+const ELD = [1000, 2000, 3000, 4000, 5000, 6000];   // the elevator stops underground, in metres below the surface
 const MELEV = ELD.map((d, i) => ({ id: 'elev', x: ELX, depth: d, lvl: i + 1, label: 'Take the elevator', sign: 'ELEVATOR' }));
 const ALLB = BUILDINGS.concat(MELEV), gyOf = b => surf[b.x] + (b.depth || 0);   // gyOf: the row of a building's ground (the top of its foundation)
 const locked = (x, y) => { for (const b of ALLB) { const g = gyOf(b); if (x >= b.x - (b.hw || 2) && x <= b.x + (b.hw || 2) && y >= g && y <= g + 2) return true; } return false; };
@@ -612,6 +619,7 @@ const BDIRS = [[0, -1], [-1, 0], [1, 0], [0, 1], [-1, -1], [1, -1], [-1, 1], [1,
 let books = [], slots = [null, null, null, null, null, null], bookSeq = 1, found = {};
 const EFF = { mine: 0, luck: 0, blast: 0, radar: 0 };
 let shownCash = 0, saleHold = 0, lastSC = -1, cp = null;
+let gemAll = 0;   // Gemcyclopedia: show every ore, even undiscovered ones
 const uis = { bag: 0, side: 0, dg: 0, pr: 0 };   // saved panel states: 1 = inventory/side panel compressed, depth meter/preset switcher hidden
 const chev = d => '<svg viewBox="0 0 10 10" width="9" height="9" style="transform:rotate(' + ({ left: 0, up: 90, right: 180, down: 270 }[d]) + 'deg)"><path d="M6.5 1.5 L3 5 L6.5 8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function applyUis(instant) {
@@ -658,9 +666,9 @@ const NEW_ORES = [   // [id, first depth, peak chance per block]. every ore past
   [31, 1195, .0010], [32, 1260, .0009], [33, 1325, .0008], [34, 1390, .0007],
   [35, 1455, .0006], [36, 1520, .0005], [37, 1585, .0004], [38, 1650, .0003], [39, 1715, .0003], [40, 1780, .0003]
 ].map(o => [o[0], Math.round(o[1] * 1.3 * (o[0] >= 18 && o[0] !== 19 && o[0] !== 22 && o[0] !== 23 && o[0] !== 24 ? 1.4 : 1)), o[2]])   // Garnet and rarer start another 1.4x deeper
-  .concat([[41, 3390, .0003], [42, 3540, .00028], [43, 3690, .00026], [44, 3845, .00026], [45, 4000, .0004], [46, 4182, .0003], [47, 4364, .00028], [48, 4547, .00026], [49, 4729, .0002], [50, 4911, .00018], [51, 5100, .00016]]);   // the last eight are placed by their real depth: Ammolite is the first ore below 4000 m, then Changlite, Shoreonia and Chisaline
+  .concat([[41, 3390, .0003], [42, 3540, .00028], [43, 3690, .00026], [44, 3845, .00026], [45, 4000, .0004], [46, 4182, .0003], [47, 4364, .00028], [48, 4547, .00026], [49, 4729, .0002], [50, 4911, .00018], [51, 5100, .00016], [52, 5190, .00014], [53, 5270, .00013], [54, 5360, .00012]]);   // the last eight are placed by their real depth: Ammolite is the first ore below 4000 m, then Changlite, Shoreonia and Chisaline
 // ores grow in veins. average blocks per vein: big for the common ores, down to 1-2 for the rarest
-const VEIN = { 4: 7, 5: 6, 6: 5, 7: 4, 8: 3.5, 10: 3, 11: 3, 12: 2.5, 13: 2.5, 14: 2, 15: 2, 16: 2, 17: 1.6, 18: 1.6, 20: 1.5, 21: 1.5, 25: 1.3, 26: 1.3, 27: 1.2, 28: 1.2, 29: 1.1, 31: 1.1, 32: 1.1, 33: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1, 41: 1, 42: 1, 43: 1, 44: 1, 45: 1, 46: 1, 47: 1, 48: 1, 49: 1, 50: 1, 51: 1 };
+const VEIN = { 4: 7, 5: 6, 6: 5, 7: 4, 8: 3.5, 10: 3, 11: 3, 12: 2.5, 13: 2.5, 14: 2, 15: 2, 16: 2, 17: 1.6, 18: 1.6, 20: 1.5, 21: 1.5, 25: 1.3, 26: 1.3, 27: 1.2, 28: 1.2, 29: 1.1, 31: 1.1, 32: 1.1, 33: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1, 41: 1, 42: 1, 43: 1, 44: 1, 45: 1, 46: 1, 47: 1, 48: 1, 49: 1, 50: 1, 51: 1, 52: 1, 53: 1, 54: 1 };
 // [id, first depth, blocks of ore per block of rock] for the older ores. deeper ones are laid over shallower ones
 const OLD_ORES = [[4, 5, .09], [5, 14, .062], [6, 35, .04], [7, 70, .018], [8, 110, .008]];
 const ORE_LAYERS = OLD_ORES.concat(NEW_ORES.map(o => [o[0], o[1], o[2] * 1.0]));
@@ -749,7 +757,7 @@ const unb64 = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i
 function snapshot() {
   const ch = {};
   for (const k of mod) ch[k] = b64(chunks.get(k));
-  return { v: 1, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r })), cph: settings.cphold, us: { b: uis.bag, s: uis.side, d: uis.dg, p: uis.pr }, fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
+  return { v: 1, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r })), ga: gemAll, cph: settings.cphold, us: { b: uis.bag, s: uis.side, d: uis.dg, p: uis.pr }, fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
 }
 function idb() {
   return new Promise((res, rej) => {
@@ -841,6 +849,7 @@ function applySave(s) {
   mined = Math.max(0, +s.mn || 0); lastStabLv = stabLv(); resetting = false;
   recalcEff();
   if (isFinite(s.cph)) { settings.cphold = Math.max(.3, Math.min(3, +s.cph)); saveSettings(); }
+  gemAll = s.ga ? 1 : 0;
   { const u = s.us || {}; uis.bag = u.b ? 1 : 0; uis.side = u.s ? 1 : 0; uis.dg = u.d ? 1 : 0; uis.pr = u.p ? 1 : 0; applyUis(true); }
   shownCash = cash;
   cp = s.cp && isFinite(s.cp.x) && isFinite(s.cp.y) ? { x: s.cp.x, y: s.cp.y } : null;
@@ -1445,7 +1454,10 @@ const GEMTXT = {
   48: 'A nine-sided gem as black as a shell and as glossy as polish, cracking open to show glowing red within. Its black-red block is spangled with dark flecks, and red light pulses through its cracks.',
   49: 'A pearly pink-and-white gem shaped like an eye, pointed at both ends and rimmed in black, with a dusting of brass along its underside. Wisps of black smoke rise from its jagged black cracks. Its pearly block glows sky-blue from the cracks.',
   50: 'A round gem fading from lavender to white to pale pink, with a black rim and a faint five-petal lily at its heart. Little white lights drift off it like scent on the air. Its crystal block glows lavender and pink, with a lily and curls of perfume mist.',
-  51: 'A glittering eight-sided crystal, like a die with no numbers, fading from sky blue to the dark blue of deep space, edged in a bright golden fresnel. Golden stars twinkle inside it and a comet streaks through now and then, a nod to the comet idol Hoshimachi Suisei (the "city of stars"). Its midnight-blue block is full of stars, glowing golden cracks and drifting comets. The first ore found below 5000 m.'
+  51: 'A glittering eight-sided crystal, like a die with no numbers, fading from sky blue to the dark blue of deep space, edged in a bright golden fresnel. Golden stars twinkle inside it and a comet streaks through now and then, a nod to the comet idol Hoshimachi Suisei (the "city of stars"). Its midnight-blue block is full of stars, glowing golden cracks and drifting comets. The first ore found below 5000 m.',
+  52: 'A pure white eight-sided gem that melts into pale pink, glowing brighter than any ore before it. A pink carnation sleeps frozen at its heart, like a memory kept in glass. A four-point flare of light blinks over it and little glass shards drift around it, a nod to Hikari from Arcaea ("light"). Its white-and-pink block shines like a lamp, cracked with magenta light.',
+  53: 'A black eight-sided gem fading from dark grey to royal blue, edged in a very dark blue fresnel. Glowing blue cracks run through it and a blue carnation is frozen inside, with one tiny ember of light at its centre. A nod to Tairitsu from Arcaea ("conflict"), the dark mirror of Hikari. Its obsidian block is split by blue cracks and rimmed in glowing royal blue.',
+  54: 'A rose-red gem cut like a jewel, shading from blush to deep crimson, with red sparkles rising off it and a pulsing red aura around it like a heartbeat. A slash of bright red crosses its face and a tiny jade glint sits at its tip, a nod to Danjin from Wuthering Waves. Its block is a darker rose-red, glowing along its cracks.'
 };
 const GEMDEPTH = {}, GEMCH = {};
 for (const o of OLD_ORES) { GEMDEPTH[o[0]] = o[1]; GEMCH[o[0]] = o[2]; }
@@ -1477,10 +1489,10 @@ document.addEventListener('change', e => {
 function gemModal() {
   const ids = ORES.filter(id => found[id] || (inv[id] | 0) > 0), spd = digSpeed();
   let h = '<div class="rowtop"><h3>Gemcyclopedia</h3><b>' + ids.length + ' <small style="color:var(--soft);font-weight:700">of ' + ORES.length + ' ores found</small></b></div>';
-  h += '<p style="margin:0;font-size:12px">Break times use your current pickaxe and enchants. Rock gets tougher with depth: ×1.5 from 500 m, ×2 from 1,000 m, ×2.75 from 1,500 m, ×3.5 from 2,000 m, ×4.5 from 2,500 m, ×6 from 3,000 m, ×8 from 3,500 m and ×10 from 4,000 m, where the rock turns to dark, fissured obsidian. Use the menu under each picture to see how a block looks and breaks at every depth.</p><div class="gemgrid">';
+  h += '<div style="margin:0 0 6px"><button data-gall class="gtog' + (gemAll ? ' on' : '') + '" title="Show every ore in the Gemcyclopedia, including ones you have not discovered yet"><span class="gsw"></span>Show all hidden ores: <b>' + (gemAll ? 'On' : 'Off') + '</b></button></div><p style="margin:0;font-size:12px">Break times use your current pickaxe and enchants. Rock gets tougher with depth: ×1.5 from 500 m, ×2 from 1,000 m, ×2.75 from 1,500 m, ×3.5 from 2,000 m, ×4.5 from 2,500 m, ×6 from 3,000 m, ×8 from 3,500 m and ×10 from 4,000 m, where the rock turns to dark, fissured obsidian. Use the menu under each picture to see how a block looks and breaks at every depth.</p><div class="gemgrid">';
   h += gemCard(3, spd);
   for (const id of ORES) {
-    if (ids.indexOf(id) < 0) { h += '<div class="gcard unk"><span class="qm0">?</span><b>???</b><small style="color:var(--soft)">Not discovered yet</small></div>'; continue; }
+    if (!gemAll && ids.indexOf(id) < 0) { h += '<div class="gcard unk"><span class="qm0">?</span><b>???</b><small style="color:var(--soft)">Not discovered yet</small></div>'; continue; }
     h += gemCard(id, spd);
   }
   h += '</div><div class="rowb"><button data-m="inv">Back to inventory</button><button data-m="close">Close</button></div>';
@@ -1566,7 +1578,7 @@ async function importText(t) {
   } catch (e) { toast('That doesn’t look like a valid backup'); }
 }
 /* ---------- item icons: rarer ore = flashier icon ---------- */
-const FXLV = { 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5, 36: 5, 37: 5, 38: 5, 39: 5, 40: 5, 41: 5, 42: 5, 43: 5, 44: 5, 45: 5, 46: 5, 47: 5, 48: 5, 49: 5, 50: 5, 51: 5, 20: 4, 21: 4, 2: 0, 3: 0, 4: 0, 5: 1, 6: 1, 7: 2, 8: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4, 17: 4, 18: 4 };
+const FXLV = { 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5, 36: 5, 37: 5, 38: 5, 39: 5, 40: 5, 41: 5, 42: 5, 43: 5, 44: 5, 45: 5, 46: 5, 47: 5, 48: 5, 49: 5, 50: 5, 51: 5, 52: 5, 53: 5, 54: 5, 20: 4, 21: 4, 2: 0, 3: 0, 4: 0, 5: 1, 6: 1, 7: 2, 8: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4, 17: 4, 18: 4 };
 const SPARK = 'M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z';
 const SPK = [[31, 9, 1], [8, 13, .75], [33, 31, .85], [9, 31, .6], [20, 2, .7], [4, 24, .6]];
 const LG = (id, a, b, c) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset=".55" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient>';
@@ -1575,6 +1587,7 @@ const GLINT = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="2" fill="#fff"
 const OCT = (r, c) => { let a = ''; for (let k = 0; k < 8; k++) { const t = Math.PI / 8 + k * Math.PI / 4; a += (20 + Math.cos(t) * r).toFixed(2) + ',' + (20 + Math.sin(t) * r).toFixed(2) + ' '; } return a; };
 const BEAN = 'M5 22 C3 11 13 4 24 6 C34 8 38 16 31 20 C27 22 22 21 19 25 C17 29 20 33 14 34 C8 35 5 29 5 22Z';
 const HEX = 'M13 4 L27 4 L35 20 L27 36 L13 36 L5 20Z', KOCT = 'M15 3 L25 3 L33 11 L33 29 L25 37 L15 37 L7 29 L7 11Z';
+const FL = (cx, cy, R, a, b, c) => { let o = ''; for (let k = 0; k < 9; k++) { const t = k * 0.698; o += '<circle cx="' + (cx + Math.cos(t) * R * .62).toFixed(1) + '" cy="' + (cy + Math.sin(t) * R * .62).toFixed(1) + '" r="' + (R * .42).toFixed(1) + '" fill="' + a + '" stroke="' + c + '" stroke-width=".4"/>'; } for (let k = 0; k < 6; k++) { const t = k * 1.047 + .3; o += '<circle cx="' + (cx + Math.cos(t) * R * .3).toFixed(1) + '" cy="' + (cy + Math.sin(t) * R * .3).toFixed(1) + '" r="' + (R * .3).toFixed(1) + '" fill="' + b + '" stroke="' + c + '" stroke-width=".3"/>'; } return o + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * .16).toFixed(1) + '" fill="' + c + '"/>'; };
 const ICONS = {
   2: { g: LG('g2', '#dcb48c', '#bf9068', '#9a6f4a'), b: '<path d="M6 27 Q4 16 13 11 Q24 6 32 13 Q38 21 31 30 Q20 36 9 32Z" fill="url(#g2)"/><g fill="#8a603c"><circle cx="13" cy="21" r="1.6"/><circle cx="23" cy="15" r="1.3"/><circle cx="28" cy="25" r="1.8"/><circle cx="17" cy="28" r="1.2"/><circle cx="25" cy="30" r="1.1"/></g><circle cx="20" cy="19" r="1" fill="#efd3b4"/>' },
   3: { g: LG('g3', '#d3d7ea', '#b3b9d3', '#8f96b5'), b: '<path d="M7 28 L9 15 L19 8 L31 11 L35 22 L30 31 L14 33Z" fill="url(#g3)"/><path d="M9 15 L19 8 L24 14 L14 18Z" fill="#fff" opacity=".22"/><path d="M17 12 L20 19 L16 25 M26 15 L24 21 L29 27" stroke="#7d84a5" stroke-width="1.2" fill="none" stroke-linecap="round"/>' },
@@ -1593,7 +1606,7 @@ const ICONS = {
   17: { h: '#dfe6ff', clip: 'M7 20 A13 13 0 1 0 33 20 A13 13 0 1 0 7 20Z', g: RG('g17', '#ffffff', '#f4f6ff', '#c4cff5'), b: '<circle cx="20" cy="20" r="13" fill="url(#g17)" stroke="#fff" stroke-width="1.5"/><ellipse cx="17" cy="23" rx="9" ry="5" fill="#cfe0ff" opacity=".45"/><path d="M11 15 Q16 9 24 10" stroke="#fff" stroke-width="2.2" opacity=".8" fill="none" stroke-linecap="round"/>' },
   18: { h: '#ff6f86', clip: 'M5 22 C3 11 13 4 24 6 C34 8 38 16 31 20 C27 22 22 21 19 25 C17 29 20 33 14 34 C8 35 5 29 5 22Z', g: RG('g18', '#f06b82', '#9a1328', '#4d0510'), b: '<path d="' + BEAN + '" fill="url(#g18)"/><path d="M11 13 Q18 8 27 10" stroke="#fff" stroke-width="1.6" opacity=".35" fill="none" stroke-linecap="round"/><path d="M16 32 Q10 33 7 27" stroke="#3a0410" stroke-width="1.4" opacity=".4" fill="none" stroke-linecap="round"/>' + GLINT(13, 13) + GLINT(30, 14) },
   20: { h: '#6f7dff', clip: 'M13 4 L27 4 L35 20 L27 36 L13 36 L5 20Z', g: LG('g20', '#9aa6ff', '#2b3a9e', '#0d1245'), b: '<path d="'+HEX+'" fill="url(#g20)"/><path d="M13 4 L20 13 L27 4 M5 20 L14 20 L20 13 L26 20 L35 20 M14 20 L20 36 L26 20 M13 36 L20 28 L27 36" stroke="#c9d0ff" stroke-width=".9" opacity=".5" fill="none" stroke-linejoin="round"/><path d="M14 13 L20 13 L26 20 L20 28 L14 20Z" fill="#fff" opacity=".12"/><path d="M13 4 L5 20 L20 28" fill="none" stroke="#fff" stroke-width="1.1" opacity=".6"/>' + GLINT(13, 11) },
-  21: { h: '#ffd9ec', clip: KOCT, g: LG('g21', '#ffffff', '#ffd9ec', '#f08fbf'), b: '<path d="'+KOCT+'" fill="url(#g21)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 3 L17 12 L23 12 L25 3 M7 11 L17 12 M33 11 L23 12 M7 29 L17 28 M33 29 L23 28 M17 12 L17 28 L23 28 L23 12 M15 37 L17 28 M25 37 L23 28" stroke="#e47fb2" stroke-width=".8" opacity=".5" fill="none" stroke-linejoin="round"/><path d="M11 14 Q13 9 18 7" stroke="#fff" stroke-width="2.2" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(14, 14) },
+  21: { h: '#ff6fb4', clip: KOCT, g: LG('g21', '#ffeaf5', '#ff8cc6', '#e0287f'), b: '<path d="'+KOCT+'" fill="url(#g21)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 3 L17 12 L23 12 L25 3 M7 11 L17 12 M33 11 L23 12 M7 29 L17 28 M33 29 L23 28 M17 12 L17 28 L23 28 L23 12 M15 37 L17 28 M25 37 L23 28" stroke="#c01a68" stroke-width=".8" opacity=".5" fill="none" stroke-linejoin="round"/><path d="M11 14 Q13 9 18 7" stroke="#fff" stroke-width="2.2" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(14, 14) },
   25: { h: '#ffd84a', clip: 'M20 3 C29 3 35 14 34 24 C33 33 27 37 20 37 C13 37 7 33 6 24 C5 14 11 3 20 3Z', g: LG('g25', '#fff9c4', '#ffc61a', '#a86f00'), b: '<path d="M20 3 C29 3 35 14 34 24 C33 33 27 37 20 37 C13 37 7 33 6 24 C5 14 11 3 20 3Z" fill="url(#g25)"/><path d="M20 9 C25 9 28 16 27.5 23 C27 29 24 32 20 32 C16 32 13 29 12.5 23 C12 16 15 9 20 9Z" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M20 3 L20 9 M34 24 L27.5 23 M6 24 L12.5 23 M20 37 L20 32" stroke="#fff" stroke-width=".8" opacity=".35"/><path d="M12 12 Q15 7 21 6" stroke="#fff" stroke-width="2.4" opacity=".8" fill="none" stroke-linecap="round"/>' + GLINT(14, 14) + GLINT(27, 27) },
   26: { h: '#2fe07a', clip: 'M9 4 L24 4 L33 13 L33 36 L9 36Z', g: LG('g26', '#7ff5ac', '#157a45', '#010a05'), b: '<path d="M9 4 L24 4 L33 13 L33 36 L9 36Z" fill="url(#g26)"/><path d="M24 4 L24 13 L33 13 M9 13 L24 13 M9 25 L33 25" stroke="#bfffd8" stroke-width=".9" opacity=".4" fill="none"/><path d="M9 4 L9 36" stroke="#fff" stroke-width="1.4" opacity=".6"/><path d="M13 8 L22 8" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/>' + GLINT(14, 17) },
   27: { h: '#ff4fc0', clip: 'M5 20 A15 15 0 1 0 35 20 A15 15 0 1 0 5 20Z', g: RG('g27', '#ffb0ee', '#c4167f', '#3d0529'), b: '<circle cx="20" cy="20" r="15" fill="url(#g27)"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#fff" stroke-width="1" opacity=".4"/><path d="M20 5 L20 35 M5 20 L35 20 M9.4 9.4 L30.6 30.6 M30.6 9.4 L9.4 30.6" stroke="#fff" stroke-width=".7" opacity=".22"/><path d="M10 14 Q14 8 21 7" stroke="#fff" stroke-width="2.4" opacity=".75" fill="none" stroke-linecap="round"/>' + GLINT(13, 12) + GLINT(27, 26) },
@@ -1602,7 +1615,7 @@ const ICONS = {
   31: { h: '#bfe6ff', clip: 'M20 3 Q33 14 36 31 Q20 39 4 31 Q7 14 20 3Z', g: LG('g31', '#ffffff', '#f4faff', '#a9dcf8'), b: '<path d="M20 3 Q33 14 36 31 Q20 39 4 31 Q7 14 20 3Z" fill="url(#g31)" stroke="#9cc6e4" stroke-width=".9"/><path d="M20 14 Q27 22 28 28 Q20 31 12 28 Q13 22 20 14Z" fill="#fff" opacity=".5"/><path d="M20 3 L20 14 M36 31 L28 28 M4 31 L12 28" stroke="#fff" stroke-width=".9" opacity=".7"/><path d="M11 14 Q14 8 20 6" stroke="#fff" stroke-width="2.2" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(15, 17) + GLINT(27, 27) },
   32: { h: '#f2ff3a', clip: 'M12 4 L28 4 L36 12 L36 28 L28 36 L12 36 L4 28 L4 12Z', g: LG('g32', '#fdffb0', '#f2ff1f', '#a8d800'), b: '<path d="M12 4 L28 4 L36 12 L36 28 L28 36 L12 36 L4 28 L4 12Z" fill="url(#g32)" stroke="#c4e000" stroke-width=".9"/><path d="M14 11 L26 11 L29 14 L29 26 L26 29 L14 29 L11 26 L11 14Z" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/><path d="M12 4 L14 11 M28 4 L26 11 M36 12 L29 14 M36 28 L29 26 M28 36 L26 29 M12 36 L14 29 M4 28 L11 26 M4 12 L11 14" stroke="#fff" stroke-width=".8" opacity=".5"/><path d="M9 10 L9 24" stroke="#fff" stroke-width="2.2" opacity=".85" stroke-linecap="round"/>' + GLINT(16, 16) + GLINT(28, 28) },
   33: { h: '#9aa8ee', clip: 'M20.00 4.00 L29.40 7.06 L35.22 15.06 L35.22 24.94 L29.40 32.94 L20.00 36.00 L10.60 32.94 L4.78 24.94 L4.78 15.06 L10.60 7.06 Z', g: RG('g33', '#a7aedb', '#2a2a3a', '#050508'), b: '<polygon points="20.00,4.00 29.40,7.06 35.22,15.06 35.22,24.94 29.40,32.94 20.00,36.00 10.60,32.94 4.78,24.94 4.78,15.06 10.60,7.06" fill="url(#g33)" stroke="#cfd6ff" stroke-width="1"/><polygon points="20.00,11.00 25.29,12.72 28.56,17.22 28.56,22.78 25.29,27.28 20.00,29.00 14.71,27.28 11.44,22.78 11.44,17.22 14.71,12.72" fill="#fff" opacity=".14" stroke="#d6dcff" stroke-width=".9"/><path d="M20.00 11.00 L20.00 4.00 M25.29 12.72 L29.40 7.06 M28.56 17.22 L35.22 15.06 M28.56 22.78 L35.22 24.94 M25.29 27.28 L29.40 32.94 M20.00 29.00 L20.00 36.00 M14.71 27.28 L10.60 32.94 M11.44 22.78 L4.78 24.94 M11.44 17.22 L4.78 15.06 M14.71 12.72 L10.60 7.06 " stroke="#d6dcff" stroke-width=".8" opacity=".6"/><path d="M10 12 Q14 7 22 6" stroke="#fff" stroke-width="2.4" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(14, 14) + GLINT(27, 25) },
-  34: { h: '#ffc4de', clip: 'M20 2 C23 10 33 16 33 25 C33 32 27 38 20 38 C13 38 7 32 7 25 C7 16 17 10 20 2Z', g: LG('g34', '#ffffff', '#ffe8f2', '#f59cc6'), b: '<path d="M20 2 C23 10 33 16 33 25 C33 32 27 38 20 38 C13 38 7 32 7 25 C7 16 17 10 20 2Z" fill="url(#g34)" stroke="#e88fb8" stroke-width=".9"/><path d="M20 2 L20 38 M20 2 L7 25 M20 2 L33 25" stroke="#fff" stroke-width=".8" opacity=".5" fill="none"/><path d="M20 16 C23 20 26 23 26 27 C26 31 23 33 20 33 C17 33 14 31 14 27 C14 23 17 20 20 16Z" fill="#fff" opacity=".3"/><path d="M13 22 Q14 17 19 11" stroke="#fff" stroke-width="2.2" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(15, 25) + GLINT(27, 28) },
+  34: { h: '#ff5aa6', clip: 'M20 2 C23 10 33 16 33 25 C33 32 27 38 20 38 C13 38 7 32 7 25 C7 16 17 10 20 2Z', g: LG('g34', '#ffeaf5', '#ff7cb8', '#d81f78'), b: '<path d="M20 2 C23 10 33 16 33 25 C33 32 27 38 20 38 C13 38 7 32 7 25 C7 16 17 10 20 2Z" fill="url(#g34)" stroke="#c01a68" stroke-width=".9"/><path d="M20 2 L20 38 M20 2 L7 25 M20 2 L33 25" stroke="#fff" stroke-width=".8" opacity=".5" fill="none"/><path d="M20 16 C23 20 26 23 26 27 C26 31 23 33 20 33 C17 33 14 31 14 27 C14 23 17 20 20 16Z" fill="#fff" opacity=".3"/><path d="M13 22 Q14 17 19 11" stroke="#fff" stroke-width="2.2" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(15, 25) + GLINT(27, 28) },
   35: { h: '#ff3550', clip: 'M20.00 3.00 L34.72 11.50 L34.72 28.50 L20.00 37.00 L5.28 28.50 L5.28 11.50Z', g: LG('g35', '#ff9aa0', '#ff1f3d', '#a50024'), b: '<polygon points="20.00,3.00 34.72,11.50 34.72,28.50 20.00,37.00 5.28,28.50 5.28,11.50" fill="url(#g35)" stroke="#ffc2c8" stroke-width="1"/><polygon points="20.00,11.00 27.79,15.50 27.79,24.50 20.00,29.00 12.21,24.50 12.21,15.50" fill="#fff" opacity=".2" stroke="#ffd8dc" stroke-width=".8"/><path d="M20.00 11.00 L20.00 3.00 M27.79 15.50 L34.72 11.50 M27.79 24.50 L34.72 28.50 M20.00 29.00 L20.00 37.00 M12.21 24.50 L5.28 28.50 M12.21 15.50 L5.28 11.50" stroke="#ffd8dc" stroke-width=".8" opacity=".6"/><path d="M9 13 Q13 7 21 5" stroke="#fff" stroke-width="2.4" opacity=".9" fill="none" stroke-linecap="round"/>' + GLINT(14, 14) + GLINT(27, 26) },
   36: { h: '#ff9a2a', clip: 'M12.87 5.28 L17.93 3.90 L23.45 6.20 L28.28 4.82 L29.77 14.25 L27.13 20.92 L30.35 28.28 L27.13 35.41 L20.69 32.88 L15.17 36.10 L10.11 30.92 L12.87 22.88 L9.65 14.25Z', g: LG('g36', '#ffe0a8', '#ff8a1a', '#c25200'), b: '<polygon points="12.87,5.28 17.93,3.90 23.45,6.20 28.28,4.82 29.77,14.25 27.13,20.92 30.35,28.28 27.13,35.41 20.69,32.88 15.17,36.10 10.11,30.92 12.87,22.88 9.65,14.25" fill="url(#g36)" stroke="#ffb866" stroke-width="1"/><polygon points="11.38,7.35 18.85,5.05 16.55,15.98 11.38,18.85" fill="#fff" opacity=".7"/><polygon points="24.02,22.30 29.77,26.90 25.75,33.80 21.15,29.20" fill="#fff" opacity=".45"/><path d="M16.6 16.0 L22.3 22.3 L21.1 29.2" stroke="#7a2c00" stroke-width=".8" opacity=".4" fill="none"/>' + GLINT(14, 13) + GLINT(27, 28) },
   37: { h: '#2f55d8', clip: 'M2.5 20 A17.5 17 0 1 1 37.5 20 A17.5 17 0 1 1 2.5 20Z', g: RG('g37', '#7b94f5', '#1d3a9e', '#07123f') + '<clipPath id="c37"><path d="M2.5 20 A17.5 17 0 1 1 37.5 20 A17.5 17 0 1 1 2.5 20Z"/></clipPath>', b: '<path d="M2.5 20 A17.5 17 0 1 1 37.5 20 A17.5 17 0 1 1 2.5 20Z" fill="url(#g37)" stroke="#8fa8ff" stroke-width="1"/><g clip-path="url(#c37)" fill="none" stroke="#fff" stroke-linecap="round"><path d="M8 14 A11 11 0 0 1 24 8" stroke-width="1.4" opacity=".9"/><path d="M10 15 A8 8 0 0 1 21 11" stroke-width="1" opacity=".7"/><path d="M22 30 A10 10 0 0 0 33 22" stroke-width="1.5" opacity=".85"/><path d="M23 27 A6 6 0 0 0 30 22" stroke-width="1" opacity=".65"/><path d="M14 26 A5 5 0 0 1 20 22" stroke-width=".9" opacity=".7"/><path d="M26 14 A4 4 0 0 1 31 17" stroke-width=".9" opacity=".7"/></g>' + GLINT(13, 12) },
@@ -1620,7 +1633,10 @@ const ICONS = {
   48: { h: '#c4102a', clip: 'M' + [0,1,2,3,4,5,6,7,8].map(k => { const a = -Math.PI / 2 + k * 2 * Math.PI / 9; return (20 + Math.cos(a) * 17).toFixed(2) + ' ' + (20 + Math.sin(a) * 17).toFixed(2); }).join(' L') + 'Z', g: LG('g48', '#050203', '#1c0509', '#5e0d1a') + '<radialGradient id="f48" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#ff0a1e" stop-opacity="0"/><stop offset="1" stop-color="#ff0a1e" stop-opacity=".95"/></radialGradient>', b: (() => { const P = r => [0,1,2,3,4,5,6,7,8].map(k => { const a = -Math.PI / 2 + k * 2 * Math.PI / 9; return (20 + Math.cos(a) * r).toFixed(2) + ',' + (20 + Math.sin(a) * r).toFixed(2); }).join(' '); return '<polygon points="' + P(17) + '" fill="url(#g48)" stroke="#ff5a6a" stroke-width="1"/><polygon points="' + P(17) + '" fill="url(#f48)"/><polygon points="' + P(9) + '" fill="#fff" opacity=".08" stroke="#ff9aa6" stroke-width=".7"/><path d="M20 3 L20 11 M31 8 L26 14 M36 20 L29 20 M31 32 L26 27 M20 37 L20 29 M9 32 L14 27 M4 20 L11 20 M9 8 L14 14 M28 4 L25 12" stroke="#ff9aa6" stroke-width=".5" opacity=".4"/><path d="M33 12 L26 18 L28 23 L22 27 L24 35 M8 26 L14 24 L16 19" stroke="#ff2a40" stroke-width="2.6" opacity=".3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 12 L26 18 L28 23 L22 27 L24 35 M8 26 L14 24 L16 19" stroke="#ff4a5a" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 12 L26 18 L28 23 L22 27 L24 35 M8 26 L14 24 L16 19" stroke="#ffd8d0" stroke-width=".4" fill="none"/><path d="M10 14 Q14 8 22 6.5" stroke="#fff" stroke-width="2.2" opacity=".8" fill="none" stroke-linecap="round"/>'; })() + GLINT(13, 13) + GLINT(29, 28) },
   49: { h: '#ff7ab8', clip: 'M2 20 Q20 -2 38 20 Q20 42 2 20Z', g: LG('g49', '#ffffff', '#ffd2e8', '#bff3ff') + '<clipPath id="c49"><path d="M2 20 Q20 -2 38 20 Q20 42 2 20Z"/></clipPath><radialGradient id="f49" cx=".5" cy=".5" r=".55"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></radialGradient><linearGradient id="b49" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4a23c" stop-opacity="0"/><stop offset="1" stop-color="#ecc460" stop-opacity=".95"/></linearGradient>', b: '<path d="M2 20 Q20 -2 38 20 Q20 42 2 20Z" fill="url(#g49)" stroke="#ffc8e4" stroke-width="1"/><g clip-path="url(#c49)"><ellipse cx="20" cy="20" rx="7" ry="4" fill="#3a0a48" opacity=".5"/><ellipse cx="20" cy="20" rx="7" ry="4" fill="none" stroke="#ff96cc" stroke-width=".8" opacity=".7"/></g><path d="M33 8 l1 2.5 2.5 1 -2.5 1 -1 2.5 -1 -2.5 -2.5 -1 2.5 -1z" fill="#fff"/><path d="M5 31 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#ffd0ec"/><path d="M2 20 Q20 -2 38 20 Q20 42 2 20Z" fill="url(#f49)"/><path d="M9 17 Q14 11 22 9.5" stroke="#fff" stroke-width="2" opacity=".75" fill="none" stroke-linecap="round"/><circle cx="14" cy="9" r="2.2" fill="#1a0a24" opacity=".5"/><circle cx="16" cy="5" r="1.6" fill="#1a0a24" opacity=".35"/>' + GLINT(26, 15) },
   50: { h: '#d6b4ff', clip: 'M5 20 A15 15 0 1 0 35 20 A15 15 0 1 0 5 20Z', g: LG('g50', '#a58af2', '#f6eeff', '#ffb2d8') + '<radialGradient id="f50" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>', b: '<circle cx="20" cy="20" r="15" fill="url(#g50)"/><g fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".6" stroke-width=".7"><ellipse cx="20" cy="14.5" rx="2" ry="4.5"/><ellipse cx="25" cy="18" rx="2" ry="4.5" transform="rotate(72 25 18)"/><ellipse cx="23.5" cy="24" rx="2" ry="4.5" transform="rotate(144 23.5 24)"/><ellipse cx="16.5" cy="24" rx="2" ry="4.5" transform="rotate(216 16.5 24)"/><ellipse cx="15" cy="18" rx="2" ry="4.5" transform="rotate(288 15 18)"/></g><circle cx="20" cy="20" r="1.6" fill="#fff6c0"/><circle cx="20" cy="20" r="15" fill="url(#f50)"/><path d="M9 20 Q10 12 18 8" stroke="#fff" stroke-width="2" opacity=".7" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="34" cy="9" r="1.6"/><circle cx="6" cy="30" r="1.3"/><circle cx="36" cy="27" r="1"/><circle cx="9" cy="8" r="1"/></g>' + GLINT(13, 12) },
-  51: { h: '#ffd23a', clip: 'M20 5 L35.5 17.5 L20 35 L5 17.5Z', g: LG('g51', '#c4ecff', '#1f4fd8', '#010419') + '<radialGradient id="f51" cx=".5" cy=".45" r=".6"><stop offset=".55" stop-color="#ffd23a" stop-opacity="0"/><stop offset="1" stop-color="#ffd23a" stop-opacity=".75"/></radialGradient>', b: '<g transform="translate(0 20) scale(1 .86) translate(0 -20)"><path d="M20 2.5 L35 17 L20 37.5 L5 17Z" fill="url(#g51)"/><path d="M5 17 L20 24 L20 37.5Z" fill="#000a40" fill-opacity=".32"/><path d="M35 17 L20 24 L20 37.5Z" fill="#000a40" fill-opacity=".5"/><path d="M20 2.5 L5 17 L20 24Z" fill="#fff" fill-opacity=".3"/><path d="M20 2.5 L35 17 L20 24Z" fill="#fff" fill-opacity=".08"/><path d="M5 17 L20 11 L35 17 M20 2.5 L20 11 M20 11 L20 37.5" stroke="#ffe9a0" stroke-opacity=".4" stroke-width=".6" fill="none"/><path d="M5 17 L20 24 L35 17 M20 2.5 L20 24" stroke="#ffe9a0" stroke-opacity=".85" stroke-width=".8" fill="none"/><path d="M20 2.5 L35 17 L20 37.5 L5 17Z" fill="url(#f51)"/><path d="M20 2.5 L35 17 L20 37.5 L5 17Z" fill="none" stroke="#ffd23a" stroke-width="1.3" stroke-linejoin="round"/><path d="M26 11 L12 24" stroke="#fff6c8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><circle cx="26" cy="11" r="1.7" fill="#fff6c8"/><g fill="#ffd23a"><path transform="translate(14 15) scale(.38)" d="M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z"/><path transform="translate(24 28) scale(.3)" d="M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z"/><circle cx="20" cy="30" r=".7"/><circle cx="28" cy="20" r=".6"/></g></g>' + GLINT(13, 11) }
+  51: { h: '#ffd23a', clip: 'M20 5 L35.5 17.5 L20 35 L5 17.5Z', g: LG('g51', '#c4ecff', '#1f4fd8', '#010419') + '<radialGradient id="f51" cx=".5" cy=".45" r=".6"><stop offset=".55" stop-color="#ffd23a" stop-opacity="0"/><stop offset="1" stop-color="#ffd23a" stop-opacity=".75"/></radialGradient>', b: '<g transform="translate(0 20) scale(1 .86) translate(0 -20)"><path d="M20 2.5 L35 17 L20 37.5 L5 17Z" fill="url(#g51)"/><path d="M5 17 L20 24 L20 37.5Z" fill="#000a40" fill-opacity=".32"/><path d="M35 17 L20 24 L20 37.5Z" fill="#000a40" fill-opacity=".5"/><path d="M20 2.5 L5 17 L20 24Z" fill="#fff" fill-opacity=".3"/><path d="M20 2.5 L35 17 L20 24Z" fill="#fff" fill-opacity=".08"/><path d="M5 17 L20 11 L35 17 M20 2.5 L20 11 M20 11 L20 37.5" stroke="#ffe9a0" stroke-opacity=".4" stroke-width=".6" fill="none"/><path d="M5 17 L20 24 L35 17 M20 2.5 L20 24" stroke="#ffe9a0" stroke-opacity=".85" stroke-width=".8" fill="none"/><path d="M20 2.5 L35 17 L20 37.5 L5 17Z" fill="url(#f51)"/><path d="M20 2.5 L35 17 L20 37.5 L5 17Z" fill="none" stroke="#ffd23a" stroke-width="1.3" stroke-linejoin="round"/><path d="M26 11 L12 24" stroke="#fff6c8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><circle cx="26" cy="11" r="1.7" fill="#fff6c8"/><g fill="#ffd23a"><path transform="translate(14 15) scale(.38)" d="M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z"/><path transform="translate(24 28) scale(.3)" d="M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z"/><circle cx="20" cy="30" r=".7"/><circle cx="28" cy="20" r=".6"/></g></g>' + GLINT(13, 11) },
+  52: { h: '#ff8ccb', clip: 'M' + OCT(16).trim().split(' ').join(' L').replace(/,/g, ' ') + 'Z', g: LG('g52', '#ffffff', '#fff0f7', '#ffa9d3'), b: '<polygon points="' + OCT(16) + '" fill="url(#g52)" stroke="#ff2fa8" stroke-width="1.3"/><polygon points="' + OCT(8.5) + '" fill="#fff" opacity=".25" stroke="#ffd0e8" stroke-width=".7"/>' + FL(20, 20, 8.5, '#ff8cc4', '#ffc4e0', '#fff4fa') + '<path d="M10 13 Q15 7 25 7.5" stroke="#fff" stroke-width="2.4" opacity=".9" fill="none" stroke-linecap="round"/><g fill="#fff"><path transform="translate(30 10) scale(.8)" d="' + SPARK + '"/><path transform="translate(9 29) scale(.6)" d="' + SPARK + '"/></g>' + GLINT(13, 14) },
+  53: { h: '#23afd7', clip: 'M' + OCT(16).trim().split(' ').join(' L').replace(/,/g, ' ') + 'Z', g: LG('g53', '#444854', '#0e7ba8', '#05081f'), b: '<polygon points="' + OCT(16) + '" fill="url(#g53)" stroke="#02051a" stroke-width="1.6"/><polygon points="' + OCT(8.5) + '" fill="#000" opacity=".25" stroke="#23afd7" stroke-width=".7"/>' + FL(20, 20, 8.5, '#0e86b4', '#3fc4ea', '#c4f4ff') + '<path d="M7 30 L15 24 L13 18 L22 12 M33 14 L26 20 L29 27" stroke="#4fd0f5" stroke-width="1" fill="none" opacity=".9"/><path d="M10 13 Q15 7 25 7.5" stroke="#a0e8ff" stroke-width="1.8" opacity=".5" fill="none" stroke-linecap="round"/><circle cx="20" cy="20" r="1.3" fill="#fff"/>' + GLINT(28, 28) },
+  54: { h: '#ff2a4c', clip: 'M20 3 L35 16 L20 37 L5 16Z', g: LG('g54', '#ffc4d0', '#e8244a', '#5c0620'), b: '<path d="M20 3 L35 16 L20 37 L5 16Z" fill="url(#g54)"/><path d="M5 16 L20 24 L20 37Z" fill="#3a0010" fill-opacity=".35"/><path d="M35 16 L20 24 L20 37Z" fill="#3a0010" fill-opacity=".5"/><path d="M20 3 L5 16 L20 24Z" fill="#fff" fill-opacity=".28"/><path d="M5 16 L35 16 M20 3 L20 24" stroke="#ffd0da" stroke-opacity=".7" stroke-width=".7" fill="none"/><path d="M20 3 L35 16 L20 37 L5 16Z" fill="none" stroke="#ff2a4c" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9 L27 28" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/><path d="M20 2 L22 4.5 L20 7 L18 4.5Z" fill="#3df0a0"/><g fill="#ff6a86"><path transform="translate(31 8) scale(.7)" d="' + SPARK + '"/><path transform="translate(9 28) scale(.5)" d="' + SPARK + '"/></g>' + GLINT(14, 12) },
 };
 function iconSVG(id, size, still) {
   const D = ICONS[id]; if (!D) return '';
@@ -2249,8 +2265,9 @@ document.addEventListener('dragover', e => { if (e.target.closest && e.target.cl
 document.addEventListener('drop', e => { const t = e.target.closest && e.target.closest('[data-slot]'); if (!t) return; e.preventDefault(); placeBook(+e.dataTransfer.getData('text/plain'), +t.dataset.slot); });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-fest],[data-uit],[data-prs],[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-fxtog],[data-act],[data-m],[data-sel],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline]'); if (!t) return;
+  const t = e.target.closest('[data-gall],[data-fest],[data-uit],[data-prs],[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-fxtog],[data-act],[data-m],[data-sel],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline]'); if (!t) return;
   if (t.blur) t.blur();
+  if (t.dataset.gall != null) { gemAll = gemAll ? 0 : 1; save(); gemModal(); return; }
   if (t.dataset.fest != null) { openEstimator(); return; }
   if (t.dataset.uit) { toggleUi(t.dataset.uit); return; }
   if (t.dataset.prs != null) { if (modalOpen()) return; equipPreset(+t.dataset.prs, true); return; }
@@ -2720,11 +2737,35 @@ function shapePath(kind, cx, cy, r, rot) {
   else if (kind === 'peach') { ctx.moveTo(cx, cy - r * .7); ctx.bezierCurveTo(cx + r * 1.5, cy - r * 1.3, cx + r * 1.4, cy + r * 1.1, cx, cy + r * 1.1); ctx.bezierCurveTo(cx - r * 1.4, cy + r * 1.1, cx - r * 1.5, cy - r * 1.3, cx, cy - r * .7); ctx.closePath(); }
   else ctx.arc(cx, cy, r, 0, 7);
 }
+
+function carn(cx, cy, R, c2, c1, c0, ln, ph) {   // a carnation: ruffled, scalloped petals in three layers around a folded heart
+  const L = [[R, 11, .1, c2, c1], [R * .72, 9, .5, c1, c0], [R * .42, 7, .9, c0, c0]];
+  ctx.lineJoin = 'round';
+  for (let q = 0; q < 3; q++) {
+    const [rr, n, off, ca, cb] = L[q], w = Math.sin(ph + q) * .03;
+    const g = ctx.createRadialGradient(cx, cy, rr * .1, cx, cy, rr); g.addColorStop(0, cb); g.addColorStop(1, ca); ctx.fillStyle = g; ctx.strokeStyle = ln; ctx.lineWidth = Math.max(.5, R * .05);
+    ctx.beginPath();
+    for (let m = 0; m < n; m++) { const a0 = off + m / n * 6.2832, a1 = off + (m + 1) / n * 6.2832, am = (a0 + a1) / 2 + w; if (!m) ctx.moveTo(cx + Math.cos(a0) * rr * .8, cy + Math.sin(a0) * rr * .8); ctx.quadraticCurveTo(cx + Math.cos(am) * rr * 1.22, cy + Math.sin(am) * rr * 1.22, cx + Math.cos(a1) * rr * .8, cy + Math.sin(a1) * rr * .8); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.globalAlpha = .55; ctx.beginPath(); for (let m = 0; m < n; m++) { const a = off + (m + .5) / n * 6.2832; ctx.moveTo(cx + Math.cos(a) * rr * .25, cy + Math.sin(a) * rr * .25); ctx.lineTo(cx + Math.cos(a) * rr * .85, cy + Math.sin(a) * rr * .85); } ctx.stroke(); ctx.globalAlpha = 1;
+  }
+}
+function sparkle4(x, y, f, col, glow) {   // a little four-point sparkle
+  ctx.save(); ctx.shadowColor = glow || col; ctx.shadowBlur = f * 2.2; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y - f * 1.9); ctx.lineTo(x + f * .36, y - f * .36); ctx.lineTo(x + f * 1.9, y); ctx.lineTo(x + f * .36, y + f * .36); ctx.lineTo(x, y + f * 1.9); ctx.lineTo(x - f * .36, y + f * .36); ctx.lineTo(x - f * 1.9, y); ctx.lineTo(x - f * .36, y - f * .36); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function shardTri(x, y, f, rot, fill, stroke) {   // a small triangular shard of glass
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = Math.max(.5, f * .12); ctx.beginPath(); ctx.moveTo(0, -f * 1.5); ctx.lineTo(f * .9, f * .9); ctx.lineTo(-f * .6, f * .6); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+function gemCrack(cx, cy, r, i, j, k, q, col, glow, a) {   // a jagged crack across the gem, glowing
+  const hh = n => hash(i, j, 500 + k * 11 + q * 3 + n), x0 = cx + (hh(0) - .5) * r * 2.2, y0 = cy - r * 1.1, x1 = cx + (hh(1) - .5) * r * 1.6, y1 = cy + r * 1.1;
+  ctx.beginPath(); ctx.moveTo(x0, y0); for (let m = 1; m < 5; m++) { const t = m / 5; ctx.lineTo(x0 + (x1 - x0) * t + (hh(2 + m) - .5) * r * .7, y0 + (y1 - y0) * t + (hh(8 + m % 3) - .5) * r * .2); } ctx.lineTo(x1, y1);
+  ctx.save(); ctx.shadowColor = glow; ctx.shadowBlur = r * .5; ctx.strokeStyle = col; ctx.globalAlpha = a; ctx.lineWidth = Math.max(.8, r * .09); ctx.stroke(); ctx.shadowBlur = 0; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(.4, r * .025); ctx.stroke(); ctx.restore();
+}
 function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = only what never moves (cached), 2 = only the twinkling glints (drawn live over the cache)
   const hue = (gt * 45 + hash(i, j, 9) * 90) % 360, gc = (hex, a) => I.rb ? 'hsla(' + hue.toFixed(0) + ',100%,72%,' + a + ')' : I.glow + hex;   // Ammolite's glow slowly changes colour
   if (I.tier === 2) {   // the whole block glows and a shimmer sweeps across it
     const g = ctx.createRadialGradient(sx + sz / 2, sy + sz / 2, 0, sx + sz / 2, sy + sz / 2, sz * .8);
-    if (I.st) { g.addColorStop(0, gc('10', 0)); g.addColorStop(.5, gc('30', 0)); g.addColorStop(.8, gc('b0', 0)); g.addColorStop(1, gc('00', 0)); } else { g.addColorStop(0, gc('b0', I.rb ? .12 : .69)); g.addColorStop(1, gc('00', 0)); }   // Stellarite's glow gathers at the edge of the block
+    if (I.st || I.ta) { g.addColorStop(0, gc(I.ta ? '00' : '10', 0)); g.addColorStop(.5, gc(I.ta ? '00' : '30', 0)); if (I.ta) g.addColorStop(.68, gc('00', 0)); g.addColorStop(.8, gc(I.ta ? 'c0' : 'b0', 0)); g.addColorStop(1, gc('00', 0)); } else { g.addColorStop(0, gc('b0', I.rb ? .12 : .69)); g.addColorStop(1, gc('00', 0)); }   // Stellarite's glow gathers at the edge of the block
     ctx.fillStyle = g; ctx.fillRect(sx, sy, sz, sz);
     const sw = ((gt * .35 + hash(i, j, 3) * 2) % 1.8) - .3;
     if (sw >= 0 && sw <= 1) {
@@ -2732,7 +2773,7 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
       lg.addColorStop(Math.max(0, sw - .2), 'rgba(255,255,255,0)'); lg.addColorStop(sw, 'rgba(255,255,255,' + (I.blk ? .8 : .5) + ')'); lg.addColorStop(Math.min(1, sw + .2), 'rgba(255,255,255,0)');
       ctx.fillStyle = lg; ctx.fillRect(sx, sy, sz, sz);
     }
-    ctx.strokeStyle = I.st ? 'rgba(30,160,255,.95)' : gc('99', I.rb ? .3 : .6); ctx.lineWidth = Math.max(1, sz * (I.st ? .05 : .05)); ctx.strokeRect(sx + sz * .05, sy + sz * .05, sz * .9, sz * .9);
+    ctx.strokeStyle = I.bd || (I.st ? 'rgba(30,160,255,.95)' : gc('99', I.rb ? .3 : .6)); ctx.lineWidth = Math.max(1, sz * (I.st ? .05 : .05)); ctx.strokeRect(sx + sz * .05, sy + sz * .05, sz * .9, sz * .9);
     if (I.rb) for (let q = 0; q < 5; q++) {   // prismatic motes drift up out of the block
       const u = (gt * .16 + hash(i, j, 130 + q)) % 1, mx = sx + sz * (.1 + .8 * hash(i, j, 140 + q)) + Math.sin(gt * 1.3 + q * 2) * sz * .04, my = sy + sz * (1.02 - u * 1.1), al = Math.sin(u * Math.PI), fr = sz * (.025 + .02 * hash(i, j, 150 + q));
       ctx.fillStyle = 'hsla(' + ((hue + q * 70) % 360).toFixed(0) + ',100%,78%,' + (.85 * al).toFixed(2) + ')';
@@ -2747,7 +2788,7 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
     let fill;
     if (I.rb) { const ph = Math.sin(gt * .7 + hash(i, j, 31 + k) * 6) * r * .35; fill = ctx.createLinearGradient(cx - r * .8 + ph, cy - r * .8 + ph, cx + r * .8 + ph, cy + r * .8 + ph); ['#ff3b4a', '#ffd23a', '#3ee070', '#2fe8e8', '#3b6dff'].forEach((c, q) => fill.addColorStop(q / 4, c)); }   // red > yellow > green > cyan > blue across the gem
     else if (I.grad) { fill = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r); fill.addColorStop(0, I.grad[0]); fill.addColorStop(.5, I.grad[1]); fill.addColorStop(1, I.grad[2]); }
-    else if (I.pearl) { fill = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r); fill.addColorStop(0, '#ffffff'); fill.addColorStop(.5, I.pearl === 'pink' ? '#ffe3f0' : '#d9c6f5'); fill.addColorStop(1, I.pearl === 'pink' ? '#f59cc6' : '#f7b3d6'); }
+    else if (I.pearl) { fill = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r); fill.addColorStop(0, '#ffffff'); fill.addColorStop(.5, I.pearl === 'hot' ? '#ff9ccd' : I.pearl === 'pink' ? '#ffe3f0' : '#d9c6f5'); fill.addColorStop(1, I.pearl === 'hot' ? '#e8338a' : I.pearl === 'pink' ? '#f59cc6' : '#f7b3d6'); }
     else { fill = ctx.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r * 1.3); fill.addColorStop(0, I.lt); fill.addColorStop(.55, I.o); fill.addColorStop(1, I.dk); }
     ctx.save();
     if (I.tier === 2) { ctx.shadowColor = I.rb ? 'hsl(' + hue.toFixed(0) + ',100%,70%)' : I.eg || I.glow; ctx.shadowBlur = sz * (I.sp ? .8 : I.st ? .8 : I.eg ? .5 : .35); }
@@ -2786,7 +2827,7 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
       }
       ctx.restore();
     }
-    if (I.mg || I.rb || I.sh || I.fr || I.cr || I.fl || I.wg || I.dn || I.lp || I.st) {
+    if (I.mg || I.rb || I.sh || I.fr || I.cr || I.fl || I.wg || I.dn || I.lp || I.st || I.hk || I.ta || I.dj) {
       const rt = hash(i, j, 31 + k) * 3, hq = q => hash(i, j, 70 + k * 7 + q);
       ctx.save(); shapePath(I.s, cx, cy, r, rt); ctx.clip(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       if (I.mg) {   // magma: hot blood-red spots pulsing in a dark crystal, with a few glowing cracks
@@ -2821,6 +2862,28 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
         ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = Math.max(.6, r * .05);
         for (let n = 0; n < 5; n++) { const a = n * 1.0472 - 1.5708 + rt * .3; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * r * .34, cy + Math.sin(a) * r * .34, r * .3, r * .1, a, 0, 7); ctx.fill(); ctx.stroke(); }
         ctx.fillStyle = 'rgba(255,248,200,.9)'; ctx.beginPath(); ctx.arc(cx, cy, r * .09, 0, 7); ctx.fill();
+      }
+      if (I.hk) {   // Hikaria: a bright white-pink gem with a carnation frozen at its heart, glass frost over it, and a flare of light
+        const pu = .85 + .15 * Math.sin(gt * 2 + hq(0) * 6), bl = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 1.15); bl.addColorStop(0, 'rgba(255,255,255,' + (.95 * pu).toFixed(2) + ')'); bl.addColorStop(.6, 'rgba(255,240,248,.7)'); bl.addColorStop(1, 'rgba(255,200,228,0)'); ctx.fillStyle = bl; ctx.fillRect(cx - r * 1.3, cy - r * 1.3, r * 2.6, r * 2.6);
+        ctx.save(); ctx.shadowColor = 'rgba(255,60,170,.9)'; ctx.shadowBlur = r * .35; carn(cx, cy + r * .04, r * .6, '#ff5aa6', '#ff9cc8', '#fff0f7', 'rgba(255,255,255,.8)', gt * 1.3 + hq(1) * 6); ctx.restore();
+        const fz = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r); fz.addColorStop(0, 'rgba(255,255,255,.55)'); fz.addColorStop(.45, 'rgba(235,245,255,.14)'); fz.addColorStop(.55, 'rgba(255,255,255,.4)'); fz.addColorStop(1, 'rgba(255,255,255,.06)'); ctx.fillStyle = fz; ctx.fillRect(cx - r * 1.3, cy - r * 1.3, r * 2.6, r * 2.6);   // the frost
+        ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = Math.max(.5, r * .03); ctx.beginPath(); ctx.moveTo(cx - r * .9, cy + r * .5); ctx.lineTo(cx - r * .4, cy + r * .1); ctx.lineTo(cx - r * .55, cy - r * .3); ctx.moveTo(cx + r * .85, cy - r * .45); ctx.lineTo(cx + r * .4, cy - r * .1); ctx.lineTo(cx + r * .5, cy + r * .4); ctx.stroke();
+        if (hash(i, j, 520 + k) < .7) gemCrack(cx, cy, r, i, j, k, 0, 'rgba(255,50,170,.9)', 'rgba(255,60,180,1)', .7 * pu);
+        const fl = Math.max(0, Math.sin(gt * 1.7 + hq(2) * 6)); sparkle4(cx - r * .45, cy - r * .5, r * (.12 + .12 * fl), 'rgba(255,255,255,' + (.6 + .4 * fl).toFixed(2) + ')', 'rgba(255,170,220,1)');
+      }
+      if (I.ta) {   // Tairitsunia: a black gem with a blue carnation frozen in it, glowing blue cracks, and one small ember of light at its heart
+        const pu = .75 + .25 * Math.sin(gt * 1.6 + hq(0) * 6), dg = ctx.createLinearGradient(cx - r, cy - r, cx + r * .6, cy + r); dg.addColorStop(0, 'rgba(70,74,88,.5)'); dg.addColorStop(.5, 'rgba(10,14,40,.3)'); dg.addColorStop(1, 'rgba(2,3,16,.7)'); ctx.fillStyle = dg; ctx.fillRect(cx - r * 1.3, cy - r * 1.3, r * 2.6, r * 2.6);
+        const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * .6); bg.addColorStop(0, 'rgba(50,200,240,' + (.8 * pu).toFixed(2) + ')'); bg.addColorStop(1, 'rgba(20,120,180,0)'); ctx.fillStyle = bg; ctx.fillRect(cx - r * 1.3, cy - r * 1.3, r * 2.6, r * 2.6);
+        ctx.save(); ctx.shadowColor = 'rgba(60,210,250,1)'; ctx.shadowBlur = r * .45; carn(cx, cy + r * .04, r * .58, '#0b6c96', '#23afd7', '#bff2ff', 'rgba(170,235,255,.9)', gt * 1.1 + hq(1) * 6); ctx.restore();
+        for (let q = 0; q < 2; q++) if (q === 0 || hash(i, j, 530 + k) < .6) gemCrack(cx, cy, r, i, j, k, q + 1, 'rgba(40,190,235,1)', 'rgba(60,210,250,1)', .75 * pu);
+        const em = .6 + .4 * Math.sin(gt * 2.6 + hq(3) * 6); ctx.save(); ctx.shadowColor = 'rgba(255,240,200,1)'; ctx.shadowBlur = r * .5; ctx.fillStyle = 'rgba(255,248,226,' + em.toFixed(2) + ')'; ctx.beginPath(); ctx.arc(cx, cy + r * .04, r * .075, 0, 7); ctx.fill(); ctx.restore();
+      }
+      if (I.dj) {   // Danjinite: a heartbeat of red light, a bright crimson slash, and a small jade glint (her pendant)
+        const hb = Math.pow(.5 + .5 * Math.sin(gt * 3.2 + hq(0) * 6), 3), bl = ctx.createRadialGradient(cx, cy + r * .1, 0, cx, cy + r * .1, r * 1.1); bl.addColorStop(0, 'rgba(255,90,120,' + (.35 + .45 * hb).toFixed(2) + ')'); bl.addColorStop(1, 'rgba(255,30,70,0)'); ctx.fillStyle = bl; ctx.fillRect(cx - r * 1.3, cy - r * 1.3, r * 2.6, r * 2.6);
+        ctx.fillStyle = 'rgba(40,0,12,.32)'; ctx.beginPath(); ctx.moveTo(cx - r * 1.2, cy - r * .1); ctx.lineTo(cx, cy + r * .5); ctx.lineTo(cx, cy + r * 1.3); ctx.lineTo(cx - r * 1.2, cy + r * 1.3); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.beginPath(); ctx.moveTo(cx, cy - r * 1.3); ctx.lineTo(cx - r * 1.2, cy - r * .1); ctx.lineTo(cx, cy + r * .5); ctx.closePath(); ctx.fill();
+        ctx.save(); ctx.shadowColor = 'rgba(255,40,80,1)'; ctx.shadowBlur = r * .4; ctx.strokeStyle = 'rgba(255,225,232,.95)'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(.8, r * .07); ctx.beginPath(); ctx.moveTo(cx - r * .55, cy - r * .65); ctx.lineTo(cx + r * .5, cy + r * .6); ctx.stroke(); ctx.lineWidth = Math.max(.5, r * .03); ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.shadowColor = 'rgba(60,255,170,1)'; ctx.shadowBlur = r * .35; ctx.fillStyle = 'rgba(110,255,196,' + (.7 + .3 * Math.sin(gt * 2.2 + hq(2) * 6)).toFixed(2) + ')'; ctx.beginPath(); ctx.moveTo(cx + r * .16, cy - r * .6); ctx.lineTo(cx + r * .26, cy - r * .46); ctx.lineTo(cx + r * .16, cy - r * .32); ctx.lineTo(cx + r * .06, cy - r * .46); ctx.closePath(); ctx.fill(); ctx.restore();
       }
       if (I.st) {   // Stellarite: the inside of the crystal is deep space: dark blue, nebula, golden stars, and a comet that now and then streaks through
         const dg = ctx.createLinearGradient(cx, cy - r * 1.2, cx, cy + r * 1.2); dg.addColorStop(0, 'rgba(180,235,255,.3)'); dg.addColorStop(.2, 'rgba(10,30,110,0)'); dg.addColorStop(.45, 'rgba(2,6,50,.6)'); dg.addColorStop(1, 'rgba(0,1,14,.95)'); ctx.fillStyle = dg; ctx.fillRect(cx - r * 1.1, cy - r * 1.3, r * 2.8, r * 2.6);
@@ -2880,6 +2943,20 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
           ctx.save(); ctx.shadowColor = 'rgba(255,214,70,1)'; ctx.shadowBlur = r * .5; ctx.fillStyle = 'rgba(255,226,110,' + (.95 * al).toFixed(2) + ')'; ctx.beginPath(); ctx.moveTo(fx, fy - fr * 1.8); ctx.lineTo(fx + fr * .38, fy - fr * .38); ctx.lineTo(fx + fr * 1.8, fy); ctx.lineTo(fx + fr * .38, fy + fr * .38); ctx.lineTo(fx, fy + fr * 1.8); ctx.lineTo(fx - fr * .38, fy + fr * .38); ctx.lineTo(fx - fr * 1.8, fy); ctx.lineTo(fx - fr * .38, fy - fr * .38); ctx.closePath(); ctx.fill(); ctx.restore(); }
         const hx = cx - r * .62, hy = cy - r * 1.25, hr = r * (.2 + .04 * Math.sin(gt * 2.4 + hq(3) * 6)); ctx.save(); ctx.translate(hx, hy); ctx.rotate(-.3 + .1 * Math.sin(gt * 1.2)); ctx.shadowColor = 'rgba(90,170,255,.9)'; ctx.shadowBlur = r * .35; ctx.fillStyle = '#4aa0ff'; ctx.strokeStyle = '#ffe27a'; ctx.lineWidth = Math.max(.6, r * .04); ctx.beginPath();
         for (let n = 0; n < 10; n++) { const a = n * .62832 - 1.5708, rr = n % 2 ? hr * .45 : hr; if (n) ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+      if (I.hk) {   // Hikaria: a wide bright glow, drifting motes of light and a couple of glass shards circling
+        const hb = ctx.createRadialGradient(cx, cy, r * .4, cx, cy, r * 2.6); hb.addColorStop(0, 'rgba(255,245,250,.6)'); hb.addColorStop(.5, 'rgba(255,200,230,.2)'); hb.addColorStop(1, 'rgba(255,200,230,0)'); ctx.fillStyle = hb; ctx.fillRect(cx - r * 2.7, cy - r * 2.7, r * 5.4, r * 5.4);
+        for (let q = 0; q < 5; q++) { const u = (gt * .22 + hq(40 + q)) % 1, al = Math.sin(u * Math.PI), fx = cx + (hq(46 + q) - .5) * r * 2.6, fy = cy + r * 1.2 - u * r * 2.6; sparkle4(fx, fy, r * (.07 + .05 * (q % 2)), q % 2 ? 'rgba(255,255,255,' + al.toFixed(2) + ')' : 'rgba(255,170,215,' + al.toFixed(2) + ')', 'rgba(255,90,180,1)'); }
+        for (let q = 0; q < 2; q++) { const a = gt * .5 + q * 3.14 + hq(60) * 6; shardTri(cx + Math.cos(a) * r * 1.55, cy + Math.sin(a) * r * .7 - r * .1, r * .13, a * 2, 'rgba(255,255,255,.45)', 'rgba(255,255,255,.9)'); }
+      }
+      if (I.ta) {   // Tairitsunia: a faint blue aura, dark shards of glass circling, blue sparks
+        const hb = ctx.createRadialGradient(cx, cy, r * .5, cx, cy, r * 1.5); hb.addColorStop(0, 'rgba(40,200,240,.5)'); hb.addColorStop(1, 'rgba(25,150,210,0)'); ctx.fillStyle = hb; ctx.fillRect(cx - r * 2.4, cy - r * 2.4, r * 4.8, r * 4.8);
+        for (let q = 0; q < 3; q++) { const a = -gt * .45 + q * 2.09 + hq(61) * 6; shardTri(cx + Math.cos(a) * r * 1.5, cy + Math.sin(a) * r * .75, r * .14, a * 1.6, 'rgba(6,10,40,.8)', 'rgba(60,200,240,1)'); }
+        for (let q = 0; q < 4; q++) { const u = (gt * .25 + hq(40 + q)) % 1, al = Math.sin(u * Math.PI), a = hq(46 + q) * 6.28; sparkle4(cx + Math.cos(a) * r * (1.1 + u * .8), cy + Math.sin(a) * r * (1.1 + u * .8) - u * r * .3, r * .06, 'rgba(150,230,255,' + al.toFixed(2) + ')', 'rgba(40,190,240,1)'); }
+      }
+      if (I.dj) {   // Danjinite: an alluring red aura that beats like a pulse, with red sparkles rising
+        const hb = Math.pow(.5 + .5 * Math.sin(gt * 3.2 + hq(0) * 6), 3), ag = ctx.createRadialGradient(cx, cy, r * .4, cx, cy, r * (2.2 + .4 * hb)); ag.addColorStop(0, 'rgba(255,40,80,' + (.42 + .2 * hb).toFixed(2) + ')'); ag.addColorStop(.5, 'rgba(255,40,80,.16)'); ag.addColorStop(1, 'rgba(255,40,80,0)'); ctx.fillStyle = ag; ctx.fillRect(cx - r * 2.8, cy - r * 2.8, r * 5.6, r * 5.6);
+        for (let q = 0; q < 6; q++) { const u = (gt * .24 + hq(40 + q)) % 1, al = Math.sin(u * Math.PI), fx = cx + (hq(46 + q) - .5) * r * 2.2, fy = cy + r * 1.1 - u * r * 2.4; sparkle4(fx, fy, r * (.06 + .05 * (q % 3) * .5), q % 3 ? 'rgba(255,70,100,' + al.toFixed(2) + ')' : 'rgba(255,200,210,' + al.toFixed(2) + ')', 'rgba(255,30,70,1)'); }
       }
       if (I.hl) {   // Shoreonia: a pale halo ring slowly circles the gem, with a star riding it
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(-.45); ctx.strokeStyle = 'rgba(205,232,255,.75)'; ctx.lineWidth = Math.max(.7, r * .06); ctx.beginPath(); ctx.ellipse(0, 0, r * 1.5, r * .42, 0, 0, 7); ctx.stroke();
@@ -2979,7 +3056,7 @@ function paintTile(t, i, j, sx, sy, sz, fine, part) {
   ctx.fillStyle = tier ? STONE_COLS[tier] : I.c; ctx.fillRect(sx, sy, sz, sz);
   if (!fine) { if (I.o) { ctx.fillStyle = I.far || I.o; ctx.fillRect(sx, sy, sz, sz); } else if (I.chest) { ctx.fillStyle = I.cc; ctx.fillRect(sx + sz * .15, sy + sz * .25, sz * .7, sz * .55); } return; }
   if (I.blk) { const bgd = ctx.createLinearGradient(sx, sy, sx + sz, sy + sz); bgd.addColorStop(0, I.blk[0]); bgd.addColorStop(1, I.blk[1]); ctx.fillStyle = bgd; ctx.fillRect(sx, sy, sz, sz); }   // the whole block is coloured
-  const clipB = I.bx === 'hauyne' || I.bx === 'rcrack' || I.bx === 'ammo' || I.bx === 'flame' || I.bx === 'wave' || I.bx === 'spang' || I.bx === 'dpearl' || I.bx === 'lily' || I.bx === 'stellar'; if (clipB) { ctx.save(); ctx.beginPath(); ctx.rect(sx, sy, sz, sz); ctx.clip(); }   // cracks and their glow stay inside the block
+  const clipB = I.bx === 'hauyne' || I.bx === 'rcrack' || I.bx === 'ammo' || I.bx === 'flame' || I.bx === 'wave' || I.bx === 'spang' || I.bx === 'dpearl' || I.bx === 'lily' || I.bx === 'stellar' || I.bx === 'hk' || I.bx === 'ta' || I.bx === 'dj'; if (clipB) { ctx.save(); ctx.beginPath(); ctx.rect(sx, sy, sz, sz); ctx.clip(); }   // cracks and their glow stay inside the block
   if (I.bx === 'streak') {   // a couple of white streaks across the whole block
     ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineCap = 'round';
     for (let k = 0; k < 3; k++) { ctx.lineWidth = Math.max(1, sz * (.035 + .02 * hash(i, j, 85 + k))); ctx.beginPath(); const y0 = (.1 + .8 * hash(i, j, 80 + k)) * sz, y1 = (.1 + .8 * hash(i, j, 83 + k)) * sz; ctx.moveTo(sx + sz * .05, sy + y0); ctx.quadraticCurveTo(sx + sz * (.35 + .3 * hash(i, j, 88 + k)), sy + (y0 + y1) / 2 + (hash(i, j, 91 + k) - .5) * sz * .5, sx + sz * .95, sy + y1); ctx.stroke(); }
@@ -3065,6 +3142,30 @@ function paintTile(t, i, j, sx, sy, sz, fine, part) {
     if (cu < .26) { const t = cu / .26, hx = sx + sz * (-.1 + 1.2 * t), hy = sy + sz * (.05 + .35 * hash(i, j, 371) + .8 * t), tx = hx - sz * .5, ty = hy - sz * .38, al = Math.sin(t * Math.PI), tg = ctx.createLinearGradient(hx, hy, tx, ty); tg.addColorStop(0, 'rgba(255,240,170,' + al.toFixed(2) + ')'); tg.addColorStop(.5, 'rgba(130,200,255,' + (.55 * al).toFixed(2) + ')'); tg.addColorStop(1, 'rgba(90,140,255,0)'); ctx.lineCap = 'round'; ctx.strokeStyle = tg; ctx.lineWidth = sz * .05; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke(); ctx.fillStyle = 'rgba(255,252,225,' + al.toFixed(2) + ')'; ctx.beginPath(); ctx.arc(hx, hy, sz * .035, 0, 7); ctx.fill(); }
     const eg = ctx.createRadialGradient(sx + sz / 2, sy + sz / 2, sz * .4, sx + sz / 2, sy + sz / 2, sz * .78); eg.addColorStop(0, 'rgba(20,140,255,0)'); eg.addColorStop(.6, 'rgba(20,140,255,.14)'); eg.addColorStop(1, 'rgba(20,160,255,.75)'); ctx.fillStyle = eg; ctx.fillRect(sx, sy, sz, sz);
     ctx.strokeStyle = 'rgba(30,170,255,.85)'; ctx.lineWidth = Math.max(1, sz * .045); ctx.strokeRect(sx + sz * .03, sy + sz * .03, sz * .94, sz * .94);
+  } else if (I.bx === 'hk') {   // Hikaria: the brightest block of all: white fading to pink, blazing in the middle, with glowing magenta cracks and drifting sparkles
+    const pu = .8 + .2 * Math.sin(gt * 1.8 + hash(i, j, 600) * 6), b1 = ctx.createRadialGradient(sx + sz * .45, sy + sz * .4, 0, sx + sz * .45, sy + sz * .4, sz * .85); b1.addColorStop(0, 'rgba(255,255,255,' + pu.toFixed(2) + ')'); b1.addColorStop(.7, 'rgba(255,248,252,.7)'); b1.addColorStop(1, 'rgba(255,170,215,0)'); ctx.fillStyle = b1; ctx.fillRect(sx, sy, sz, sz);
+    const b2 = ctx.createRadialGradient(sx + sz * .95, sy + sz * .95, 0, sx + sz * .95, sy + sz * .95, sz * .7); b2.addColorStop(0, 'rgba(255,130,195,.3)'); b2.addColorStop(1, 'rgba(255,120,190,0)'); ctx.fillStyle = b2; ctx.fillRect(sx, sy, sz, sz);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (let k = 0; k < (hash(i, j, 601) < .4 ? 3 : 2); k++) { const P = blkCrack(sx, sz, sy, i, j, k + 2), cp = .75 + .25 * Math.sin(gt * 1.9 + k * 2 + hash(i, j, 602) * 6);
+      ctx.strokeStyle = 'rgba(255,40,170,' + (.18 * cp).toFixed(2) + ')'; ctx.lineWidth = sz * .26; crackStroke(P); ctx.strokeStyle = 'rgba(255,60,180,' + (.4 * cp).toFixed(2) + ')'; ctx.lineWidth = sz * .1; crackStroke(P); ctx.strokeStyle = 'rgba(230,20,150,' + cp.toFixed(2) + ')'; ctx.lineWidth = Math.max(1, sz * .05); crackStroke(P); ctx.strokeStyle = 'rgba(255,225,245,' + cp.toFixed(2) + ')'; ctx.lineWidth = Math.max(.5, sz * .015); crackStroke(P); }
+    for (let k = 0; k < 5; k++) { const tw = Math.max(0, Math.sin(gt * 2.4 + k * 1.9 + hash(i, j, 610 + k) * 6)); sparkle4(sx + sz * (.1 + .8 * hash(i, j, 620 + k)), sy + sz * (.1 + .8 * hash(i, j, 630 + k)), sz * (.025 + .03 * tw), 'rgba(255,255,255,' + (.5 + .5 * tw).toFixed(2) + ')', 'rgba(255,110,190,1)'); }
+    const eg = ctx.createRadialGradient(sx + sz / 2, sy + sz / 2, sz * .35, sx + sz / 2, sy + sz / 2, sz * .75); eg.addColorStop(0, 'rgba(255,255,255,0)'); eg.addColorStop(1, 'rgba(255,150,205,.4)'); ctx.fillStyle = eg; ctx.fillRect(sx, sy, sz, sz);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,220,240,' + (.1 + .06 * Math.sin(gt * 1.4 + hash(i, j, 603) * 6)).toFixed(3) + ')'; ctx.fillRect(sx, sy, sz, sz); ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = Math.max(1, sz * .04); ctx.strokeRect(sx + sz * .03, sy + sz * .03, sz * .94, sz * .94);
+  } else if (I.bx === 'ta') {   // Tairitsunia: dark obsidian, chipped like glass, with glowing blue cracks and a royal-blue fresnel edge
+    ctx.fillStyle = 'rgba(70,80,120,.13)'; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + sz * (.45 + .3 * hash(i, j, 640)), sy); ctx.lineTo(sx, sy + sz * (.5 + .3 * hash(i, j, 641))); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,10,.3)'; ctx.beginPath(); ctx.moveTo(sx + sz, sy + sz); ctx.lineTo(sx + sz * (.4 + .3 * hash(i, j, 642)), sy + sz); ctx.lineTo(sx + sz, sy + sz * (.4 + .3 * hash(i, j, 643))); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(110,130,200,.18)'; ctx.lineWidth = Math.max(.6, sz * .012); ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(sx + sz * hash(i, j, 644 + k), sy); ctx.lineTo(sx + sz * hash(i, j, 650 + k), sy + sz); } ctx.stroke();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (let k = 0; k < (hash(i, j, 660) < .45 ? 3 : 2); k++) { const P = blkCrack(sx, sz, sy, i, j, k + 6), cp = .75 + .25 * Math.sin(gt * 1.7 + k * 2.2 + hash(i, j, 661) * 6);
+      ctx.strokeStyle = 'rgba(30,180,235,' + (.3 * cp).toFixed(2) + ')'; ctx.lineWidth = sz * .15; crackStroke(P); ctx.strokeStyle = 'rgba(40,185,240,' + (.55 * cp).toFixed(2) + ')'; ctx.lineWidth = sz * .07; crackStroke(P); ctx.strokeStyle = 'rgba(60,210,250,' + cp.toFixed(2) + ')'; ctx.lineWidth = Math.max(1, sz * .05); crackStroke(P); ctx.strokeStyle = 'rgba(225,250,255,' + cp.toFixed(2) + ')'; ctx.lineWidth = Math.max(.5, sz * .016); crackStroke(P); }
+    const eg = ctx.createRadialGradient(sx + sz / 2, sy + sz / 2, sz * .55, sx + sz / 2, sy + sz / 2, sz * .76); eg.addColorStop(0, 'rgba(35,175,215,0)'); eg.addColorStop(.5, 'rgba(35,175,215,.18)'); eg.addColorStop(1, 'rgba(60,215,250,1)'); ctx.fillStyle = eg; ctx.fillRect(sx, sy, sz, sz);
+    ctx.strokeStyle = 'rgba(60,200,240,1)'; ctx.lineWidth = Math.max(1, sz * .045); ctx.strokeRect(sx + sz * .03, sy + sz * .03, sz * .94, sz * .94);
+  } else if (I.bx === 'dj') {   // Danjinite: a deeper rose-red block, a heartbeat glow in the middle, crimson cracks and red sparkles
+    const hb = Math.pow(.5 + .5 * Math.sin(gt * 3.2 + hash(i, j, 670) * 6), 3), b1 = ctx.createRadialGradient(sx + sz * .4, sy + sz * .35, 0, sx + sz * .4, sy + sz * .35, sz * .8); b1.addColorStop(0, 'rgba(255,100,130,' + (.26 + .1 * hb).toFixed(2) + ')'); b1.addColorStop(1, 'rgba(255,60,100,0)'); ctx.fillStyle = b1; ctx.fillRect(sx, sy, sz, sz);
+    ctx.fillStyle = 'rgba(40,0,10,.22)'; ctx.beginPath(); ctx.moveTo(sx + sz, sy + sz); ctx.lineTo(sx, sy + sz); ctx.lineTo(sx + sz, sy + sz * .45); ctx.closePath(); ctx.fill();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (let k = 0; k < 2; k++) { const P = blkCrack(sx, sz, sy, i, j, k + 8), cp = .75 + .25 * Math.sin(gt * 1.8 + k * 2 + hash(i, j, 671) * 6);
+      ctx.strokeStyle = 'rgba(255,30,70,' + (.2 * cp).toFixed(2) + ')'; ctx.lineWidth = sz * .22; crackStroke(P); ctx.strokeStyle = 'rgba(255,50,90,' + (.45 * cp).toFixed(2) + ')'; ctx.lineWidth = sz * .08; crackStroke(P); ctx.strokeStyle = 'rgba(255,110,135,' + cp.toFixed(2) + ')'; ctx.lineWidth = Math.max(1, sz * .035); crackStroke(P); ctx.strokeStyle = 'rgba(255,235,240,' + cp.toFixed(2) + ')'; ctx.lineWidth = Math.max(.5, sz * .012); crackStroke(P); }
+    for (let k = 0; k < 4; k++) { const tw = Math.max(0, Math.sin(gt * 2.2 + k * 2.1 + hash(i, j, 680 + k) * 6)); sparkle4(sx + sz * (.1 + .8 * hash(i, j, 690 + k)), sy + sz * (.1 + .8 * hash(i, j, 700 + k)), sz * (.02 + .025 * tw), 'rgba(255,120,140,' + (.4 + .6 * tw).toFixed(2) + ')', 'rgba(255,30,70,1)'); }
+    const eg = ctx.createRadialGradient(sx + sz / 2, sy + sz / 2, sz * .38, sx + sz / 2, sy + sz / 2, sz * .78); eg.addColorStop(0, 'rgba(255,40,80,0)'); eg.addColorStop(1, 'rgba(255,40,80,.4)'); ctx.fillStyle = eg; ctx.fillRect(sx, sy, sz, sz);
   } else if (I.bx === 'ammo') {   // dirt brown rock with rainbow-lit cracks that spill light, and a black fresnel edge
     ctx.fillStyle = 'rgba(60,35,20,.35)'; for (let k = 0; k < 7; k++) ctx.fillRect(sx + hash(i, j, 160 + k) * sz * .9, sy + hash(i, j, 170 + k) * sz * .9, sz * .08, sz * .06);
     ctx.fillStyle = 'rgba(190,150,105,.25)'; for (let k = 0; k < 5; k++) ctx.fillRect(sx + hash(i, j, 180 + k) * sz * .9, sy + hash(i, j, 190 + k) * sz * .9, sz * .07, sz * .05);
@@ -3480,7 +3581,7 @@ function draw(time) {
 }
 
 /* ---------- the Factory: build a marble run, turn the energy into Gem Power ---------- */
-const GW = 10, GH = 15, BAR = .14, SIMDT = 1 / 240, RUN_BASE = 10;
+const GW = 10, GH = 15, BAR = .14, SIMDT = 1 / 240, RUN_BASE = 15;
 const COST_RUN = [100, 130, 170, 220, 290, 380, 500, 650, 850, 1100].map(k => k * 1000);   // Gem Power for each extra second of trial run, up to +10 s
 let runX = 0;                                                  // extra trial seconds bought (0-10)
 const runSec = () => RUN_BASE + runX;
@@ -3490,38 +3591,38 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   cramp: { n: 'Curvy Ramp', short: 'Curvy Ramp', d: 'A ramp with a rounded, bowl-shaped slope: marbles drop steeply, then curve smoothly out to the side.', usd: 78000, gp: 5200 },
   cramf: { n: 'Platform-Compatible Curvy Ramp', short: 'Plat. Curvy', d: 'A Curvy Ramp whose low end is flush with a Platform. Rotate once to flip it left or right.', usd: 96000, gp: 6400 },
   plat:  { n: 'Platform', d: 'A flat plank: use it as a floor, a ceiling or a wall.',                                usd: 15000,  gp: 1500 },
-  spr:   { n: 'Springer', d: 'A plank on a spring. Hit its top face and a marble bounces off and gains +1 energy, once per marble. Any other hit is a plain plank.', usd: 480000, gp: 32000, ore: [6, 6] },
-  upg:   { n: 'Upgrader', d: 'A tunnel. Each marble that passes through gets ×1.05 energy, once per marble.',      usd: 120000, gp: 8000, ore: [7, 5] },
-  bst:   { n: 'Booster', d: 'A conveyor tunnel. The first Booster a marble rolls through gives it ×1.08 energy and nudges it the way the arrow points. A marble can only be boosted by one Booster.', usd: 192000, gp: 12800, ore: [7, 7] },
-  elz:   { n: 'Energizing Lazer', short: 'Energizing', d: 'A 1×1 emitter that fires a beam through the 3 squares in front of it. The beam can pass through other pieces. A marble crossing a beam for the first time gains +2 energy. A marble can be energized by up to 5 different Energizing Lazers.', usd: 2700000, gp: 180000, ore: [15, 4] },
+  spr:   { n: 'Springer', d: 'A plank on a spring. Hit its top face and a marble bounces off and gains +2 energy, once per marble. Any other hit is a plain plank.', usd: 480000, gp: 32000, ore: [6, 6] },
+  upg:   { n: 'Upgrader', d: 'A tunnel. Each marble that passes through gets ×1.05 energy, once per marble.',      usd: 120000, gp: 8000, ore: [5, 5] },
+  bst:   { n: 'Booster', d: 'A conveyor tunnel. Each Booster a marble rolls through gives it ×1.08 energy and nudges it the way the arrow points. A marble can be boosted by up to 3 different Boosters.', usd: 192000, gp: 12800, ore: [7, 7] },
+  elz:   { n: 'Energizing Lazer', short: 'Energizing', d: 'A 1×1 emitter that fires a beam through the 3 squares in front of it. The beam can pass through other pieces. A marble crossing a beam for the first time gains +3 energy. A marble can be energized by up to 5 different Energizing Lazers.', usd: 1900000, gp: 125000, ore: [15, 4] },
   rlz:   { n: 'Refining Lazer', short: 'Refining', d: 'Like the Energizing Lazer, but its beam multiplies a marble\'s energy by ×1.05 the first time the marble crosses it. A marble can be refined by up to 5 different Refining Lazers.', usd: 5400000, gp: 360000, ore: [16, 4] },
   big:   { n: 'THE BIG-RADER', short: 'BIG-RADER', d: 'A huge 3×3 factory machine with a straight 3-long tunnel through its middle row, like three Upgraders in a row. Each marble gets ×1.5 energy from a given BIG-RADER once (it flows through any further times). A marble can use any number of different BIG-RADERs.', usd: 7200000, gp: 480000, ore: [18, 5], ore2: [17, 5] },
-  spin:  { n: 'Spinner-M', short: 'Spinner-M', d: 'A 2×2 plus-shaped blade that spins slowly (0.8 turns a second) inside a faint green circle, batting marbles around. The first time a marble enters its circle it gains +4 energy, once per marble per Spinner-M.', usd: 3600000, gp: 240000, ore: [20, 4] },
+  spin:  { n: 'Spinner-M', short: 'Spinner-M', d: 'A 2×2 plus-shaped blade that spins slowly (0.8 turns a second) inside a faint green circle, batting marbles around. The first time a marble enters its circle it gains +15 energy, once per marble per Spinner-M.', usd: 3600000, gp: 240000, ore: [20, 4] },
   cup:   { n: 'C-Upgrader', d: 'A 2×2 curved C tunnel. A marble that rolls round the bend and out the other arm gets ×1.3 energy, once per marble. Works whichever way it faces.', usd: 780000, gp: 52000, ore: [8, 5] },
-  flt:   { n: 'Floater',  d: 'Touch its small centre square and a marble floats upward for 3 s and gains +2 energy. One float per marble per Floater; touching another Floater tops the timer back up.', usd: 1680000, gp: 112000, ore: [12, 4] },
-  ifl:   { n: 'Inverse Floater', short: 'Inv. Floater', d: 'The Floater\'s opposite. A floating marble that touches its centre square lands at once, with its float timer set to 0, and gains +2 energy, once per marble. It does nothing to a marble that is not floating.', usd: 1020000, gp: 68000, ore: [10, 3] },
-  ffl:   { n: 'Free-Floater', short: 'Free-Floater', d: 'A soft pink bubble of anti-gravity filling its whole square. The moment a marble rolls into the square, gravity flips for 3 s and the marble gains +3 energy. A Free-Floater only works once per marble, and only on a marble that is back under normal gravity.', usd: 4800000, gp: 300000, ore: [21, 3] },
+  flt:   { n: 'Floater',  d: 'Touch its small centre square and a marble floats upward for 3 s and gains +5 energy. One float per marble per Floater; touching another Floater tops the timer back up.', usd: 1680000, gp: 112000, ore: [12, 4] },
+  ifl:   { n: 'Inverse Floater', short: 'Inv. Floater', d: 'The Floater\'s opposite. A floating marble that touches its centre square lands at once, with its float timer set to 0, and gains +5 energy, once per marble. It does nothing to a marble that is not floating.', usd: 1020000, gp: 68000, ore: [10, 3] },
+  ffl:   { n: 'Free-Floater', short: 'Free-Floater', d: 'A soft pink bubble of anti-gravity filling its whole square. The moment a marble rolls into the square, gravity flips for 3 s and the marble gains +10 energy. A Free-Floater only works once per marble, a marble can use up to 3 different Free-Floaters, and only on a marble that is back under normal gravity.', usd: 4800000, gp: 300000, ore: [21, 3] },
   sgn:   { n: 'Shotgun Upgrader', short: 'Shotgun', d: 'A 2×1 bowl and barrel. A marble drops in the open top, swings round the curve and is fired out of the barrel at huge speed, gaining ×1.15 energy. A marble can be shot by at most 3 different Shotgun Upgraders, and passes through the same one without a second shot. Rotate it to spin the whole piece, and again to aim the barrel the other way.', usd: 6000000, gp: 360000, ore: [25, 3] },
   mbl:   { n: 'Mar-Blender', short: 'Mar-Blender', d: 'A 3×3 blender. Marbles drop in the top, a one-armed spinner (one turn every 2 seconds) whirls them round the bowl and they are flung out of the chute at the bottom. A marble that goes through gets ×1.6 energy, once per Mar-Blender, and at most 2 different Mar-Blenders can upgrade a marble.', usd: 12000000, gp: 720000, ore: [26, 4], ore2: [27, 3] },
   azf:   { n: 'Azurifier', short: 'Azurifier', d: 'A solid 2×2 block of azurite machinery with a single Upgrader-sized tunnel running through its middle, half a square off the grid, so you will have to feed it creatively. When a marble reaches the glowing core in the middle it is Azurified: ×2 energy, a blue flash and a glowing blue aura for the rest of its run. A marble can only be Azurified once; further Azurifiers just let it pass.', usd: 18000000, gp: 1080000, ore: [29, 3] },
-  dcb:   { n: 'Decibowl', short: 'Decibowl', d: 'A 3×2 bowl of Achroite white and Chrysoberyl lime with a hole in its bottom middle, and a little speaker orb blocking the top middle so marbles have to roll round the bowl first. A marble that drops in from the top and falls out through the hole gains +35 energy, once per marble per Decibowl. It only turns upright or upside down.', usd: 24000000, gp: 1440000, ore: [31, 3], ore2: [32, 3] },
+  dcb:   { n: 'Decibowl', short: 'Decibowl', d: 'A 3×2 bowl of Achroite white and Chrysoberyl lime with a hole in its bottom middle, and a little speaker orb blocking the top middle so marbles have to roll round the bowl first. A marble that drops in from the top and falls out through the hole gains +45 energy, once per marble per Decibowl. It only turns upright or upside down.', usd: 24000000, gp: 1440000, ore: [31, 3], ore2: [32, 3] },
   chb:   { n: 'Chromobowl', short: 'Chromobowl', d: 'A 3×2 bowl of glitching green circuitry, laid out like the Decibowl: a hole in its bottom middle and a core blocking the top middle. A marble that drops in from the top is corrupted: it glitches, and its energy readout turns to garbage until it comes out of the hole. Out of the hole it gets a random multiplier: ×0 (15%), ×1.5 (10%), ×2 (20%), ×3 (40%), ×4 (10%) or ×6 (5%). Once per marble per Chromobowl, and a marble can only pass through 3 of them. It only turns upright or upside down.', usd: 66000000, gp: 3960000, ore: [41, 3] },
   chr:   { n: 'Chronostasis', short: 'Chronostasis', d: 'A 3×3 clockwork tunnel that curves from the top left square down to the bottom right, with an upgrader pad halfway round. A big clock on the piece makes one full turn every second: a marble that touches the pad is multiplied by the hour the hand is pointing at, divided by 2 (11 o\'clock = ×5.5, 12 o\'clock = ×6). Once per marble per Chronostasis, and a marble can only use one Chronostasis.', usd: 78000000, gp: 4680000, ore: [42, 3], ore2: [43, 3] },
   gmb:   { n: "Gambler's Fallacy", short: "Gambler's", d: 'A 3×3 roulette casino: marbles drop in the top, tumble round a roulette wheel with a four-armed golden spinner in the middle (a quarter turn every second or so) and fall out of the bottom. A marble that comes out gains a lucky-dip amount of energy: every whole number from -50 to +150 is equally likely (it can\'t go below 0). The same run always plays out the same way. Once per marble per Gambler\'s Fallacy, and a marble can pass at most 2 of them.', usd: 60000000, gp: 3600000, ore: [44, 2], ore2: [39, 3] },
   zen:   { n: 'The Zenith', short: 'The Zenith', d: 'A 2×2 piece with a 1½×1½ rainbow-and-black Ammolite lazer in the middle that fires a 1-wide beam 4 squares ahead. A marble crossing the beam for the first time is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, rising towards ×4 the more you buy (shown on the lazer). Once per marble per Zenith, and a marble can use only one Zenith. Each extra Zenith costs more money and Gem Power than the last, and from the third on more Ammolite too (1, 1, 2, 2, 3, 4...).', usd: 100000000, gp: 6000000, ore: [45, 1] },
-  cnd:   { n: 'Cinderizer', short: 'Cinderizer', d: 'A 3×1 phoenix-fire furnace: a vertical Upgrader shaft with a wing of lacquer and flame either side (a weiqi board on each side). A marble that falls through the shaft is Enflamed: +100 energy at once and +2 more for every 0.1 s it burns. Run it through a Stasis within 3 s to put the fire out, or it burns up and is lost. Once per marble per Cinderizer, a marble can only be lit by 2 of them, and only when it is not already burning.', usd: 130000000, gp: 7800000, ore: [46, 2] },
+  cnd:   { n: 'Cinderizer', short: 'Cinderizer', d: 'A 3×1 phoenix-fire furnace: a vertical Upgrader shaft with a wing of lacquer and flame either side (a weiqi board on each side). A marble that falls through the shaft is Enflamed: +150 energy at once and +2 more for every 0.1 s it burns. Run it through a Stasis within 3 s to put the fire out, or it burns up and is lost. Once per marble per Cinderizer, a marble can only be lit by 2 of them, and only when it is not already burning.', usd: 130000000, gp: 7800000, ore: [46, 2] },
   ast:   { n: 'Astral Module', short: 'Astral Module', d: 'A 2×2 starlit corner: a tunnel Upgrader-wide at both ends (so it sits flush with an Upgrader, a Platform or a Booster) curving from the top of its top left square round to the right of its bottom right square (flip it as well as turning it: 8 orientations). It gives a marble a slight speed boost. A marble that crosses the star-gate halfway round gains one Stellar stack: the next upgrade it gets from any piece is doubled (tripled with 2 stacks, and so on), whether it adds energy or multiplies it. Once per marble per Astral Module, but any number of different ones can stack.', usd: 160000000, gp: 9600000, ore: [47, 2] },
   alz:   { n: 'Aleph-Z', short: 'Aleph-Z', d: 'A 4×4 black hole: nothing else fits inside its circle. Marbles that enter the circle are pulled towards the singularity in the middle, harder the closer they get. A marble that leaves the circle gains +1 energy for barely entering, rising exponentially to +100 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-Z, and at most 3 Aleph-Zs can pay a marble.', usd: 36000000, gp: 2160000, ore: [33, 4] },
   dev:   { n: 'Deviation', short: 'Deviation', d: 'A 3×3 pair of red-and-black set squares with a tunnel running purely diagonally from the top left corner to the bottom right (turn it to run top right to bottom left). The slanted mouth is hard to line a marble up with. A crimson Thread of Severed Fate is pinned across the middle of the tunnel: a marble that cuts it is sliced for +333 energy. Once per marble per Deviation, and a marble can use only one Deviation.', usd: 190000000, gp: 11400000, ore: [48, 2] },
   al0:   { n: 'Aleph-0', short: 'Aleph-0', d: 'A 4×4 white hole: an Aleph-Z in the colours of Denia. Marbles inside its circle are pulled towards the singularity twice as hard as by an Aleph-Z. A marble that leaves the circle gains 5 times what an Aleph-Z would pay: +5 energy for barely entering, rising exponentially to +500 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-0. Aleph-Z, Aleph-0 and Aleph-1 together can pay a marble at most 3 times. Place an Aleph-0 over an Aleph-Z (or an Aleph-Z over an Aleph-0) to merge them into an Aleph-1.', usd: 260000000, gp: 15600000, ore: [49, 3] },
   pdl:   { n: 'Parfum de Lily', short: 'Parfum de Lily', d: 'A 1×1 round perfume bottle with a small white lily and bow, in honour of Lily the perfumer, whose scents weave short, gentle dreams. It has no body, so it sits on top of any other piece (or on an empty square), and it never rotates: instead it cycles through four fragrances. Indulgent (lavender): marbles in its circular 3×3 range are drawn towards it, about as hard as an Aleph-0 pulls. Repulsive (cyan): pushes them away just as hard. Cleansing (pearl): strips Enflamed, Frozen and Anguished, but never Stellar or Perfumed. Sacrifice (rose): no range; the first marble to touch the bottle is Perfumed, and the bottle is spent for that run. A marble gets each bottle\'s range effect only once. No more than five.', usd:330000000, gp:19800000, ore:[50,3] },
-  rsp:   { n: 'Richter Springer', short: 'Richter Spr.', d: 'A flashy orange Springer that hits three times as hard. Hit its top face and a marble is hurled off at 3× the bounce and gains +3 energy, once per marble per Richter Springer. If the same marble hits it again it just gives a normal Springer bounce and +0 energy. A marble can use any number of different Richter Springers.', usd: 9600000, gp: 640000, ore: [36, 2] },
+  rsp:   { n: 'Richter Springer', short: 'Richter Spr.', d: 'A flashy orange Springer that hits three times as hard. Hit its top face and a marble is hurled off at 3× the bounce and gains +10 energy, once per marble per Richter Springer. If the same marble hits it again it just gives a normal Springer bounce and +0 energy. A marble can use any number of different Richter Springers.', usd: 9600000, gp: 640000, ore: [36, 2] },
   pso:   { n: 'Portal-SO', short: 'Portal-SO', d: 'A deep blue arch with a swirling portal inside. A marble that rolls into one Portal-SO comes out of the other, keeping its speed, turned to leave through the other portal\'s mouth, like the Portal games. It gives no upgrade. Marbles can use it as often as they like. Only 2 Portal-SOs can be bought and placed.', usd: 14400000, gp: 960000, ore: [37, 3] },
   psp:   { n: 'Portal-SP', short: 'Portal-SP', d: 'Exactly a Portal-SO, but orange: a second pair of portals for a run (the two Portal-SPs link to each other, not to the blue ones). It gives no upgrade. Only 2 Portal-SPs can be bought and placed.', usd: 18000000, gp: 1200000, ore: [38, 3] },
   hvg:   { n: "Heaven's Gate", short: "Heaven's Gate", d: 'A 3×3 cloud shrine with a plus-shaped tunnel and a spinning red rose in the middle. A marble that drops in through the top arm and touches the rose gains ×2.8 energy and is shot out of the left, the bottom or the right, chosen only by the moment it touches the rose (the three arrows light up in turn). Once per marble per Heaven\'s Gate, and a marble can pass up to 2 of them.', usd: 28000000, gp: 1680000, ore: [34, 3], ore2: [35, 3] },
   sta:   { n: 'Stasis', short: 'Stasis', d: 'A frosty 2×2 block with a wide tunnel (1½ squares across) and an ice-crystal core. A marble that reaches the core gets ×2.1 energy once per Stasis, and is Frozen for 3 s: everything it does (falling, rolling, its speed) runs at half speed. Crossing any Lazer beam melts the ice at once. A marble can use any number of Stasis pieces.', usd: 42000000, gp: 2520000, ore: [39, 3] },
   dvg:   { n: "Devil's Gate", short: "Devil's Gate", d: 'A blood-red 3×3 gate with a 1-wide tunnel through the middle. Iron spikes slam shut on a marble in 0.5 s, holding it dead still, then let go. It gets ×2.666 energy but is Anguished for 3 s: during that time anything that would multiply its energy (even a second Devil\'s Gate) wipes it to 0, and so does reaching the Processor. Energy it gains by adding is fine. Once per marble per Devil\'s Gate, and a marble can pass at most 2.', usd: 54000000, gp: 3240000, ore: [40, 3] },
-  cmb:   { n: 'Cambolizer', short: 'Cambolizer', d: 'A hollow pale-blue ring. The first marble to roll into it is caught and held perfectly still for 1 s, gaining +4 energy five times (+20 in all), then released with no speed. While it holds a marble, other marbles pass straight through. Any number of uses, but never the same marble twice.', usd: 15000000, gp: 900000, ore: [28, 3] }
+  cmb:   { n: 'Cambolizer', short: 'Cambolizer', d: 'A hollow pale-blue ring. The first marble to roll into it is caught and held perfectly still for 1 s, gaining +5 energy five times (+25 in all), then released with no speed. While it holds a marble, other marbles pass straight through. Any number of uses, but never the same marble twice.', usd: 15000000, gp: 900000, ore: [28, 3] }
 };
 for (const t in PIECES) { const P = PIECES[t]; P.ol = [P.ore, P.ore2].filter(Boolean); }   // the ores a piece costs
 const ZEN_G = 1.7, zenMul = n => 4 - 4 / (Math.max(1, n) + 1);   // The Zenith: each one you own makes the next cost 1.7x as much; the multiplier is 4 - 4/(x+1)
@@ -3537,7 +3638,7 @@ const PMAX = { pso: 2, psp: 2, pdl: 5 };   // portals come in pairs: no more tha
 const PCOL = { pdl: ['#e6d8ff', '#6a3fc0'], dev: ['#ff3b52', '#14030a'], al0: ['#ffd9ee', '#7fc8ff'], al1: ['#1a1030', '#c8a0ff'], cnd: ['#ffb066', '#c4431a'], ast: ['#2a7fd8', '#0b2b78'], gmb: ['#c4132e', '#f0c040'], zen: ['#1a1030', '#ff7ac8'], chr: ['#fff0a8', '#1c3a8a'], chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#f4a0a0', '#d97979'], out: ['#ffc2e1', '#e58bbd'] };
 const PNAME = { in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', chr: 'Chronostasis', gmb: "Gambler's Fallacy", zen: 'The Zenith', cnd: 'Cinderizer', ast: 'Astral Module', dev: 'Deviation', al0: 'Aleph-0', al1: 'Aleph-1', alz: 'Aleph-Z', pdl: 'Parfum de Lily', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP' };
 // how many of each ore it costs to switch a rate on (rarer ore = fewer, but worth far more)
-const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2, 41: 2, 42: 2, 43: 2, 44: 2, 45: 2, 46: 2, 47: 2, 48: 2, 49: 2, 50: 2, 51: 2 };
+const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2, 41: 2, 42: 2, 43: 2, 44: 2, 45: 2, 46: 2, 47: 2, 48: 2, 49: 2, 50: 2, 51: 2, 52: 2, 53: 2, 54: 2 };
 // what each ore does for the marbles. k: start (+energy), gain (x per metre), conv (x at the Processor), upg (+Upgrader multiplier), speed (+% roll speed), size (bigger marbles + gain), marbles (+count)
 const PERK = {
   4:  { k: 'start',   v: 2,   n: 'Kindling' },  5:  { k: 'upg',    v: .02, n: 'Wired' },
@@ -3562,7 +3663,9 @@ const PERK = {
   46: { k: 'start', v: 95, n: 'Inferno' },   47: { k: 'upg', v: .16, n: 'Halo' },
   48: { k: 'gain', v: .55, n: 'Eclipse' },
   49: { k: 'conv', v: .6, n: 'Veil' },   50: { k: 'start', v: 130, n: 'Reverie' },
-  51: { k: 'speed', v: .36, n: 'Comet' }
+  51: { k: 'speed', v: .36, n: 'Comet' },
+  52: { k: 'conv', v: .75, n: 'Luminous' }, 53: { k: 'start', v: 170, n: 'Conflict' },
+  54: { k: 'gain', v: .7, n: 'Carmine' }
 };
 function perkTxt(id) {
   const P = PERK[id]; if (!P) return '';
@@ -3766,8 +3869,8 @@ function drawSpinnerBody(c, ang) {
 let lzLen = 3;   // how many squares past the emitter the beam is drawn (shorter in the palette icons)
 /* Free-Floater: a kunzite-pink bubble of anti-gravity with a soft shine and little bubbles drifting up */
 function drawFreeFloater(c) {
-  const T = spinT, g = c.createLinearGradient(.1, .08, .9, .92); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#ffd9ea'); g.addColorStop(1, '#f2a3cd');
-  c.save(); c.fillStyle = g; c.strokeStyle = '#e58bbd'; c.lineWidth = .04; c.setLineDash([.08, .06]); c.beginPath(); c.roundRect ? c.roundRect(.05, .05, .9, .9, .2) : c.rect(.05, .05, .9, .9); c.fill(); c.stroke(); c.setLineDash([]);
+  const T = spinT, g = c.createLinearGradient(.1, .08, .9, .92); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#ff9ccd'); g.addColorStop(1, '#ec3d94');
+  c.save(); c.fillStyle = g; c.strokeStyle = '#d81f78'; c.lineWidth = .04; c.setLineDash([.08, .06]); c.beginPath(); c.roundRect ? c.roundRect(.05, .05, .9, .9, .2) : c.rect(.05, .05, .9, .9); c.fill(); c.stroke(); c.setLineDash([]);
   c.clip();
   const sh = ((T * .35) % 1) * 2.4 - .7;   // a slow shine sweeping across
   const sg = c.createLinearGradient(sh - .25, 0, sh + .25, .5); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.65)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
@@ -3779,7 +3882,7 @@ function drawFreeFloater(c) {
   c.restore();
   const tw = .5 + .5 * Math.sin(T * 3); c.fillStyle = 'rgba(255,255,255,' + (.5 + .4 * tw) + ')';   // a four-point sparkle
   c.beginPath(); c.moveTo(.72, .2); c.lineTo(.745, .28); c.lineTo(.82, .3); c.lineTo(.745, .32); c.lineTo(.72, .4); c.lineTo(.695, .32); c.lineTo(.62, .3); c.lineTo(.695, .28); c.closePath(); c.fill();
-  c.strokeStyle = 'rgba(229,139,189,.8)'; c.lineWidth = .035; c.lineCap = 'round';   // a little up-arrow: marbles float
+  c.strokeStyle = 'rgba(190,20,105,.85)'; c.lineWidth = .035; c.lineCap = 'round';   // a little up-arrow: marbles float
   c.beginPath(); c.moveTo(.5, .66); c.lineTo(.5, .42); c.moveTo(.4, .5); c.lineTo(.5, .4); c.lineTo(.6, .5); c.stroke();
 }
 /* Shotgun Upgrader (drawn in its own 2x1 space, facing right) */
@@ -4475,7 +4578,7 @@ function drawHeavensGate(c) {
   const tm = ftime(), now = performance.now() / 1000, lit = hvDir(tm), cx = 1.5, cy = 1.5;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const plus = () => { c.beginPath(); c.rect(1, 0, 1, 3); c.rect(0, 1, 3, 1); };
-  plus(); const bg = c.createRadialGradient(cx, cy, .1, cx, cy, 1.9); bg.addColorStop(0, '#fffafc'); bg.addColorStop(.35, '#ffe3ee'); bg.addColorStop(1, '#e8d2f2'); c.fillStyle = bg; c.fill();
+  plus(); const bg = c.createRadialGradient(cx, cy, .1, cx, cy, 1.9); bg.addColorStop(0, '#fdfdfe'); bg.addColorStop(.35, '#f0f0f3'); bg.addColorStop(1, '#d2d2d9'); c.fillStyle = bg; c.fill();
   c.save(); plus(); c.clip(); c.translate(cx, cy); c.rotate(now * .25);   // rays of light turning round the rose
   for (let k = 0; k < 12; k++) { c.rotate(Math.PI / 6); c.fillStyle = 'rgba(255,255,255,' + (k % 2 ? .35 : .15) + ')'; c.beginPath(); c.moveTo(0, 0); c.lineTo(2.2, -.2); c.lineTo(2.2, .2); c.closePath(); c.fill(); }
   c.restore();
@@ -4483,15 +4586,15 @@ function drawHeavensGate(c) {
   for (let k = 0; k < 16; k++) { const u = (now * (.12 + (k % 4) * .03) + k * .37) % 1, arm = k % 4, off = (k * 7 % 5 - 2) * .1, px = arm === 0 ? 1.5 + off : arm === 1 ? 1.5 + off : arm === 2 ? u * 3 : 3 - u * 3, py = arm === 0 ? u * 1.4 : arm === 1 ? 3 - u * 1.4 : 1.5 + off, al = Math.sin(u * Math.PI);
     c.fillStyle = 'rgba(255,255,255,' + al * .9 + ')'; c.beginPath(); c.ellipse(px, py, .03, .014 + .02 * (k % 3), k, 0, 7); c.fill(); }
   c.restore();
-  const cloud = (x0, y0, fx, fy) => {   // a soft pink cloud block, scalloped on the edges that face the tunnel
+  const cloud = (x0, y0, fx, fy) => {   // a soft grey cloud block, scalloped on the edges that face the tunnel
     c.save(); c.translate(x0, y0);
-    const g = c.createLinearGradient(0, 0, 1, 1); g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#ffe0ec'); g.addColorStop(1, '#f2adca'); c.fillStyle = g; c.strokeStyle = '#d97ba3'; c.lineWidth = .04;
+    const g = c.createLinearGradient(0, 0, 1, 1); g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#ececf0'); g.addColorStop(1, '#c6c6ce'); c.fillStyle = g; c.strokeStyle = '#9a9aa6'; c.lineWidth = .04;
     c.beginPath(); c.rect(.02, .02, .96, .96); c.fill();
     for (const [bx, by, br] of [[fx ? .06 : .94, .22, .17], [fx ? .06 : .94, .5, .19], [fx ? .06 : .94, .78, .17], [.22, fy ? .06 : .94, .17], [.5, fy ? .06 : .94, .19], [.78, fy ? .06 : .94, .17]]) { c.beginPath(); c.arc(bx, by, br, 0, 7); c.fill(); }
     c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(.32, .3, .2, .1, -.5, 0, 7); c.fill();
-    c.strokeStyle = 'rgba(212,82,124,.55)'; c.lineWidth = .03; c.beginPath(); c.rect(.02, .02, .96, .96); c.stroke();
+    c.strokeStyle = 'rgba(120,120,135,.55)'; c.lineWidth = .03; c.beginPath(); c.rect(.02, .02, .96, .96); c.stroke();
     c.save(); c.translate(.5, .5); c.scale(fx ? 1 : -1, fy ? 1 : -1);   // a little feathered wing and a golden halo with an Alexandrite gem
-    c.fillStyle = 'rgba(255,255,255,.85)'; c.strokeStyle = 'rgba(212,82,124,.5)'; c.lineWidth = .02;
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.strokeStyle = 'rgba(120,120,135,.5)'; c.lineWidth = .02;
     for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(-.14 - k * .06, -.02 + k * .09, .2 - k * .02, .05, .35 + k * .18, 0, 7); c.fill(); c.stroke(); }
     c.restore();
     c.strokeStyle = '#f0c066'; c.lineWidth = .035; c.beginPath(); c.ellipse(.5, .22, .16, .05, 0, 0, 7); c.stroke();
@@ -4501,12 +4604,12 @@ function drawHeavensGate(c) {
   cloud(0, 0, 0, 0); cloud(2, 0, 1, 0); cloud(0, 2, 0, 1); cloud(2, 2, 1, 1);
   // arrows: the top arm brings marbles in, the other three arms light up in turn to show where the next marble would go
   const chev = (x, y, dx, dy, col, al, w) => { c.save(); c.translate(x, y); c.rotate(Math.atan2(dy, dx)); c.globalAlpha *= al; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-.07, -.11); c.lineTo(.05, 0); c.lineTo(-.07, .11); c.stroke(); c.restore(); };
-  for (let k = 0; k < 2; k++) { const u = (now * .8 + k * .5) % 1; chev(1.5, .15 + u * .55, 0, 1, '#d4527c', Math.sin(u * Math.PI), .05); }
+  for (let k = 0; k < 2; k++) { const u = (now * .8 + k * .5) % 1; chev(1.5, .15 + u * .55, 0, 1, '#7a7a8c', Math.sin(u * Math.PI), .05); }
   const ex = [[-1, 0, 0.45, 1.5], [0, 1, 1.5, 2.55], [1, 0, 2.55, 1.5]];
   for (let i = 0; i < 3; i++) {
     const [dx, dy, ax, ay] = ex[i], on = i === lit, pu = .6 + .4 * Math.sin(now * 9);
     if (on) { const g = c.createRadialGradient(ax, ay, 0, ax, ay, .5); g.addColorStop(0, 'rgba(255,214,120,' + .75 * pu + ')'); g.addColorStop(1, 'rgba(255,214,120,0)'); c.fillStyle = g; c.fillRect(ax - .5, ay - .5, 1, 1); }
-    for (let k = 0; k < 2; k++) chev(ax + dx * (k - .5) * .22, ay + dy * (k - .5) * .22, dx, dy, on ? '#c4153f' : '#e6a0b8', on ? 1 : .6, on ? .07 : .05);
+    for (let k = 0; k < 2; k++) chev(ax + dx * (k - .5) * .22, ay + dy * (k - .5) * .22, dx, dy, on ? '#c4153f' : '#aaaab6', on ? 1 : .6, on ? .07 : .05);
   }
   // gold trim around the tunnel
   plus(); c.strokeStyle = '#f0c066'; c.lineWidth = .03; c.stroke();
@@ -4747,7 +4850,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'upg') { c.fillStyle = 'rgba(255,170,205,.35)'; c.fillRect(0, BAR, 1, 1 - 2 * BAR); }
   if (t === 'bst') { c.fillStyle = 'rgba(236,84,200,.32)'; c.fillRect(0, BAR, 1, 1 - 2 * BAR); }
   if (t === 'cup') { c.fillStyle = 'rgba(190,160,245,.30)'; c.beginPath(); c.moveTo(1, BAR); c.lineTo(2, BAR); c.lineTo(2, 2 - BAR); c.lineTo(1, 2 - BAR); c.arc(1, 1, 1 - BAR, Math.PI / 2, Math.PI * 1.5); c.closePath(); c.fill(); }
-  if (t === 'flt' || t === 'ifl') { const bl = t === 'ifl'; c.fillStyle = bl ? 'rgba(72,104,224,.5)' : 'rgba(255,240,247,.75)'; c.strokeStyle = bl ? '#3553c8' : '#f3cadd'; c.lineWidth = .04; c.setLineDash([.08, .06]); c.beginPath(); c.roundRect ? c.roundRect(.05, .05, .9, .9, .16) : c.rect(.05, .05, .9, .9); c.fill(); c.stroke(); c.setLineDash([]); c.lineWidth = .05; }
+  if (t === 'flt' || t === 'ifl') { const bl = t === 'ifl'; c.fillStyle = bl ? 'rgba(72,104,224,.5)' : 'rgba(255,180,218,.7)'; c.strokeStyle = bl ? '#3553c8' : '#ff6fb0'; c.lineWidth = .04; c.setLineDash([.08, .06]); c.beginPath(); c.roundRect ? c.roundRect(.05, .05, .9, .9, .16) : c.rect(.05, .05, .9, .9); c.fill(); c.stroke(); c.setLineDash([]); c.lineWidth = .05; }
   if (t === 'spr') {   // the spring under the plank
     c.strokeStyle = '#5f9ae0'; c.lineWidth = .06; c.lineCap = 'round'; c.beginPath(); c.moveTo(.5, BAR);
     for (let i = 0; i < 4; i++) { c.lineTo(i % 2 ? .3 : .7, BAR + (i + .5) * (1 - BAR - .08) / 4); } c.lineTo(.5, .96); c.stroke();
@@ -4802,7 +4905,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'al1') drawAlephZero(c, true);
   if (t === 'dev') drawDeviation(c, drawQ);
   if (t === 'pdl') drawParfum(c, drawQ, r);
-  if (t === 'flt' || t === 'ifl') { const bl = t === 'ifl'; c.fillStyle = bl ? '#3552d6' : '#f7b3d3'; c.strokeStyle = bl ? '#1c2f86' : '#e58bbd'; c.lineWidth = .05; c.beginPath(); c.rect(.37, .37, .26, .26); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(.43, .43, .06, .06); }
+  if (t === 'flt' || t === 'ifl') { const bl = t === 'ifl'; c.fillStyle = bl ? '#3552d6' : '#ff6fb0'; c.strokeStyle = bl ? '#1c2f86' : '#d81f78'; c.lineWidth = .05; c.beginPath(); c.rect(.37, .37, .26, .26); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(.43, .43, .06, .06); }
   if (isLz(t)) {   // emitter: a dark lens facing the beam
     const en = t === 'elz'; c.fillStyle = en ? '#b87800' : '#0f7284'; c.beginPath(); c.arc(.56, .5, .24, -1.5708, 1.5708); c.closePath(); c.fill();
     c.fillStyle = en ? '#fff0b0' : '#d8fbff'; c.beginPath(); c.arc(.6, .5, .13, 0, 7); c.fill();
@@ -4851,8 +4954,8 @@ function fCollide(m, poly) {
   m.x += nx * pen; m.y += ny * pen;
   const vn = m.vx * nx + m.vy * ny;
   const rich = poly.sp && poly.sp.t === 'rsp', tok = !poly.sp ? null : !m.used.has(poly.sp) ? poly.sp : rich && !m.used.has(poly.sp2) ? poly.sp2 : null;
-  if (vn < 0 && tok && nx * poly.fx + ny * poly.fy > .7) {   // first time on a Springer's top face: boing, +1 energy (a Richter Springer's first hit is 3x as hard and gives +3)
-    m.used.add(tok); const strong = rich && tok === poly.sp, out = Math.max(-vn, 3.4) * (strong ? 3 : 1), en0 = strong ? 3 : rich ? 0 : 1;
+  if (vn < 0 && tok && nx * poly.fx + ny * poly.fy > .7) {   // first time on a Springer's top face: boing, +2 energy (a Richter Springer's first hit is 3x as hard and gives +10)
+    m.used.add(tok); const strong = rich && tok === poly.sp, out = Math.max(-vn, 3.4) * (strong ? 3 : 1), en0 = strong ? 10 : rich ? 0 : 2;
     m.vx += (out - vn) * nx; m.vy += (out - vn) * ny; const en = fCur ? addE(m, en0, fCur) : (m.e += en0, en0); if (strong) { m.sgv = out; m.sgt = .6; }
     if (fCur) { if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + en, t: 0, c: strong ? '#e07a10' : '#4f8fe0', big: strong }); if (!fCur.quiet) { sfx.fspring(); if (strong) { fCur.flashes.push({ x: m.x, y: m.y, t: 0, k: 'rs', d: .45 }); sfx.fbump(8); } } }
     return -vn;
@@ -4919,7 +5022,7 @@ function fStep(S) {
     }
     if (m.cap) {   // held by a Cambolizer: perfectly still, +4 energy every 0.2 s, released after 1 s with no speed
       const st = S.cst.get(m.cap), q = m.cap; st.ct += SIMDT; m.vx = m.vy = 0;
-      const k = Math.min(5, Math.floor(st.ct / .2 + 1e-9)); while (st.paid < k) { st.paid++; if (st.paid === 1) st.sm = m.sx > 0 || m.pu > 0 ? stellarUse(m, S) : 1; m.e += 4 * st.sm; S.pops.push({ x: q.x + .5, y: q.y + .1 - st.paid * .12, txt: '+4', t: 0, c: '#2a9ac8' }); if (!S.quiet) sfx.fup(); }
+      const k = Math.min(5, Math.floor(st.ct / .2 + 1e-9)); while (st.paid < k) { st.paid++; if (st.paid === 1) st.sm = m.sx > 0 || m.pu > 0 ? stellarUse(m, S) : 1; m.e += 5 * st.sm; S.pops.push({ x: q.x + .5, y: q.y + .1 - st.paid * .12, txt: '+5', t: 0, c: '#2a9ac8' }); if (!S.quiet) sfx.fup(); }
       if (st.ct >= 1 - 1e-9) { st.cap = null; st.ct = 0; m.cap = null; }
       continue;
     }
@@ -4956,8 +5059,8 @@ function fStep(S) {
         const r = fCollide(m, poly);
         if (r >= 0) {
           hit = true; if (r > imp) imp = r;
-          if (poly.ifl && m.fl > 0 && !m.used.has(poly.ifl)) { m.used.add(poly.ifl); m.fl = 0; addE(m, 2, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+2 land', t: 0, c: '#3552d6' }); if (!S.quiet) sfx.ffloat(); }
-          if (poly.fl && !m.used.has(poly.fl)) { m.used.add(poly.fl); m.fl = 3; addE(m, 2, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+2 float', t: 0, c: '#d9568a' }); if (!S.quiet) sfx.ffloat(); }
+          if (poly.ifl && m.fl > 0 && !m.used.has(poly.ifl)) { m.used.add(poly.ifl); m.fl = 0; addE(m, 5, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+5 land', t: 0, c: '#3552d6' }); if (!S.quiet) sfx.ffloat(); }
+          if (poly.fl && !m.used.has(poly.fl)) { m.used.add(poly.fl); m.fl = 3; addE(m, 5, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+5 float', t: 0, c: '#d9568a' }); if (!S.quiet) sfx.ffloat(); }
         }
       }
     for (const q of S.spins) {   // the Spinner-M: two blades turning 0.8 times a second (the other way if rotated). they hit with the speed of the blade surface
@@ -4971,7 +5074,7 @@ function fStep(S) {
         const vn = (m.vx + w * ry) * nx + (m.vy - w * rx) * ny;
         if (vn < 0) { m.vx -= (1.25) * vn * nx; m.vy -= (1.25) * vn * ny; hit = true; imp = Math.max(imp, -vn); }
       }
-      if (!m.used.has(q) && dx * dx + dy * dy < (1 + m.r) * (1 + m.r)) { m.used.add(q); addE(m, 4, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+4', t: 0, c: '#3f9a84' }); if (!S.quiet) sfx.fup(); }
+      if (!m.used.has(q) && dx * dx + dy * dy < (1 + m.r) * (1 + m.r)) { m.used.add(q); addE(m, 15, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+15', t: 0, c: '#3f9a84' }); if (!S.quiet) sfx.fup(); }
     }
     if (hit) { const k = 1 - fric * SIMDT; m.vx *= k; m.vy *= k; if (imp > 2.2 && !S.quiet) sfx.fbump(imp); }
     const d = Math.hypot(m.x - px, m.y - py); if (d > .0008) m.e += d * M.gain;       // energy = distance travelled (resting jitter doesn't count)
@@ -5029,7 +5132,7 @@ function fStep(S) {
       const lx = q.r ? 3 - (m.x - q.x) : m.x - q.x, ly = q.r ? 2 - (m.y - q.y) : m.y - q.y; let b = m.cs.get(q) | 0;
       if (ly < .75 && lx > .3 && lx < 2.7) b |= 1; else if ((b & 1) && ly > 1.9 && Math.abs(lx - 1.5) < .45) b |= 2;
       m.cs.set(q, b);
-      if (b === 3) { m.used.add(q); addE(m, 35, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+35', t: 0, c: '#7f9a00', big: 1 }); if (!S.quiet) { S.flashes.push({ x: q.x + (q.r ? 1.5 : 1.5), y: q.y + (q.r ? .15 : 1.85), t: 0, k: 'dc' }); sfx.fup(); } }
+      if (b === 3) { m.used.add(q); addE(m, 45, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+45', t: 0, c: '#7f9a00', big: 1 }); if (!S.quiet) { S.flashes.push({ x: q.x + (q.r ? 1.5 : 1.5), y: q.y + (q.r ? .15 : 1.85), t: 0, k: 'dc' }); sfx.fup(); } }
     }
     for (const q of S.gmbs) {   // Gambler's Fallacy: a spinner with four arms in a roulette bowl; out of the chute the marble gets -50..+150 energy, drawn from the sim's own clock so a rerun gives the same numbers
       const w = 1.8, th = w * S.t, co = Math.cos(th), si = Math.sin(th), dx = m.x - q.x - 1.5, dy = m.y - q.y - 1.5;
@@ -5071,7 +5174,7 @@ function fStep(S) {
     }
     for (const q of S.cnds) {   // Cinderizer: dropping through the shaft sets a marble alight (+100 energy). only one fire at a time, 2 Cinderizers per marble, once per Cinderizer
       if (m.fe || m.used.has(q) || (m.cn | 0) >= 2 || Math.abs(m.x - q.x - 1.5) > .32 || Math.abs(m.y - q.y - .5) > .36) continue;
-      m.used.add(q); m.cn = (m.cn | 0) + 1; m.fe = S.t; m.fp = 0; const g = addE(m, 100, S); S.ign.set(q, S.t);
+      m.used.add(q); m.cn = (m.cn | 0) + 1; m.fe = S.t; m.fp = 0; const g = addE(m, 150, S); S.ign.set(q, S.t);
       S.pops.push({ x: m.x, y: m.y - .4, txt: '+' + fmtR(g), t: 0, c: '#ea580c', big: 1 }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'cd', d: .8 }); sfx.ignite(); }
     }
     for (const q of S.devs) {   // Deviation: cutting the thread across the diagonal tunnel gives +333 energy, once per marble per Deviation, and a marble can use only one Deviation
@@ -5124,14 +5227,14 @@ function fStep(S) {
       if (al > .45 && al < 3.5 && pp < .3 && !m.used.has(q)) {
         const k = q.t === 'elz' ? 'ze' : 'zr'; m[k] = m[k] | 0; if (m[k] >= 5) continue;
         m.used.add(q); m[k]++;
-        if (q.t === 'elz') { addE(m, 2, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+2', t: 0, c: '#d99a00' }); } else { mulE(m, 1.05, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '×1.05', t: 0, c: '#1b9aae' }); }
+        if (q.t === 'elz') { addE(m, 3, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+3', t: 0, c: '#d99a00' }); } else { mulE(m, 1.05, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '×1.05', t: 0, c: '#1b9aae' }); }
         if (!S.quiet) sfx.fup();
       }
     }
     for (const b of S.bsts) {   // a Booster pushes whatever is inside it along the arrow, and the first one a marble meets multiplies its energy
       const dx = m.x - b.x - .5, dy = m.y - b.y - .5;
       if (Math.abs(dx) < .5 && Math.abs(dy) < .5) { const d = BELT[b.r & 3]; m.vx += d[0] * 2 * SIMDT; m.vy += d[1] * 2 * SIMDT; }
-      if (!m.used.has('bst') && Math.abs(dx) < .3 && Math.abs(dy) < .3) { const bm = 1.08 + (M.upg - 1.05); m.used.add('bst'); mulE(m, bm, S); S.pops.push({ x: m.x, y: m.y, txt: '×' + bm.toFixed(2), t: 0, c: '#c23fa6' }); if (!S.quiet) sfx.fup(); }
+      if (!m.used.has(b) && (m.bc | 0) < 3 && Math.abs(dx) < .3 && Math.abs(dy) < .3) { const bm = 1.08 + (M.upg - 1.05); m.used.add(b); m.bc = (m.bc | 0) + 1; mulE(m, bm, S); S.pops.push({ x: m.x, y: m.y, txt: '×' + bm.toFixed(2), t: 0, c: '#c23fa6' }); if (!S.quiet) sfx.fup(); }
     }
     for (const u of S.cups) {   // a C-Upgrader pays out only once the marble has been through the top arm, the spine and the bottom arm
       if (m.used.has(u)) continue;
@@ -5168,8 +5271,8 @@ function fStep(S) {
       if (Math.hypot(m.x - q.x - .5, m.y - q.y - .5) < .3) { m.used.add(q); st.cap = m; st.ct = 0; st.paid = 0; m.cap = q; m.vx = m.vy = 0; if (!S.quiet) sfx.ffloat(); }
     }
     for (const q of S.ffls) {   // Free-Floater: floats a marble the moment it rolls into the square, if it is back under normal gravity and has not used this one
-      if (m.fl > 0 || m.used.has(q)) continue;
-      if (Math.floor(m.x) === q.x && Math.floor(m.y) === q.y) { m.used.add(q); m.fl = 3; addE(m, 3, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+3 float', t: 0, c: '#d9568a' }); if (!S.quiet) sfx.ffloat(); }
+      if (m.fl > 0 || m.used.has(q) || (m.ffc | 0) >= 3) continue;
+      if (Math.floor(m.x) === q.x && Math.floor(m.y) === q.y) { m.used.add(q); m.ffc = (m.ffc | 0) + 1; m.fl = 3; addE(m, 10, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+10 float', t: 0, c: '#d9568a' }); if (!S.quiet) sfx.ffloat(); }
     }
     for (const q of S.sgs) {   // Shotgun Upgrader: once a marble reaches the barrel it is fired along it and gains x1.15, at most 3 different Shotguns per marble
       if (m.used.has(q) || m.sg >= 3) continue;
@@ -5292,38 +5395,38 @@ const PINFO = {
 function pieceInfo(t) {
   const M = fMods(fOre), P = PIECES[t] || VPIECES[t], I = PINFO[t];
   const eff = { ramp: 'No upgrade: it only guides the marble.', rampf: 'No upgrade: it only guides the marble.', cramp: 'No upgrade: it only guides the marble.', cramf: 'No upgrade: it only guides the marble.', plat: 'No upgrade: it only guides the marble.',
-    spr: 'Upgrade: +1 energy when a marble first lands on its top face, once per marble.',
+    spr: 'Upgrade: +2 energy when a marble first lands on its top face, once per marble.',
     upg: 'Upgrade: ×' + M.upg.toFixed(2) + ' energy to each marble that passes through, once per marble.',
-    bst: 'Upgrade: ×' + (1.08 + (M.upg - 1.05)).toFixed(2) + ' energy to the first Booster a marble passes through, plus a push along the arrow. One Booster per marble.',
-    ifl: 'Upgrade: +2 energy to a floating marble, which also lands it at once. Once per marble per Inverse Floater.',
+    bst: 'Upgrade: ×' + (1.08 + (M.upg - 1.05)).toFixed(2) + ' energy to each Booster a marble passes through (up to 3 different Boosters per marble), plus a push along the arrow.',
+    ifl: 'Upgrade: +5 energy to a floating marble, which also lands it at once. Once per marble per Inverse Floater.',
     big: 'Upgrade: ×' + (1.5 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that rolls through the tunnel, once per marble per BIG-RADER. Any number of different BIG-RADERs can upgrade a marble.',
-    spin: 'Upgrade: +4 energy the first time a marble enters its circle, once per marble per Spinner-M. The spinning blades also knock marbles about.',
+    spin: 'Upgrade: +15 energy the first time a marble enters its circle, once per marble per Spinner-M. The spinning blades also knock marbles about.',
     cup: 'Upgrade: ×' + (1.3 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that rolls through the whole curve, once per marble.',
-    elz: 'Upgrade: +2 energy to a marble the first time it crosses this beam (3 squares long, passes through pieces). A marble can gain this from at most 5 Energizing Lazers.',
+    elz: 'Upgrade: +3 energy to a marble the first time it crosses this beam (3 squares long, passes through pieces). A marble can gain this from at most 5 Energizing Lazers.',
     rlz: 'Upgrade: ×1.05 energy to a marble the first time it crosses this beam (3 squares long, passes through pieces). A marble can gain this from at most 5 Refining Lazers.',
-    flt: 'Upgrade: +2 energy and 3 s of floating when a marble touches its centre, once per marble per Floater.',
-    ffl: 'Upgrade: +3 energy and 3 s of floating the moment a marble rolls into its square, once per marble per Free-Floater. Only works on a marble that is back under normal gravity.',
+    flt: 'Upgrade: +5 energy and 3 s of floating when a marble touches its centre, once per marble per Floater.',
+    ffl: 'Upgrade: +10 energy and 3 s of floating the moment a marble rolls into its square, once per marble per Free-Floater (up to 3 different Free-Floaters per marble). Only works on a marble that is back under normal gravity.',
     mbl: 'Upgrade: ×' + (1.6 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that is carried through the bowl and out of the chute, once per marble per Mar-Blender. A marble can be upgraded by at most 2 different Mar-Blenders.',
     azf: 'Upgrade: ×' + (2 + (M.upg - 1.05)).toFixed(2) + ' energy when a marble reaches the glowing core in the middle of the tunnel, plus a blue flash and a blue aura. A marble can only be Azurified once: later Azurifiers let it pass.',
     sta: 'Upgrade: ×2.1 energy to a marble that reaches the ice core, once per marble per Stasis. The marble is Frozen for 3 s: it falls, rolls and moves at half speed. Crossing any Lazer beam melts the Frozen effect at once. A marble can use any number of Stasis pieces.',
     dvg: 'Upgrade: ×2.666 energy. When a marble reaches the middle of the tunnel iron spikes close on it and hold it still (0.5 s in all), then it is freed, Anguished for 3 s. While Anguished, anything that would multiply its energy (even a second Devil\'s Gate) wipes its energy to 0, and so does reaching the Processor. Adding energy is fine. Once per marble per Devil\'s Gate, and at most 2 per marble.',
     hvg: 'Upgrade: ×2.8 energy to a marble that drops in through the top arm and touches the rose, once per marble per Heaven\'s Gate (up to 2 of them per marble). It is then shot out of the left, the bottom or the right, whichever of the three arrows is lit at the moment it touches the rose.',
-    rsp: 'Upgrade: the first hit on its top face hurls a marble off at 3× the Springer\'s bounce and gives +3 energy, once per marble per Richter Springer. A second hit from the same marble is a normal Springer bounce with +0 energy. Any other hit is a plain plank.',
+    rsp: 'Upgrade: the first hit on its top face hurls a marble off at 3× the Springer\'s bounce and gives +10 energy, once per marble per Richter Springer. A second hit from the same marble is a normal Springer bounce with +0 energy. Any other hit is a plain plank.',
     pso: 'Teleports: a marble that rolls into one Portal-SO comes out of the other, keeping its speed and turning to leave through the other\'s mouth. Gives no energy. Needs both portals placed (2 at most).',
     psp: 'Teleports: exactly like the Portal-SO but its own orange pair. Gives no energy. Needs both portals placed (2 at most).',
     chb: 'Upgrade: corrupts a marble that drops in from the top (it glitches and its energy readout shows garbage) until it comes out of the hole at the bottom, where it gets a random multiplier: ×0 15%, ×1.5 10%, ×2 20%, ×3 40%, ×4 10%, ×6 5%. Once per marble per Chromobowl, and a marble can use at most 3 Chromobowls. A marble that leaves any other way is restored, with no multiplier. It only turns upright or upside down.',
     chr: 'Upgrade: a marble that touches the pad halfway round the curved tunnel is multiplied by the hour the clock hand points at, divided by 2 (1 o\'clock = ×0.5 up to 12 o\'clock = ×6). The hand makes one turn every second. Once per marble per Chronostasis, and a marble can use only one Chronostasis.',
     gmb: 'Upgrade: a marble that tumbles through the roulette bowl and out of the chute gains a lucky-dip amount of energy: any whole number from -50 to +150, all equally likely (it can\'t go below 0). The result comes from the simulation clock, so the same run always gives the same numbers. Once per marble per Gambler\'s Fallacy, and a marble can pass at most 2.',
-    cnd: 'Upgrade: a marble that falls through the shaft is Enflamed: +100 energy at once, then +2 energy for every 0.1 s it burns. It has to reach a Stasis core within 3 s (the Stasis puts the fire out) or it burns up and is lost. A marble that is already burning is not lit again, a marble can be lit by at most 2 Cinderizers, and never by the same one twice. It does not turn.',
+    cnd: 'Upgrade: a marble that falls through the shaft is Enflamed: +150 energy at once, then +2 energy for every 0.1 s it burns. It has to reach a Stasis core within 3 s (the Stasis puts the fire out) or it burns up and is lost. A marble that is already burning is not lit again, a marble can be lit by at most 2 Cinderizers, and never by the same one twice. It does not turn.',
     ast: 'Upgrade: a marble that crosses the star-gate halfway round the bend gains one Stellar stack. The next upgrade it gets from any piece, whether it adds energy or multiplies it, is worth twice as much (three times with 2 stacks, and so on), and uses the stacks up: one stack and a BIG-RADER turn ×1.50 into ×3.00. It gives no energy itself, but the star-gate gives the marble a slight speed boost. Once per marble per Astral Module, with no limit on how many different modules or stacks.',
     zen: 'Upgrade: a marble that crosses the beam (1 wide, 4 squares past the piece) is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, ×2.67 with two, ×3.00 with three, closing in on ×4. Once per marble per Zenith, and a marble can use only one Zenith. The beam melts Frozen marbles. Rotate it to aim the beam.',
-    dcb: 'Upgrade: +35 energy to a marble that drops in from the top of the bowl and falls out through the hole at the bottom, once per marble per Decibowl. A marble can use any number of different Decibowls. It only turns upright or upside down.',
+    dcb: 'Upgrade: +45 energy to a marble that drops in from the top of the bowl and falls out through the hole at the bottom, once per marble per Decibowl. A marble can use any number of different Decibowls. It only turns upright or upside down.',
     pdl: 'Perfume: no body, sits over any piece. Indulgent pulls (as hard as an Aleph-0), Repulsive pushes, Cleansing removes Enflamed, Frozen and Anguished (not Stellar or Perfumed), Sacrifice gives the first marble to touch it Perfumed (the next upgrade is worth 3.8 times, stacking with Stellar). Each range works once per marble. Max 5.',
     dev: 'Upgrade: +333 energy to a marble that cuts the thread across the middle of the diagonal tunnel, with a red slash. Once per marble per Deviation, and a marble can only use one Deviation. The slanted mouths make it hard to line up.',
     al0: 'Upgrade: pulls marbles inside its circle towards the singularity twice as hard as an Aleph-Z. A marble that leaves the circle gains +5 energy for barely entering, growing exponentially to +500 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-0. A marble can be paid by at most 3 Aleph-Zs, Aleph-0s and Aleph-1s in all. Placed over an Aleph-Z (or the other way round) it merges into an Aleph-1.',
     al1: 'Upgrade: pulls marbles 2.5 times as hard as an Aleph-Z. A marble that leaves the circle gains +10 energy for barely entering, growing exponentially to +1000 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-1. A marble can be paid by at most 3 Aleph-Zs, Aleph-0s and Aleph-1s in all. Remove it to get the Aleph-Z and the Aleph-0 back.',
     alz: 'Upgrade: pulls marbles inside its circle towards the singularity. A marble that leaves the circle gains +1 energy for barely entering, growing exponentially to +100 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-Z, and at most 3 Aleph-Zs can pay a marble.',
-    cmb: 'Upgrade: holds a marble still for 1 s and gives it +4 energy five times (+20), once per marble per Cambolizer. Marbles that arrive while it is busy pass through.',
+    cmb: 'Upgrade: holds a marble still for 1 s and gives it +5 energy five times (+25), once per marble per Cambolizer. Marbles that arrive while it is busy pass through.',
     sgn: 'Upgrade: ×' + (1.15 + (M.upg - 1.05)).toFixed(2) + ' energy and a very fast shot out of the barrel, once per marble per Shotgun Upgrader. A marble can be shot by at most 3 different Shotguns.' };
   return { n: I ? I.n : P.n, d: I ? I.d : P.d, e: I ? I.e : eff[t], up: !I && /^Upgrade/.test(eff[t]) };
 }
