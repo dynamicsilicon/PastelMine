@@ -394,19 +394,10 @@ button.warn:hover:not(:disabled){background:#f58f8f;border-color:#e07f7f}
 .fpanel .bigsell:active:not(:disabled){box-shadow:0 1px 0 #e3569e}
 .fpanel .bigsell:disabled{background:#d8d3de;border-color:#c3bccb;box-shadow:0 5px 0 #c3bccb}
 #bag{max-height:calc(100vh - 62px - clamp(120px,24vh,200px) - 34px)}
-#stab{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:170px;z-index:4;cursor:pointer;display:none;text-align:center;paint-order:stroke fill;-webkit-text-stroke:3.5px var(--bg);white-space:nowrap}
-#stab .stt{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
-#stab .sth{display:flex;justify-content:center;align-items:baseline;gap:8px;font-size:13px;margin-top:1px}
-#stab .sth b{font-weight:800}
-#stab .sth small{color:var(--soft);font-weight:700;font-size:10px}
-#stab .stbar{height:6px;border-radius:4px;background:rgba(255,255,255,.65);border:1.5px solid var(--soft);margin-top:4px;overflow:hidden;box-shadow:0 0 6px var(--bg)}
-body.night #stab .stbar{background:rgba(0,0,0,.35)}
-#stab .stbar i{display:block;height:100%;width:0;border-radius:3px;background:#7fcf9c;transition:width .4s,background .4s}
 #dgauge{position:fixed;left:12px;bottom:12px;width:116px;height:clamp(120px,24vh,200px);pointer-events:none;z-index:4}
 #dgc{width:116px;height:100%;display:block}
 body.mobile #dgauge{bottom:108px;height:clamp(110px,20vh,170px)}
 body.mobile #bag{max-height:calc(100vh - 62px - clamp(110px,20vh,170px) - 130px)}
-@media (max-width:620px){#stab{top:62px;left:178px;transform:none;width:140px;text-align:left}#stab .sth{justify-content:flex-start}}
 #loading{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:var(--veil);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #loading.on{display:flex}
 #loading .lbox{background:var(--box);border:2px solid var(--line);border-radius:18px;padding:22px 30px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 12px 34px rgba(60,40,90,.25)}
@@ -482,7 +473,6 @@ body.mobile #prw{bottom:146px}
 <canvas id="c"></canvas>
 
 <div id="stats" class="card"><span><b id="coins">$0.00</b></span><span id="gpS" class="gp"><i id="gpI"></i><b id="gp">0</b><small id="gprate"></small></span></div>
-<div id="stab" data-m="stab" title="Mine stability"><div class="stt">Mine stability</div><div class="sth"><b id="stN">Stable</b><small id="stC">0 / 10,000</small></div><div class="stbar"><i id="stF"></i></div></div>
 <div id="dgauge"><canvas id="dgc"></canvas><button class="cbt" id="dgT" data-uit="dg"></button></div>
 <div id="loading"><div class="lbox"><div class="spin"></div><b id="ldT">Loading…</b><small id="ldS"></small></div></div>
 <div id="bag" class="card" data-m="inv" title="Open inventory (B)"></div>
@@ -878,7 +868,7 @@ function applySave(s) {
   fOre = okO(s.fo); fAct = okO(s.fa);
   fRate = isFinite(s.fr) && s.fr > 0 ? +s.fr : 0; GP = isFinite(s.fg) && s.fg > 0 ? +s.fg : 0; fSeen = (s.fs || GP > 0 || fRate > 0) ? 1 : 0;
   fsim = null; fres = s.fq && isFinite(s.fq.t) && isFinite(s.fq.r) && s.fq.r > 0 ? { total: +s.fq.t, rate: +s.fq.r, sec: s.fq.s > 0 ? +s.fq.s : runSec() } : null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
-  mined = Math.max(0, +s.mn || 0); lastStabLv = stabLv(); resetting = false;
+  mined = Math.max(0, +s.mn || 0); lastStabLv = stabLv(); lastStabK = Math.floor(mined / 1000); resetting = false;
   recalcEff();
   if (isFinite(s.cph)) { settings.cphold = Math.max(.3, Math.min(3, +s.cph)); saveSettings(); }
   gemAll = s.ga ? 1 : 0;
@@ -897,7 +887,7 @@ function newWorld() {
   seed = (Math.random() * 1e9) | 0; buildSurf();
   inv = {}; cash = 0; pick = 0; lamp = 0; xs = 0; sel = T.DIRT; deep = 0; rdOff = {}; bdir = [1, 1, 1, 1, 1, 1, 1, 1];
   books = []; slots = [null, null, null, null, null, null]; presets = [null, null, null]; presetNames = ['Preset 1', 'Preset 2', 'Preset 3']; bookSeq = 1; found = {}; recalcEff(); cp = null; shownCash = 0;
-  mined = 0; lastStabLv = 0; resetting = false;
+  mined = 0; lastStabLv = 0; lastStabK = 0; resetting = false;
   runX = 0; fPc = zeroPc(); fLay = []; fOre = [0, 0, 0]; fAct = [0, 0, 0]; fRate = 0; GP = 0; fSeen = 0; fsim = null; fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
   spawn(); p.vx = p.vy = 0; camx = p.x; camy = p.y;
 }
@@ -948,6 +938,13 @@ function applyTarget() {
   if (toff) { mx = (p.x + toff[0] - camx) * TS + VW / 2; my = (p.y + toff[1] - camy) * TS + VH / 2; }
 }
 let target = null, prog = 0, placeCd = 0;
+let pcT = null;   // PC target: Shift+click a block and it is mined automatically; it clears when the block is gone, out of reach, or you click anywhere else on the world
+function pcTargetStep() {
+  if (!pcT) return;
+  const t = getTile(pcT.x, pcT.y), far = Math.hypot(pcT.x + .5 - p.x, pcT.y + .5 - p.y) > REACH;
+  if (settings.mode !== 'pc' || !t || t === T.BED || far || locked(pcT.x, pcT.y) || resetting) { pcT = null; if (typeof syncPtrs === 'function') syncPtrs(); return; }
+  mx = (pcT.x + .5 - camx) * TS + VW / 2; my = (pcT.y + .5 - camy) * TS + VH / 2; down = true;
+}
 const parts = [], rings = [], snaps = [];
 function worldAt(sx, sy) { return [ (sx - VW / 2) / TS + camx, (sy - VH / 2) / TS + camy ]; }
 
@@ -1109,7 +1106,7 @@ function chips(x, y, t, n) {
   for (let i = 0; i < n; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 4, vy: -Math.random() * 3 - .5, life: .35 + Math.random() * .2, c: col });
 }
 function handleTools(dt) {
-  applyTarget();
+  applyTarget(); pcTargetStep();
   const [wx, wy] = worldAt(mx, my);
   const tx = Math.floor(wx), ty = Math.floor(wy);
   const t = getTile(tx, ty);
@@ -1314,16 +1311,17 @@ const depth = () => Math.max(0, Math.floor(p.y + .5 - (surf[Math.floor(p.x)] || 
 
 /* ---------- mine stability: the mine collapses after 10,000 blocks mined below 2 m ---------- */
 const MINE_MAX = 10000, MINE_MIN_DEPTH = 2, RESET_GP = 1000;
-let mined = 0, resetting = false, lastStabLv = 0;
+let mined = 0, resetting = false, lastStabLv = 0, lastStabK = 0;
 const STAB = [['Stable', '#7fcf9c'], ['Unstable', '#f2cf5a'], ['Dangerous', '#ffa94d'], ['Critical', '#e8607a'], ['Collapse', '#c0314f']];
 const stabLv = () => { const f = mined / MINE_MAX; return f >= 1 ? 4 : f >= .85 ? 3 : f >= .6 ? 2 : f >= .25 ? 1 : 0; };
 function stabCheck() {
-  const lv = stabLv();
-  if (lv > lastStabLv) {
-    lastStabLv = lv;
-    if (lv === 1) toast('Mine stability: Unstable');
-    else if (lv === 2) toast('Mine stability: Dangerous. The mine will collapse at ' + MINE_MAX.toLocaleString('en-US') + ' blocks');
-    else if (lv === 3) toast('Mine stability: CRITICAL. The mine is about to collapse!');
+  const lv = stabLv(), k = Math.floor(mined / 1000), cnt = mined.toLocaleString('en-US') + ' / ' + MINE_MAX.toLocaleString('en-US') + ' blocks mined';
+  if (lv > lastStabLv) {   // a level change always gets its own, more prominent notice
+    const from = STAB[lastStabLv][0]; lastStabLv = lv; lastStabK = k;
+    toast('Mine stability: ' + from + ' → ' + STAB[lv][0] + (lv === 2 ? '. The mine will collapse at ' + MINE_MAX.toLocaleString('en-US') + ' blocks' : lv === 3 ? '. The mine is about to collapse!' : '') + ' (' + cnt + ')');
+  } else if (k > lastStabK) {   // otherwise one notice for every 1,000 blocks
+    lastStabK = k;
+    if (k < MINE_MAX / 1000) toast('Mine stability: ' + STAB[lv][0] + ' (' + cnt + ')');
   }
   if (mined >= MINE_MAX && !resetting) { resetting = true; down = rdown = false; tmine = false; if (modalOpen()) closeModal(); setLoading(true, 'The mine is collapsing!', 'Digging a new mine…'); sfx.blast(); setTimeout(() => doReset(true), 900); }
 }
@@ -1334,7 +1332,7 @@ function doReset(auto) {
     chunks.clear(); mod.clear(); dmg.clear(); blkReset();
     seed = (Math.random() * 1e9) | 0; buildSurf(); fixFoundation();
     for (let cy = (surf[SHOPX] >> 4) - 1; cy <= (surf[SHOPX] >> 4) + 3; cy++) for (let cx = 5; cx <= 9; cx++) getChunk(cx, cy);   // warm up the ground around the shop
-    cp = null; mined = 0; lastStabLv = 0; lastTier = -1; target = null; prog = 0; parts.length = 0; pings.length = 0; rings.length = 0; snaps.length = 0;
+    cp = null; mined = 0; lastStabLv = 0; lastStabK = 0; lastTier = -1; pcT = null; target = null; prog = 0; parts.length = 0; pings.length = 0; rings.length = 0; snaps.length = 0;
     p.x = SHOPX + .5; p.y = surf[SHOPX] - 3.5; p.vx = p.vy = 0;
     let g = 0; while (hit(p.x, p.y) && p.y > 1 && g++ < 100) p.y -= 1;
     camx = p.x; camy = p.y;
@@ -1351,10 +1349,12 @@ function resetModal() {
     '<div class="rowb"><button data-m="doreset"' + (ok ? '' : ' disabled') + '>Reset the mine</button><button data-m="close">Cancel</button></div>', 'reset');
 }
 /* ---------- depth gauge ---------- */
-const dgc = $('#dgc'), dgx = dgc.getContext('2d'); let dgKey = '';
+const dgc = $('#dgc'), dgx = dgc.getContext('2d'); let dgKey = '', dgW = 0, dgH = 0;
+if (window.ResizeObserver) new ResizeObserver(() => { dgW = dgc.clientWidth; dgH = dgc.clientHeight; dgKey = ''; }).observe(dgc);   // read the size only when it changes: reading it every frame forced a full style/layout pass right after the HUD was updated
 const GAUGE_COLS = ['#d3c6ec', '#bcaee0', '#a495d2', '#8a79c0', '#6f5eab', '#5a4a96', '#47397f'];
 function drawGauge() {
-  const cw = dgc.clientWidth, ch = dgc.clientHeight; if (!cw || !ch) return;
+  if (!dgW && !window.ResizeObserver) { dgW = dgc.clientWidth; dgH = dgc.clientHeight; }
+  const cw = dgW, ch = dgH; if (!cw || !ch) return;
   const d = Math.max(0, p.y - (surf[Math.floor(p.x)] || SURF)), shown = depth(), bot = (Math.floor(d / 1000) + 1) * 1000;
   const y0 = 10, y1 = ch - 10, py = y0 + d / bot * (y1 - y0), night = document.body.classList.contains('night');
   const key = cw + 'x' + ch + '|' + dpr + '|' + bot + '|' + Math.round(py * 2) + '|' + shown + '|' + night;
@@ -1403,9 +1403,6 @@ function placeGains() {
 
 function ui() {
   $('#coins').textContent = money(Math.round(shownCash));
-  $('#stab').style.display = depth() >= 1 && !resetting ? 'block' : 'none';
-  { const lv = stabLv(), f = Math.min(1, mined / MINE_MAX), n = $('#stN'); if (n.textContent !== STAB[lv][0]) { n.textContent = STAB[lv][0]; n.style.color = STAB[lv][1]; $('#stF').style.background = STAB[lv][1]; }
-    $('#stF').style.width = (f * 100).toFixed(1) + '%'; $('#stC').textContent = Math.min(mined, MINE_MAX).toLocaleString('en-US') + ' / ' + MINE_MAX.toLocaleString('en-US'); }
   { const showG = fSeen || GP > 0 || fRate > 0, gs = $('#gpS'); gs.style.display = showG ? 'inline-flex' : 'none';
     if (showG) { $('#gp').textContent = fmtGP(GP); $('#gprate').textContent = fRate > 0 ? '+' + fmtR(fRate) + '/s' : ''; }
     const a = document.getElementById('fgpn'); if (a) { a.textContent = fmtGP(GP); document.getElementById('fgpr').textContent = fRate > 0 ? '+' + fmtR(fRate) + '/s' : ''; }
@@ -1419,7 +1416,7 @@ function ui() {
   if (held.indexOf(sel) >= 0 && show.indexOf(sel) < 0) show[6] = sel;
   show.sort((a, b) => a - b);
   const bc = !!uis.bag;
-  for (const id of show) bag += bc ? '<div class="row cr' + (id === sel ? ' sel' : '') + '" title="' + INFO[id].n + '">' + iconSVG(id, 22) + '<b>' + inv[id] + '</b></div>' : '<div class="row' + (id === sel ? ' sel' : '') + '">' + iconSVG(id, 22) + '<span>' + INFO[id].n + '</span><b>' + inv[id] + '</b></div>';
+  for (const id of show) bag += bc ? '<div class="row cr' + (id === sel ? ' sel' : '') + '" title="' + INFO[id].n + '">' + iconSVG(id, 22, true) + '<b>' + inv[id] + '</b></div>' : '<div class="row' + (id === sel ? ' sel' : '') + '">' + iconSVG(id, 22, true) + '<span>' + INFO[id].n + '</span><b>' + inv[id] + '</b></div>';
   if (held.length > show.length) bag += bc ? '<div class="more" title="' + (held.length - show.length) + ' more stacks">+' + (held.length - show.length) + '</div>' : '<div class="more">+' + (held.length - show.length) + ' more · tap for all</div>';
   else if (bag && !bc) bag += '<div class="more">tap to open inventory</div>';
   if (!bag) bag = bc ? '<div class="empty" title="Click blocks to dig">⛏</div>' : '<div class="empty">Click blocks to dig</div>';
@@ -2373,7 +2370,6 @@ document.addEventListener('click', e => {
   else if (m === 'settings') settingsModal();
   else if (m === 'shop') openShop();
   else if (m === 'tp') teleportTop();
-  else if (m === 'stab') { const lv = stabLv(); toast('Mine stability: ' + STAB[lv][0] + ' (' + mined.toLocaleString('en-US') + ' / ' + MINE_MAX.toLocaleString('en-US') + ' blocks mined below 2 m). At the limit the mine collapses and a new one begins'); }
   else if (m === 'doreset') { if (GP >= RESET_GP && !resetting) { GP -= RESET_GP; closeModal(); doReset(false); } }
   else if (m === 'zin') setZoom(zoomT * 1.25);
   else if (m === 'zout') setZoom(zoomT / 1.25);
@@ -2443,6 +2439,13 @@ function syncPtrs() {
 }
 cv.addEventListener('pointerdown', e => {
   if (modalOpen()) return;
+  if (settings.mode === 'pc' && e.button === 0 && e.shiftKey) {   // Shift + left click: target this block
+    const [wx, wy] = worldAt(e.clientX, e.clientY), tx = Math.floor(wx), ty = Math.floor(wy), t = getTile(tx, ty);
+    if (t && t !== T.BED && !locked(tx, ty) && Math.hypot(tx + .5 - p.x, ty + .5 - p.y) <= REACH) { pcT = { x: tx, y: ty, t0: performance.now() }; sfx.ui(); }
+    else toast(t ? 'That block is out of reach' : 'Shift + click a block to target it');
+    e.preventDefault(); return;
+  }
+  pcT = null;
   const zone = zoneOf(e.clientX);
   if (zone === 'tool') { if (tgtMode()) { const [wx, wy] = worldAt(e.clientX, e.clientY); toff = [wx - p.x, wy - p.y]; } else { mx = e.clientX; my = e.clientY; } }
   ptrs.set(e.pointerId, { zone, rbtn: e.button === 2 || (settings.mode === 'mobile' && buildMode) });
@@ -2665,7 +2668,7 @@ function setZoom(z) {
   $('#zr').textContent = (+zoomT.toFixed(2)) + '×';
   saveSettings(); sfx.zoom(zoomT);
 }
-function applyMode() { document.body.classList.toggle('mobile', settings.mode === 'mobile'); document.body.classList.toggle('tgt', tgtMode()); tmine = false; toff = null; syncTgtBtn(); clearInputs(); }
+function applyMode() { pcT = null; document.body.classList.toggle('mobile', settings.mode === 'mobile'); document.body.classList.toggle('tgt', tgtMode()); tmine = false; toff = null; syncTgtBtn(); clearInputs(); }
 function syncTgtBtn() { const b = $('#mtgt'); if (b) { b.textContent = 'Target Mining: ' + (tmine ? 'On' : 'Off'); b.classList.toggle('on', tmine); } }
 const promptEl = $('#prompt');
 function resize() {
@@ -3522,6 +3525,16 @@ function draw(time) {
     ctx.restore();
   }
 
+  if (pcT) {   // the PC target marker: coral corner brackets that breathe, so it stays readable over any ore
+    const sx = (pcT.x - camx) * TS + VW / 2, sy = (pcT.y - camy) * TS + VH / 2, k = TS * .08 + TS * .03 * Math.sin(time * 6), e0 = sx + k, e1 = sx + TS - k, f0 = sy + k, f1 = sy + TS - k, L = TS * .22;
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const [col, lw] of [['rgba(255,255,255,.95)', Math.max(4, TS * .13)], ['#e8607a', Math.max(2, TS * .07)]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+      ctx.moveTo(e0, f0 + L); ctx.lineTo(e0, f0); ctx.lineTo(e0 + L, f0); ctx.moveTo(e1 - L, f0); ctx.lineTo(e1, f0); ctx.lineTo(e1, f0 + L);
+      ctx.moveTo(e0, f1 - L); ctx.lineTo(e0, f1); ctx.lineTo(e0 + L, f1); ctx.moveTo(e1 - L, f1); ctx.lineTo(e1, f1); ctx.lineTo(e1, f1 - L); ctx.stroke();
+    }
+    ctx.restore();
+  }
   // hover + crack
   const [wx, wy] = worldAt(mx, my);
   const hx_ = Math.floor(wx), hy_ = Math.floor(wy);
@@ -6038,7 +6051,7 @@ async function boot() {
   resize(); applyMode(); applyUis(true); setZoom(settings.zoom); $('#gpI').innerHTML = gpIcon(18);
   const s = await loadSave();
   if (s && s.v === 1) { try { applySave(s); toast('Welcome back'); } catch (e) { newWorld(); } }
-  else { newWorld(); toast(settings.mode === 'mobile' ? 'Hold the screen edges to move · tap blocks to dig' : 'Click to dig · A/D move · W jump · E interact · scroll to zoom'); }
+  else { newWorld(); toast(settings.mode === 'mobile' ? 'Hold the screen edges to move · tap blocks to dig' : 'Click to dig · Shift+click to target · A/D move · W jump · E interact · scroll to zoom'); }
   ui();
   setInterval(save, 15000);
   addEventListener('visibilitychange', () => { if (document.hidden) save(); });
