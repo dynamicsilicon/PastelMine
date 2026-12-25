@@ -75,10 +75,15 @@ button,.btn{font:inherit;font-weight:800;font-size:13px;color:var(--ink);backgro
 button:hover:not(:disabled),.btn:hover{background:var(--tint);border-color:var(--coral)}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.45;cursor:default}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);border:2px solid var(--line);
+#toast{position:fixed;z-index:9999;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);border:2px solid var(--line);
   border-radius:14px;padding:9px 16px;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .3s;
   box-shadow:0 6px 18px rgba(120,100,140,.12);max-width:90vw;text-align:center}
 #toast.on{opacity:1}
+#fmenu{position:fixed;z-index:60;width:min(264px,86vw);max-height:min(58vh,340px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:var(--box);border:2px solid var(--coral);border-radius:14px;box-shadow:0 10px 28px rgba(60,40,90,.3)}
+#fmenu button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px 4px;border-radius:10px;min-width:0}
+#fmenu canvas{width:48px;height:48px}
+#fmenu small{font-size:9.5px;font-weight:800;line-height:1.1;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fmenu .own{position:absolute;top:1px;right:3px;font-size:10px;font-weight:900;background:var(--card);border-radius:8px;padding:0 4px}
 #ofx,#rbfx,#stfx{--c:#ffd23a;--lt:#fff}
 #ofx{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
 :is(#ofx,#rbfx,#stfx) .ofl{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,var(--c),transparent 72%);opacity:0;animation:oflash .7s ease-out both}
@@ -1239,7 +1244,7 @@ function gemPreview(id) {   // the Gemcyclopedia's Preview button: leave the boo
 }
 function gemPreviewEnd() {
   const st = gprev; if (!st || st.done) return; st.done = 1; clearTimeout(st.tm);
-  ['ofx', 'rbfx', 'knfx', 'gdfx', 'stfx'].forEach(n => { const e = document.getElementById(n); if (e) e.remove(); }); $('#toast').classList.remove('on');
+  ['ofx', 'rbfx', 'knfx', 'gdfx', 'stfx', 'fmenu'].forEach(n => { const e = document.getElementById(n); if (e) e.remove(); }); $('#toast').classList.remove('on');
   setTimeout(() => { st.ev.forEach(n => window.removeEventListener(n, st.h, true)); if (gprev === st) gprev = null; }, 450);   // the click that ended it is swallowed, not turned into a dig
   if (st.comp) gemFocus = st.id;
   gemModal(); if (!st.comp) $('#mbox').scrollTop = st.sc;
@@ -4736,6 +4741,7 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   pdl:   { n: 'Parfum de Lily', short: 'Parfum de Lily', d: 'A 1×1 round perfume bottle with a small white lily and bow, in honour of Lily the perfumer, whose scents weave short, gentle dreams. It has no body, so it sits on top of any other piece (or on an empty square), and it never rotates: instead it cycles through four fragrances. Indulgent (lavender): marbles in its circular 3×3 range are drawn towards it, about as hard as an Aleph-0 pulls. Repulsive (cyan): pushes them away just as hard. Cleansing (pearl): strips Enflamed, Frozen and Anguished, but never Stellar or Perfumed. Sacrifice (rose): no range; the first marble to touch the bottle is Perfumed, and the bottle is spent for that run. A marble gets each bottle\'s range effect only once, and +38 energy from each bottle the first time it enters the range or touches it. No more than five.', usd:330000000, gp:19800000, ore:[50,3] },
   rsp:   { n: 'Richter Springer', short: 'Richter Spr.', d: 'A flashy orange Springer that hits three times as hard. Hit its top face and a marble is hurled off at 3× the bounce and gains +10 energy, once per marble per Richter Springer. If the same marble hits it again it just gives a normal Springer bounce and +0 energy. A marble can use any number of different Richter Springers.', usd: 9600000, gp: 640000, ore: [36, 2] },
   pso:   { n: 'Portal-SO', short: 'Portal-SO', d: 'A deep blue arch with a swirling portal inside. A marble that rolls into one Portal-SO comes out of the other, keeping its speed, turned to leave through the other portal\'s mouth, like the Portal games. It gives no upgrade. Marbles can use it as often as they like. Only 2 Portal-SOs can be bought and placed.', usd: 14400000, gp: 960000, ore: [37, 3] },
+  phk:   { n: 'Portal-HK', short: 'Portal-HK', d: 'Exactly a Portal-SO, but pink: a fourth pair of portals for a run (the two Portal-HKs link to each other, not to the other colours). It gives no upgrade. Only 2 Portal-HKs can be bought and placed.', usd: 36000000, gp: 2400000, ore: [52, 3] },
   pcr:   { n: 'Portal-CR', short: 'Portal-CR', d: 'Exactly a Portal-SO, but green: a third pair of portals for a run (the two Portal-CRs link to each other, not to the blue or orange ones). It gives no upgrade. Only 2 Portal-CRs can be bought and placed.', usd: 21600000, gp: 1440000, ore: [41, 3] },
   psp:   { n: 'Portal-SP', short: 'Portal-SP', d: 'Exactly a Portal-SO, but orange: a second pair of portals for a run (the two Portal-SPs link to each other, not to the blue ones). It gives no upgrade. Only 2 Portal-SPs can be bought and placed.', usd: 18000000, gp: 1200000, ore: [38, 3] },
   hvg:   { n: "Heaven's Gate", short: "Heaven's Gate", d: 'A 3×3 cloud shrine with a plus-shaped tunnel and a spinning red rose in the middle. A marble that drops in through the top arm and touches the rose gains ×2.8 energy and is shot out of the left, the bottom or the right, chosen only by the moment it touches the rose (the three arrows light up in turn). Once per marble per Heaven\'s Gate, and a marble can pass up to 2 of them.', usd: 28000000, gp: 1680000, ore: [34, 3], ore2: [35, 3] },
@@ -4762,7 +4768,7 @@ const PKEYS = Object.keys(PIECES).sort((a, b) => PIECES[a].usd - PIECES[b].usd),
   isF = t => t === 'rampf' || t === 'cramf' || t === 'ast';   // these can be flipped as well as turned: 8 orientations (r bit 0 flips, r >> 1 is the quarter turns)
 const zeroPc = () => { const o = {}; for (const t of PKEYS) o[t] = 0; return o; };
 const SELICON = '<svg viewBox="0 0 24 24" width="30" height="30" style="vertical-align:middle" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14M7.6 5.4L10 3l2.4 2.4M7.6 14.6L10 17l2.4-2.4M5.4 7.6L3 10l2.4 2.4M14.6 7.6L17 10l-2.4 2.4"/><path d="M13.5 13l8 3.3-3.3 1.2-1.3 3.4z" fill="currentColor" stroke-width="1"/></svg>';
-const PMAX = { pso: 2, psp: 2, pcr: 2, pdl: 5 };   // portals come in pairs: no more than two of each kind
+const PMAX = { pso: 2, psp: 2, pcr: 2, phk: 2, pdl: 5 };   // portals come in pairs: no more than two of each kind
 const METAL = {
   ramp: { hi: '#f1f5fc', mid: '#bdc9de', lo: '#8c9bb8', edge: '#5a6a8a', line: 'rgba(255,255,255,.4)', diag: 1 },
   plat: { hi: '#fdebd0', mid: '#e0bd8e', lo: '#a97b4c', edge: '#76522d', line: 'rgba(255,248,230,.5)' },
@@ -4771,8 +4777,8 @@ const METAL = {
   cup: { hi: '#f1eaff', mid: '#c5b1f2', lo: '#8d72cc', edge: '#5a3f9d', line: 'rgba(255,255,255,.42)' }
 };
 METAL.rampf = METAL.cramp = METAL.cramf = METAL.ramp;
-const PCOL = { cul: ['#a8f6ff', '#0f9f9a'], evc: ['#f1e9ff', '#a98ee8'], idl: ['#ff8fb8', '#c3103a'], swk: ['#2a1048', '#f6c945'], ag: ['#0b1650', '#c9d0e4'], smz: ['#2fe0b0', '#ffa31a'], axm: ['#fff0f8', '#0f2a3a'], crb: ['#ff8aa6', '#b0143c'], pdl: ['#e6d8ff', '#6a3fc0'], dev: ['#ff3b52', '#14030a'], al0: ['#ffd9ee', '#7fc8ff'], al1: ['#1a1030', '#c8a0ff'], cnd: ['#ffb066', '#c4431a'], ast: ['#2a7fd8', '#0b2b78'], stl: ['#0a1e6e', '#ffd25a'], gmb: ['#c4132e', '#f0c040'], zen: ['#1a1030', '#ff7ac8'], chr: ['#fff0a8', '#1c3a8a'], chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], pcr: ['#22c06a', '#0a5a30'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#e3e7ef', '#8b93a6'], out: ['#e3e7ef', '#8b93a6'] };
-const PNAME = { cul: 'Cultivator', evc: 'Evanescence Casket', idl: "Idol's Reprise", swk: 'Shutterwalk', ag: "Aether's Gaze", smz: 'S.M.A.L.Z.', axm: 'Axium Fracture', crb: 'Crimson Bloom', in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', stl: 'Stellarella', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', chr: 'Chronostasis', gmb: "Gambler's Fallacy", zen: 'The Zenith', cnd: 'Cinderizer', ast: 'Astral Module', dev: 'Deviation', al0: 'Aleph-0', al1: 'Aleph-1', alz: 'Aleph-Z', pdl: 'Parfum de Lily', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP', pcr: 'Portal-CR' };
+const PCOL = { cul: ['#a8f6ff', '#0f9f9a'], evc: ['#f1e9ff', '#a98ee8'], idl: ['#ff8fb8', '#c3103a'], swk: ['#2a1048', '#f6c945'], ag: ['#0b1650', '#c9d0e4'], smz: ['#2fe0b0', '#ffa31a'], axm: ['#fff0f8', '#0f2a3a'], crb: ['#ff8aa6', '#b0143c'], pdl: ['#e6d8ff', '#6a3fc0'], dev: ['#ff3b52', '#14030a'], al0: ['#ffd9ee', '#7fc8ff'], al1: ['#1a1030', '#c8a0ff'], cnd: ['#ffb066', '#c4431a'], ast: ['#2a7fd8', '#0b2b78'], stl: ['#0a1e6e', '#ffd25a'], gmb: ['#c4132e', '#f0c040'], zen: ['#1a1030', '#ff7ac8'], chr: ['#fff0a8', '#1c3a8a'], chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], pcr: ['#22c06a', '#0a5a30'], phk: ['#ffc8e6', '#e0509a'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#e3e7ef', '#8b93a6'], out: ['#e3e7ef', '#8b93a6'] };
+const PNAME = { cul: 'Cultivator', evc: 'Evanescence Casket', idl: "Idol's Reprise", swk: 'Shutterwalk', ag: "Aether's Gaze", smz: 'S.M.A.L.Z.', axm: 'Axium Fracture', crb: 'Crimson Bloom', in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', stl: 'Stellarella', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', chr: 'Chronostasis', gmb: "Gambler's Fallacy", zen: 'The Zenith', cnd: 'Cinderizer', ast: 'Astral Module', dev: 'Deviation', al0: 'Aleph-0', al1: 'Aleph-1', alz: 'Aleph-Z', pdl: 'Parfum de Lily', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP', pcr: 'Portal-CR', phk: 'Portal-HK' };
 // how many of each ore it costs to switch a rate on (rarer ore = fewer, but worth far more)
 const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2, 41: 2, 42: 2, 43: 2, 44: 2, 45: 2, 46: 2, 47: 2, 48: 2, 49: 2, 50: 2, 51: 2, 52: 2, 53: 2, 54: 2, 55: 2, 56: 2, 57: 2, 58: 2, 59: 2, 60: 2, 61: 2, 62: 2, 63: 2, 64: 2, 65: 2, 66: 2, 67: 2, 68: 2, 69: 2 };
 // what each ore does for the marbles. k: start (+energy), gain (x per metre), conv (x at the Processor), upg (+Upgrader multiplier), speed (+% roll speed), size (bigger marbles + gain), marbles (+count)
@@ -4931,7 +4937,7 @@ function baseGeom(t) {
     case 'swk': return [[[0, 1], [3, 1], [3, 1 + BAR], [0, 1 + BAR]], [[0, 2 - BAR], [3, 2 - BAR], [3, 2], [0, 2]]];   // 3x3: a flat tunnel across the middle row, like the Devil's Gate
     case 'dvg': return [[[0, 1], [3, 1], [3, 1 + BAR], [0, 1 + BAR]], [[0, 2 - BAR], [3, 2 - BAR], [3, 2], [0, 2]]];   // 3x3 like the BIG-RADER: a 1-wide tunnel through the middle
     case 'hvg': return [[[0, 0], [1, 0], [1, 1], [0, 1]], [[2, 0], [3, 0], [3, 1], [2, 1]], [[0, 2], [1, 2], [1, 3], [0, 3]], [[2, 2], [3, 2], [3, 3], [2, 3]]];   // four cloud blocks leave a plus-shaped tunnel
-    case 'pso': case 'psp': case 'pcr': {   // a one-square arch with a rounded inside, open at the bottom like the Input
+    case 'pso': case 'psp': case 'pcr': case 'phk': {   // a one-square arch with a rounded inside, open at the bottom like the Input
       const out = [[[0, 0], [BAR, 0], [BAR, 1], [0, 1]], [[1 - BAR, 0], [1, 0], [1, 1], [1 - BAR, 1]]], N = 8, R = .5 - BAR, yi = x => .5 - Math.sqrt(Math.max(0, R * R - (x - .5) * (x - .5)));
       for (let k = 0; k < N; k++) { const a = BAR + (1 - 2 * BAR) * k / N, b = BAR + (1 - 2 * BAR) * (k + 1) / N; out.push([[a, 0], [b, 0], [b, yi(b)], [a, yi(a)]]); }
       return out;
@@ -6158,7 +6164,7 @@ function drawRSpr(c) {
   c.restore();
 }
 function drawPortal(c, t) {
-  const o = t === 'pso' ? { body: '#2f55d6', dark: '#14267c', glow: '#a9c8ff', mid: '#5b8cff', core: '#eaf2ff' } : t === 'pcr' ? { body: '#22c06a', dark: '#0a5a30', glow: '#aaf5c8', mid: '#3fe08a', core: '#eafff2' } : { body: '#ff9a3c', dark: '#a8500a', glow: '#ffd9a0', mid: '#ffb45a', core: '#fff3de' };
+  const o = t === 'pso' ? { body: '#2f55d6', dark: '#14267c', glow: '#a9c8ff', mid: '#5b8cff', core: '#eaf2ff' } : t === 'phk' ? { body: '#f06aaf', dark: '#a02462', glow: '#ffe3f1', mid: '#ff9ccb', core: '#fff5fa' } : t === 'pcr' ? { body: '#22c06a', dark: '#0a5a30', glow: '#aaf5c8', mid: '#3fe08a', core: '#eafff2' } : { body: '#ff9a3c', dark: '#a8500a', glow: '#ffd9a0', mid: '#ffb45a', core: '#fff3de' };
   const now = performance.now() / 1000, pair = fLay.filter(q => q.t === t).length >= 2, k = pair ? 1 : .55, R = .5 - BAR;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const bg = c.createLinearGradient(0, 0, 1, 1); bg.addColorStop(0, o.mid); bg.addColorStop(1, o.dark); c.fillStyle = bg; c.strokeStyle = o.dark; c.lineWidth = .045; rrc(c, .005, .005, .99, .995, .16); c.fill(); c.stroke();
@@ -7246,7 +7252,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'cramp' || t === 'cramf') {   // one clean outline (the slices it is built from stay invisible)
     const A = CARC(t === 'cramf' ? 1 - BAR : 1); c.beginPath(); A.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.lineTo(1, 1); c.lineTo(0, 1); c.closePath(); c.fillStyle = metalFill(c, t, [[0, 0], [1, 1]]); c.fill(); c.stroke();
   } else if (t === 'sgn') drawShotgun(c, col);
-  else if (t === 'mbl' || t === 'azf' || isDcb(t) || t === 'cul' || t === 'alz' || t === 'al0' || t === 'al1' || t === 'dev' || t === 'pdl' || t === 'hvg' || t === 'rsp' || t === 'pso' || t === 'psp' || t === 'pcr' || t === 'sta' || t === 'dvg' || t === 'chr' || t === 'gmb' || t === 'zen' || t === 'cnd' || t === 'ast' || t === 'stl' || t === 'axm' || t === 'crb' || t === 'ag' || t === 'smz' || t === 'swk' || t === 'idl' || t === 'evc' || t === 'in' || t === 'out') { /* drawn below, in its own colours */ }
+  else if (t === 'mbl' || t === 'azf' || isDcb(t) || t === 'cul' || t === 'alz' || t === 'al0' || t === 'al1' || t === 'dev' || t === 'pdl' || t === 'hvg' || t === 'rsp' || t === 'pso' || t === 'psp' || t === 'pcr' || t === 'phk' || t === 'sta' || t === 'dvg' || t === 'chr' || t === 'gmb' || t === 'zen' || t === 'cnd' || t === 'ast' || t === 'stl' || t === 'axm' || t === 'crb' || t === 'ag' || t === 'smz' || t === 'swk' || t === 'idl' || t === 'evc' || t === 'in' || t === 'out') { /* drawn below, in its own colours */ }
   else if (t === 'spin') drawSpinnerBody(c, spinT * 6.28318 * .8 * (r & 1 ? -1 : 1));
   else for (const poly of baseGeom(t)) { c.beginPath(); poly.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.closePath(); if (METAL[t]) c.fillStyle = metalFill(c, t, poly); c.fill(); c.stroke(); }
   if (METAL[t]) metalDetail(c, t);
@@ -7291,7 +7297,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'sta') { if (ev) { drawStasisEv(c); evExtraSta(c, spinT); } else drawStasis(c); }
   if (t === 'dvg') drawDevilsGate(c, drawQ);
   if (t === 'rsp') drawRSpr(c);
-  if (t === 'pso' || t === 'psp' || t === 'pcr') drawPortal(c, t);
+  if (t === 'pso' || t === 'psp' || t === 'pcr' || t === 'phk') drawPortal(c, t);
   if (t === 'alz') drawAlephZ(c);
   if (t === 'al0') drawAlephZero(c, false);
   if (t === 'al1') drawAlephZero(c, true);
@@ -7385,7 +7391,7 @@ function fStart() {
       let x0 = 99, x1 = -1, y0 = 99, y1 = -1; for (const v of w) { x0 = Math.min(x0, v[0]); x1 = Math.max(x1, v[0]); y0 = Math.min(y0, v[1]); y1 = Math.max(y1, v[1]); }
       for (let j = Math.max(0, Math.floor(y0 + 1e-6)); j <= Math.min(GH - 1, Math.floor(y1 - 1e-6)); j++) for (let i = Math.max(0, Math.floor(x0 + 1e-6)); i <= Math.min(GW - 1, Math.floor(x1 - 1e-6)); i++) grid[j * GW + i].push(w);
     }
-    if (q.t === 'idl') idls.push(q); else if (q.t === 'swk') swks.push(q); else if (q.t === 'ag') ags.push(q); else if (q.t === 'smz') smzs.push(q); else if (q.t === 'axm') axms.push(q); else if (q.t === 'crb') crbs.push(q); else if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'cul') culs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q); else if (q.t === 'azf') azfs.push(q); else if (q.t === 'dcb') dcbs.push(q); else if (q.t === 'chb') chbs.push(q); else if (q.t === 'chr') chrs.push(q); else if (q.t === 'gmb') gmbs.push(q); else if (q.t === 'zen') zens.push(q); else if (q.t === 'cnd') cnds.push(q); else if (q.t === 'ast') asts.push(q); else if (q.t === 'stl') stls.push(q); else if (q.t === 'dev') devs.push(q); else if (q.t === 'pdl') pdls.push(q); else if (q.t === 'alz' || q.t === 'al0' || q.t === 'al1') alzs.push(q); else if (q.t === 'hvg') hvgs.push(q); else if (q.t === 'sta') stas.push(q); else if (q.t === 'dvg') dvgs.push(q); else if (q.t === 'pso' || q.t === 'psp' || q.t === 'pcr') { ports.push(q); (pp[q.t] = pp[q.t] || []).push(q); }
+    if (q.t === 'idl') idls.push(q); else if (q.t === 'swk') swks.push(q); else if (q.t === 'ag') ags.push(q); else if (q.t === 'smz') smzs.push(q); else if (q.t === 'axm') axms.push(q); else if (q.t === 'crb') crbs.push(q); else if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'cul') culs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q); else if (q.t === 'azf') azfs.push(q); else if (q.t === 'dcb') dcbs.push(q); else if (q.t === 'chb') chbs.push(q); else if (q.t === 'chr') chrs.push(q); else if (q.t === 'gmb') gmbs.push(q); else if (q.t === 'zen') zens.push(q); else if (q.t === 'cnd') cnds.push(q); else if (q.t === 'ast') asts.push(q); else if (q.t === 'stl') stls.push(q); else if (q.t === 'dev') devs.push(q); else if (q.t === 'pdl') pdls.push(q); else if (q.t === 'alz' || q.t === 'al0' || q.t === 'al1') alzs.push(q); else if (q.t === 'hvg') hvgs.push(q); else if (q.t === 'sta') stas.push(q); else if (q.t === 'dvg') dvgs.push(q); else if (q.t === 'pso' || q.t === 'psp' || q.t === 'pcr' || q.t === 'phk') { ports.push(q); (pp[q.t] = pp[q.t] || []).push(q); }
   }
   const marbles = []; for (let i = 0; i < M.N; i++) marbles.push({ at: i * .6, k: i, st: 'wait', x: 0, y: 0, vx: 0, vy: 0, e: M.start, r: M.r, used: new Set(), cs: new Map(), fl: 0, sg: 0, sgt: 0, sgv: 0, mb: 0, az: 0, cap: null, alz: 0, am: new Map(), hv: 0, pcd: 0, pq: null, fr: 0, ang: 0, sw: null, swn: 0, irq: null, ird: 0, dv: 0, dvq: null, dvt: 0, dvd: 1, dvx: 0, cb: 0, gl: null, cr: 0, gf: 0, zn: 0, fe: 0, fp: 0, cn: 0, sx: 0, dn: 0, pu: 0, pf: new Map(), rp: 0, du: null, id: i });
   fsim = { idls, irf: new Map(), irh: new Map(idls.map(q => [q, new Array(8).fill(-9)])), irr: new Map(idls.map(q => [q, []])), swks, swf: new Map(), ags, smzs, agf: new Map(), smf: new Map(), culs, cuf: new Map(culs.map(q => [q, new Array(7).fill(-9)])), axms, crbs, nid: M.N, ax: new Map(), rxs: new Set(), cols: fMarbleCols(fOre), t: 0, M, grid, upgs, cups, bsts, lzs, bigs, spins, ffls, sgs, mbls, cams, azfs, dcbs, chbs, chrs, chr: null, gmbs, zens, cnds, asts, stls, stl: new Map(), devs, pdls, pgone: new Set(), dsl: new Map(), ign: new Map(), ast: new Map(), zmul: zenMul(fPc.zen | 0), alzs, hvgs, ports, pp, stas, dvgs, flashes: [], cst: new Map(cams.map(q => [q, { cap: null, ct: 0, paid: 0 }])), inp, out, dir: [[0, 1], [-1, 0], [0, -1], [1, 0]][inp.r], marbles, total: 0, done: false, acc: 0, pops: [], quiet: false };
@@ -7632,7 +7638,7 @@ function fStep(S) {
       const dx = m.x - q.x - .5, dy = m.y - q.y - .5; if (dx * dx + dy * dy > .09) continue;
       const o = pr[0] === q ? pr[1] : pr[0], n1 = rotV(q.r, 0, 1), n2 = rotV(o.r, 0, 1), an = Math.atan2(n2[1], n2[0]) - Math.atan2(-n1[1], -n1[0]), co = Math.cos(an), si = Math.sin(an);
       let vx = m.vx * co - m.vy * si, vy = m.vx * si + m.vy * co; const al = vx * n2[0] + vy * n2[1]; if (al < 2.4) { vx += (2.4 - al) * n2[0]; vy += (2.4 - al) * n2[1]; }
-      if (!S.quiet) { const k = q.t === 'pso' ? 'pb' : q.t === 'pcr' ? 'pg' : 'po'; S.flashes.push({ x: q.x + .5, y: q.y + .5, t: 0, k, d: .4 }, { x: o.x + .5, y: o.y + .5, t: 0, k, d: .4 }); sfx.fport(); }
+      if (!S.quiet) { const k = q.t === 'pso' ? 'pb' : q.t === 'pcr' ? 'pg' : q.t === 'phk' ? 'pk' : 'po'; S.flashes.push({ x: q.x + .5, y: q.y + .5, t: 0, k, d: .4 }, { x: o.x + .5, y: o.y + .5, t: 0, k, d: .4 }); sfx.fport(); }
       m.x = o.x + .5 + n2[0] * .22; m.y = o.y + .5 + n2[1] * .22; m.vx = vx; m.vy = vy; m.pq = o; m.pcd = .25; break;
     }
     for (const q of S.hvgs) {   // Heaven's Gate: in through the top arm, touch the rose and be shot out of the left, bottom or right, by the moment of touching
@@ -7875,7 +7881,8 @@ function energyFor(y) {
 }
 function fmtEn(v) {
   if (!isFinite(v)) return 'out of reach';
-  if (v >= 1e15) return v.toExponential(3).replace('e+', ' × 10^');
+  if (v >= 1e36) return v.toExponential(3).replace('e+', ' × 10^');
+  if (v >= 1e15) { const K = [[1e33, 'Dc'], [1e30, 'Nn'], [1e27, 'Of'], [1e24, 'Sp'], [1e21, 'Sx'], [1e18, 'Qn'], [1e15, 'Qd']]; for (const [k, u] of K) if (v >= k) return (Math.round(v / k * 100) / 100).toString() + ' ' + u; }
   if (v < 100) return (Math.round(v * 100) / 100).toLocaleString('en-US');
   const full = Math.ceil(v).toLocaleString('en-US'), U = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M']];
   for (const [k, u] of U) if (v >= k) return full + ' (≈ ' + (v / k).toFixed(2).replace(/\.?0+$/, '') + ' ' + u + ')';
@@ -7949,6 +7956,34 @@ function fPlace(x, y) {
   }
   fEdit(); sfx.place();
 }
+/* mobile: press and hold an empty tile to pick a piece for it from a list */
+let fCellSel = null, fLP = null;
+function fMenuClose() { const m = document.getElementById('fmenu'); if (m) m.remove(); fCellSel = null; }
+function fMenuOpen(cx, cy, cvs) {
+  fMenuClose(); fCellSel = [cx, cy];
+  const items = ['in', 'out'].concat(PKEYS.filter(t => fPc[t] > 0 && fStock(t) > 0)), m = document.createElement('div'); m.id = 'fmenu';
+  m.innerHTML = items.map(t => '<button data-fmp="' + t + '"><canvas data-pc="' + t + '" width="72" height="72"></canvas>' + (t === 'in' || t === 'out' ? '' : '<span class="own">×' + fStock(t) + '</span>') + '<small>' + (PIECES[t] ? (PIECES[t].short || PIECES[t].n) : t === 'in' ? 'Input' : 'Processor') + '</small></button>').join('');
+  document.body.appendChild(m); paintPieceIcons();
+  const r = cvs.getBoundingClientRect(), spR = innerWidth - 8 - (r.left + (cx + 1) * fCs + 8), spL = r.left + cx * fCs - 16, onR = spR >= spL;
+  m.style.width = Math.max(204, Math.min(264, onR ? spR : spL)) + 'px'; const W = m.offsetWidth, H = m.offsetHeight;
+  let left = onR ? r.left + (cx + 1) * fCs + 8 : r.left + cx * fCs - W - 8; left = Math.max(8, Math.min(innerWidth - W - 8, left));
+  m.style.left = left + 'px'; m.style.top = Math.max(8, Math.min(innerHeight - H - 8, r.top + cy * fCs - 20)) + 'px';
+  m.addEventListener('pointerdown', e => e.stopPropagation());
+  m.addEventListener('click', e => { const b = e.target.closest('[data-fmp]'); if (b) fMenuPick(b.dataset.fmp, cx, cy); });
+  setTimeout(() => document.addEventListener('pointerdown', fMenuAway, { once: true, capture: true }), 0);
+}
+function fMenuAway(e) { const m = document.getElementById('fmenu'); if (m && m.contains(e.target)) { document.addEventListener('pointerdown', fMenuAway, { once: true, capture: true }); return; } fMenuClose(); }
+function fMenuPick(t, cx, cy) {
+  fMenuClose();
+  if (fsim && !fsim.done) return;
+  const mask = rotMask(t), ex = t === 'in' || t === 'out' ? fLay.find(q => q.t === t) : null, rots = [];
+  for (let k = 0; k <= mask; k++) { const r = ((fRot & mask) + k) & mask; if (rots.indexOf(r) < 0) rots.push(r); }
+  let hit = null;
+  for (const r of rots) { const dm = pdim(t, r), x = Math.min(cx, GW - dm[0]), y = Math.min(cy, GH - dm[1]); if (x >= 0 && y >= 0 && fFits(t, x, y, ex, r)) { hit = [r, x, y]; break; } }
+  if (!hit) outer: for (const r of rots) { const dm = pdim(t, r); for (let y = cy - dm[1] + 1; y <= cy; y++) for (let x = cx - dm[0] + 1; x <= cx; x++) if (x >= 0 && y >= 0 && x + dm[0] <= GW && y + dm[1] <= GH && fFits(t, x, y, ex, r)) { hit = [r, x, y]; break outer; } }
+  if (!hit) { toast('The ' + (PNAME[t] || (PIECES[t] && PIECES[t].n) || t) + ' can\'t fit there'); return; }
+  const oT = fTool, oR = fRot; fTool = t; fRot = hit[0]; fPlace(hit[1], hit[2]); fRot = oR; if (fTool === t) fTool = oT; fPanel();
+}
 function fRemoveMulti() { const g = fMulti; fMulti = []; fLay = fLay.filter(q => !g.includes(q)); fSel = null; fEdit(); sfx.place(); }
 const fFitsGroup = (g, dx, dy) => { for (const q of g) { const d = pdim(q.t, q.r), nx = q.x + dx, ny = q.y + dy; if (nx < 0 || ny < 0 || nx + d[0] > GW || ny + d[1] > GH) return false; for (let j = 0; j < d[1]; j++) for (let i = 0; i < d[0]; i++) { const o = fAtT(q.t, nx + i, ny + j); if (o && !g.includes(o)) return false; } } return true; };
 function fRemove(q) { const i = fLay.indexOf(q); if (i < 0) return; fLay.splice(i, 1); if (fSel === q) fSel = null; fMulti = fMulti.filter(o => o !== q); fEdit(); sfx.place(); }
@@ -8004,6 +8039,7 @@ function pieceInfo(t, ev) {
     hvg: 'Upgrade: ×2.8 energy to a marble that drops in through the top arm and touches the rose, once per marble per Heaven\'s Gate (up to 2 of them per marble). It is then shot out of the left, the bottom or the right, whichever of the three arrows is lit at the moment it touches the rose.',
     rsp: 'Upgrade: the first hit on its top face hurls a marble off at 3× the Springer\'s bounce and gives +10 energy, once per marble per Richter Springer. A second hit from the same marble is a normal Springer bounce with +0 energy. Any other hit is a plain plank.',
     pso: 'Teleports: a marble that rolls into one Portal-SO comes out of the other, keeping its speed and turning to leave through the other\'s mouth. Gives no energy. Needs both portals placed (2 at most).',
+    phk: 'Teleports: exactly like the Portal-SO but its own pink pair. Gives no energy. Needs both portals placed (2 at most).',
     pcr: 'Teleports: exactly like the Portal-SO but its own green pair. Gives no energy. Needs both portals placed (2 at most).',
     psp: 'Teleports: exactly like the Portal-SO but its own orange pair. Gives no energy. Needs both portals placed (2 at most).',
     chb: 'Upgrade: corrupts a marble that drops in from the top (it glitches and its energy readout shows garbage) until it comes out of the hole at the bottom, where it gets a random multiplier: ×0 10%, ×1.5 10%, ×2 20%, ×3 40%, ×4 10%, ×6 10%. Once per marble per Chromobowl, and a marble can use at most 3 Chromobowls. A marble that leaves any other way is restored, with no multiplier. It only turns upright or upside down.',
@@ -8105,16 +8141,21 @@ function factoryModal() {
       if (q && fMulti.includes(q)) { fDrag = { q, from: c, group: fMulti.slice() }; return; }   // grab the whole selection
       if (q) { fMulti = []; fDrag = { q, from: c, was: fSel === q }; fSel = q; fPanel(); return; }
       const r = cvs.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;   // empty space: start a selection box
-      fBox = { x0: px, y0: py, x1: px, y1: py, moved: false }; return;
+      fBox = { x0: px, y0: py, x1: px, y1: py, moved: false };
+      if (settings.mode === 'mobile') { if (fLP) clearTimeout(fLP.t); fLP = { x: e.clientX, y: e.clientY, t: setTimeout(() => { fLP = null; fBox = null; fDrag = null; if (!(fsim && !fsim.done)) { fMenuOpen(c[0], c[1], cvs); if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) {} } }, 480) }; }
+      return;
     }
     fPlace(c[0], c[1]);
   });
   cvs.addEventListener('pointermove', e => {
     fHover = cell(e);
+    if (fLP && Math.hypot(e.clientX - fLP.x, e.clientY - fLP.y) > 10) { clearTimeout(fLP.t); fLP = null; }
     if (fBox) { const r = cvs.getBoundingClientRect(); fBox.x1 = Math.max(0, Math.min(GW * fCs, e.clientX - r.left)); fBox.y1 = Math.max(0, Math.min(GH * fCs, e.clientY - r.top)); if (Math.hypot(fBox.x1 - fBox.x0, fBox.y1 - fBox.y0) > 5) fBox.moved = true; }
   });
   cvs.addEventListener('pointerleave', () => { if (!fDrag) fHover = null; });
+  cvs.addEventListener('pointercancel', () => { if (fLP) { clearTimeout(fLP.t); fLP = null; } });
   cvs.addEventListener('pointerup', e => {
+    if (fLP) { clearTimeout(fLP.t); fLP = null; }
     if (fBox) {   // finish the selection box: everything it touches is selected
       const b = fBox; fBox = null;
       if (!b.moved) { fSel = null; fMulti = []; fPanel(); return; }
@@ -8213,6 +8254,7 @@ function fDraw(cvs) {
     else if (fTool !== 'move' && fTool !== 'erase' && !fAtT(fTool, fHover[0], fHover[1])) { const fr = fRot & rotMask(fTool), dm = pdim(fTool, fr), ax = Math.min(fHover[0], GW - dm[0]), ay = Math.min(fHover[1], GH - dm[1]); if (fFits(fTool, ax, ay, null, fr)) { if (fTool === 'pdl') drawQ = { t: 'pdl', r: fr, x: ax, y: ay }; drawPiece(c, fTool, fRot & rotMask(fTool), ax * s, ay * s, s, .45); drawQ = null; } }
     else if (fTool === 'erase' && fAtP(fHover[0], fHover[1])) { c.fillStyle = 'rgba(244,160,160,.4)'; c.fillRect(fHover[0] * s, fHover[1] * s, s, s); }
   }
+  if (fCellSel) { c.fillStyle = 'rgba(240,106,175,.22)'; c.fillRect(fCellSel[0] * s, fCellSel[1] * s, s, s); c.strokeStyle = '#e0509a'; c.lineWidth = 2; c.setLineDash([5, 3]); c.strokeRect(fCellSel[0] * s + 1, fCellSel[1] * s + 1, s - 2, s - 2); c.setLineDash([]); }
   if (fBox && fBox.moved) { const bx = Math.min(fBox.x0, fBox.x1), by = Math.min(fBox.y0, fBox.y1), bw = Math.abs(fBox.x1 - fBox.x0), bh = Math.abs(fBox.y1 - fBox.y0); c.fillStyle = 'rgba(244,160,160,.18)'; c.fillRect(bx, by, bw, bh); c.strokeStyle = '#e07878'; c.lineWidth = 1.5; c.strokeRect(bx + .5, by + .5, bw, bh); }
   if (fEdPops.length) { const now = performance.now(); fEdPops = fEdPops.filter(p => now - p.t0 < 1000); for (const p of fEdPops) { const u = (now - p.t0) / 1000; c.save(); c.globalAlpha = 1 - u; c.font = '800 ' + Math.round(s * .4) + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = 'rgba(40,20,60,.7)'; c.fillStyle = p.c; const px = Math.max(s * 1.2, Math.min((GW - 1.2) * s, p.x * s)), py = p.y * s - u * s * .9; c.strokeText(p.txt, px, py); c.fillText(p.txt, px, py); c.restore(); } }
   if (fGrowT) {   // the freshly added columns: a pink shimmer that fades, a light sweep and a few sparkles
@@ -8442,7 +8484,7 @@ function fDraw(cvs) {
         for (let a = 0; a < 10; a++) { const an = a * .6283 + .3, r0 = s * (.15 + .9 * ez) * big, r1 = r0 + s * .22 * k * big; c.beginPath(); c.moveTo(fx0 + Math.cos(an) * r0, fy0 + Math.sin(an) * r0); c.lineTo(fx0 + Math.cos(an) * r1, fy0 + Math.sin(an) * r1); c.stroke(); }
         continue;
       }
-      const pal = ({ dc: ['250,255,220', '190,240,40', '120,180,0', '225,255,120'], pb: ['225,236,255', '110,160,255', '40,80,230', '170,200,255'], pg: ['230,255,235', '90,230,140', '20,150,70', '160,255,190'], po: ['255,244,225', '255,170,70', '220,100,0', '255,210,130'], rs: ['255,245,220', '255,170,60', '220,100,0', '255,210,130'], hv: ['255,240,246', '255,120,160', '200,30,80', '255,190,210'], ic: ['245,252,255', '160,210,255', '90,150,240', '210,235,255'], ml: ['255,245,220', '255,190,90', '230,120,20', '255,220,150'], dv: ['255,235,235', '255,50,70', '150,0,30', '255,160,170'], cg: ['230,255,240', '34,224,122', '0,120,60', '150,255,200'], ck: ['255,253,228', '255,226,110', '40,70,170', '255,246,170'] })[f.k] || ['235,250,255', '90,190,255', '40,110,255', '160,225,255'];
+      const pal = ({ dc: ['250,255,220', '190,240,40', '120,180,0', '225,255,120'], pb: ['225,236,255', '110,160,255', '40,80,230', '170,200,255'], pg: ['230,255,235', '90,230,140', '20,150,70', '160,255,190'], pk: ['255,240,248', '255,150,205', '210,70,140', '255,200,230'], po: ['255,244,225', '255,170,70', '220,100,0', '255,210,130'], rs: ['255,245,220', '255,170,60', '220,100,0', '255,210,130'], hv: ['255,240,246', '255,120,160', '200,30,80', '255,190,210'], ic: ['245,252,255', '160,210,255', '90,150,240', '210,235,255'], ml: ['255,245,220', '255,190,90', '230,120,20', '255,220,150'], dv: ['255,235,235', '255,50,70', '150,0,30', '255,160,170'], cg: ['230,255,240', '34,224,122', '0,120,60', '150,255,200'], ck: ['255,253,228', '255,226,110', '40,70,170', '255,246,170'] })[f.k] || ['235,250,255', '90,190,255', '40,110,255', '160,225,255'];
       const bg = c.createRadialGradient(fx0, fy0, 0, fx0, fy0, s * (.4 + 1.3 * ez)); bg.addColorStop(0, 'rgba(' + pal[0] + ',' + .85 * k + ')'); bg.addColorStop(.35, 'rgba(' + pal[1] + ',' + .5 * k + ')'); bg.addColorStop(1, 'rgba(' + pal[2] + ',0)');
       c.fillStyle = bg; c.beginPath(); c.arc(fx0, fy0, s * (.4 + 1.3 * ez), 0, 7); c.fill();
       c.strokeStyle = 'rgba(' + pal[3] + ',' + k + ')'; c.lineWidth = Math.max(1.5, s * .05 * k); c.beginPath(); c.arc(fx0, fy0, s * (.2 + 1.1 * ez), 0, 7); c.stroke();
