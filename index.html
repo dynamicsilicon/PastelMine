@@ -627,7 +627,8 @@ body.mobile #fhot .hk{display:none}
 .fmore{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;border-radius:12px;padding:0}.fmore span{font-size:11px}
 #fdrawer{display:none;width:min(720px,100%);max-height:min(40vh,330px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 #fdrawer.on{display:block}
-#facts{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#facts,#fundo{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#fundo .fact{min-width:74px;justify-content:center}.fact:disabled{opacity:.45}
 .fact{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:11px;font-size:12px;background:var(--card)}
 .fact.on{border-color:var(--coral);background:var(--tint)}.fact.warn{border-color:#d96a6a;background:var(--nobg)}
 .fact.exit{border-color:#6cc58a}
@@ -639,15 +640,17 @@ body.fbuild #fhelpbtn{display:none}
 body.mobile #fhelpbtn{right:14px;bottom:158px;height:40px}
 #fhelp{position:fixed;z-index:5;right:14px;bottom:76px;max-width:300px;max-height:calc(100vh - 240px);overflow:hidden;pointer-events:none;text-align:right;font-size:12px;line-height:1.45;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 6px var(--card),0 0 8px var(--card)}
 #fhelp h4{margin:6px 0 1px;font-size:13px}#fhelp b{font-weight:900}#fhelp div{font-weight:700}
-@media(max-width:1320px){body.fbuild #fhelp{bottom:150px}}
+@media(max-width:1320px){body.fbuild #fhelp{bottom:186px}}
 body.mobile #fhelp{right:10px;bottom:204px;max-width:min(300px,78vw);font-size:11px;max-height:calc(100vh - 300px)}
-body.mobile.fbuild #fhelp{bottom:160px}
+body.mobile.fbuild #fhelp{bottom:196px;max-height:calc(100vh - 300px)}
 body.mobile .fact{padding:6px 8px}body.mobile .fact span{font-size:11px}
-body.fbuild #toast{bottom:176px}
+body.fbuild #toast{bottom:212px}
 @media(max-width:560px){#fmp{max-height:44vh}
 #fhot{width:100%;gap:3px;padding:4px;overflow:visible}#fhot .ftool,#fhot .fmore{flex:1 1 0;width:auto;min-width:0;height:54px;padding:2px}
 #fhot .ftool canvas{width:32px;height:32px}#fhot .ftool span:last-child:not(.own){display:none}#fhot .own{font-size:9px;padding:0 3px;right:1px;top:1px}.fmore span{font-size:9px}
 body.fbuild .fchip{left:12px;transform:none;top:116px}}
+body.fx-med *,body.fx-low *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.an-med .sweep,body.an-med .pulse,body.an-med .gipshine,body.an-low .sweep,body.an-low .pulse,body.an-low .tw,body.an-low .gipshine,body.an-low .gipglow,body.an-low #prompt{animation:none!important}
 </style>
 </head>
 <body>
@@ -673,7 +676,7 @@ body.fbuild .fchip{left:12px;transform:none;top:116px}}
   <button id="fmodebtn" data-fbuild>🔧 Build mode <kbd>F</kbd></button>
   <div id="frunchip" class="fchip"></div>
   <div id="fmp" class="card"><div id="fmph"></div><div id="fpanel" class="fpanel"></div></div>
-  <div id="fdock"><div id="fdrawer" class="card"></div><div id="facts"></div><div id="fhot" class="card"></div></div>
+  <div id="fdock"><div id="fdrawer" class="card"></div><div id="facts"></div><div id="fundo"></div><div id="fhot" class="card"></div></div>
   <button id="fhelpbtn" data-fhelp>❔ Controls</button><div id="fhelp"></div>
 </div>
 <div id="prompt" data-m="shop"><kbd>E</kbd><span>Open shop</span></div>
@@ -1032,7 +1035,7 @@ const unb64 = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i
 function snapshot() {
   const ch = {};
   for (const k of mod) ch[k] = b64(chunks.get(k));
-  return { v: 1, xo: XO, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r, ev: q.ev ? 1 : 0 })), ga: gemAll, gc: gemCompact, fe: fExp, fz: 1, cph: settings.cphold, us: { b: uis.bag, s: uis.side, d: uis.dg, p: uis.pr }, gi: gip, gx: gipX, fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
+  return { v: 1, xo: XO, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r, ev: q.ev ? 1 : 0 })), ga: gemAll, gc: gemCompact, fe: fExp, fz: 1, cph: settings.cphold, an: settings.anim, ef: settings.efx, us: { b: uis.bag, s: uis.side, d: uis.dg, p: uis.pr }, gi: gip, gx: gipX, fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
 }
 function idb() {
   return new Promise((res, rej) => {
@@ -1135,6 +1138,8 @@ function applySave(s) {
   mined = Math.max(0, +s.mn || 0); lastStabLv = stabLv(); lastStabK = Math.floor(mined / 1000); resetting = false;
   recalcEff();
   if (isFinite(s.cph)) { settings.cphold = Math.max(.3, Math.min(3, +s.cph)); saveSettings(); }
+  if (LVLS.includes(s.an) || LVLS.includes(s.ef)) { if (LVLS.includes(s.an)) settings.anim = s.an; if (LVLS.includes(s.ef)) settings.efx = s.ef; saveSettings(); }
+  applyPerf();
   gemAll = s.ga ? 1 : 0; gemCompact = s.gc ? 1 : 0;
   { const u = s.us || {}; uis.bag = u.b ? 1 : 0; uis.side = u.s ? 1 : 0; uis.dg = u.d ? 1 : 0; uis.pr = u.p ? 1 : 0; applyUis(true); }
   shownCash = cash;
@@ -1224,13 +1229,13 @@ function mine(x, y, noBlast, insta) {
   if (insta) {   // instant break: a flash, a square shockwave and a spray of fast shards
     sfx.crunch(t);
     snaps.push({ x: x + .5, y: y + .5, t: 0, c: col });
-    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + Math.random() * .4, v = 5 + Math.random() * 5; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, life: .28 + Math.random() * .12, c: i % 3 ? col : '#ffffff' }); }
+    for (let i = 0, n = fxN(12); i < n; i++) { const a = i / n * 6.283 + Math.random() * .4, v = 5 + Math.random() * 5; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, life: .28 + Math.random() * .12, c: i % 3 ? col : '#ffffff' }); }
   } else sfx.breakBlock(t);
-  for (let i = 0; i < 7; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, life: .5 + Math.random() * .3, c: col });
+  for (let i = 0, n = eLo() ? (insta ? 0 : 1) : fxN(7); i < n; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, life: .5 + Math.random() * .3, c: col });
   if (INFO[t].chest) {
     const kd = pickBook(INFO[t].ck, y - surf[x]);
     books.push({ id: bookSeq++, ench: null, k: kd });
-    for (let i = 0; i < 16 + kd * 6; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 8, vy: -Math.random() * 7 - 1, life: .9, c: i % 3 ? '#f5d878' : BOOKS[kd].cover });
+    for (let i = 0, n = fxN(16 + kd * 6); i < n; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 8, vy: -Math.random() * 7 - 1, life: .9, c: i % 3 ? '#f5d878' : BOOKS[kd].cover });
     sfx.chest(kd); toast('You found ' + article(BOOKS[kd].n) + ' ' + BOOKS[kd].n + '! Take it to the Enchanter');
     ui(); return;
   }
@@ -1241,7 +1246,7 @@ function mine(x, y, noBlast, insta) {
     const L = Math.max(0, EFF.luck) / 100, whole = Math.floor(L);
     n += whole + (Math.random() < L - whole ? 1 : 0);
     if (n > 1) sfx.lucky();
-    if (n > 1) for (let i = 0; i < 8; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 6, vy: -Math.random() * 5 - 1, life: .7, c: '#ffe27a' });
+    if (n > 1) for (let i = 0, k = fxN(8); i < k; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 6, vy: -Math.random() * 5 - 1, life: .7, c: '#ffe27a' });
     if (!found[t]) { found[t] = 1; firstShow(t, x, y); }
     else if (t === 45) ammoBurst(x, y, 26, .8);
     else if (t === 51) stellarBurst(x, y, 24, .8);
@@ -1273,7 +1278,7 @@ function nearestOre(id, x, y) {
   }
   return best;
 }
-function ammoBurst(x, y, n, pw) {   // rainbow sparks fly out of a mined Ammolite
+function ammoBurst(x, y, n, pw) { if (eLo()) { sfx.ammo(0); return; } n = fxN(n);   // rainbow sparks fly out of a mined Ammolite
   for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = (1.5 + Math.random() * 7) * pw; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, life: .8 + Math.random() * .9, c: 'hsl(' + (((i * 29) + Math.random() * 40) % 360 | 0) + ',100%,66%)' }); }
   sfx.ammo(0);
 }
@@ -1296,7 +1301,7 @@ function ammoFirst(x, y) {   // the very first Ammolite: a big rainbow burst, a 
   sfx.ammo(1); toast('New ore discovered: Ammolite!');
   const el = document.createElement('div'); el.id = 'rbfx'; el.innerHTML = '<div class="rbsw"></div><div class="rbbn"><small>NEW ORE DISCOVERED</small><b>Ammolite</b><i>the first ore below 4000 m</i></div>'; bigFirst(el, 45, '#9fe8ff', '#fff'); document.body.appendChild(el); setTimeout(() => el.remove(), 5200); for (let k = 0; k < 2; k++) setTimeout(() => ammoBurst(x, y, 50, 1.3), 900 + k * 260); sfx.big(0);
 }
-function kanaBurst(x, y, n, pw) {   // pink and white sparks, a few deep-red petals and rising notes fly out of a mined Kanamoria
+function kanaBurst(x, y, n, pw) { if (eLo()) return; n = fxN(n);   // pink and white sparks, a few deep-red petals and rising notes fly out of a mined Kanamoria
   const cs = ['#fff', '#ffc2d8', '#ff8ab8', '#c2214c', '#ffe0ec'];
   for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = (1.5 + Math.random() * 7) * pw; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, life: .8 + Math.random() * .9, c: cs[i % 5] }); }
   for (let i = 0; i < 5; i++) parts.push({ x: x + .5 + (i - 2) * .15, y: y + .5, vx: (i - 2) * .6, vy: -4 - i * .5, life: 1.2, c: '#fff' });
@@ -1309,7 +1314,16 @@ function kanaFirst(x, y) {   // the first Kanamoria, the first ore below 6000 m:
   document.body.appendChild(el); setTimeout(() => el.remove(), 7400); for (let k = 0; k < 3; k++) setTimeout(() => kanaBurst(x, y, 60, 1.4), 1000 + k * 300);
 }
 const FIRST_MS = { 45: 5200, 51: 5600, 59: 7400, 65: 11200 };   // how long each ore's first-find show runs (every other ore: 3 s)
-function firstShow(t, x, y) { if (t === 45) ammoFirst(x, y); else if (t === 51) stellarFirst(x, y); else if (t === 59) kanaFirst(x, y); else if (t === 65) gordFirst(x, y); else oreFirst(t, x, y); }
+function simpleFirst(t, x, y) {   // Medium / Low effects: the banner (Medium adds one flash and a few sparks)
+  const I = INFO[t], ok = v => v && /^(#|rgb|hsl)/.test(v), c = ok(I.glow) ? I.glow : ok(I.o) ? I.o : '#ffd23a';
+  if (!eLo()) chips(x, y, t, 30);
+  sfx.discover(t); toast('New ore discovered: ' + I.n + '!');
+  document.querySelectorAll('#ofx').forEach(e => e.remove());
+  const el = document.createElement('div'); el.id = 'ofx'; el.style.setProperty('--c', c); el.style.setProperty('--lt', ok(I.lt) ? I.lt : '#fff');
+  el.innerHTML = (eLo() ? '' : '<div class="ofl"></div>') + '<div class="obn">' + iconSVG(t, 44, true) + '<div><small>NEW ORE DISCOVERED</small><b>' + I.n + '</b></div></div>';
+  document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
+}
+function firstShow(t, x, y) { if (!eHi()) return simpleFirst(t, x, y); if (t === 45) ammoFirst(x, y); else if (t === 51) stellarFirst(x, y); else if (t === 59) kanaFirst(x, y); else if (t === 65) gordFirst(x, y); else oreFirst(t, x, y); }
 let gprev = null;
 function gemPreview(id) {   // the Gemcyclopedia's Preview button: leave the book, play the ore's first-find show on the main screen, and come back to the same spot when it ends or the player clicks anywhere
   if (gprev) return;
@@ -1331,7 +1345,7 @@ function gemPreviewEnd() {
   if (st.comp) gemFocus = st.id;
   gemModal(); if (!st.comp) $('#mbox').scrollTop = st.sc;
 }
-function gordBurst(x, y, n, pw) {   // white, black, royal-red and gold sparks fly out of a mined Gordiane, with a few gold lash streaks
+function gordBurst(x, y, n, pw) { if (eLo()) return; n = fxN(n);   // white, black, royal-red and gold sparks fly out of a mined Gordiane, with a few gold lash streaks
   const cs = ['#ffffff', '#1a1a22', '#d4102e', '#f0c040', '#b8b8c4', '#ff3a5c'];
   for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = (1.5 + Math.random() * 7) * pw; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, life: .8 + Math.random() * .9, c: cs[i % 6] }); }
   for (let i = 0; i < 7; i++) { const a = i * .8976 - 1.5708; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * 9 * pw, vy: Math.sin(a) * 9 * pw - 1, life: .55, c: '#f0c040' }); }
@@ -1349,7 +1363,7 @@ function gordFirst(x, y) {   // the first Gordiane, the first ore below 7000 m a
   el.innerHTML = '<div class="gdp gdp1"></div><div class="gdp gdp2"></div><div class="gdsmw"><div class="gdsm"></div></div><div class="gdbm gb1"></div><div class="gdbm gb2"></div><div class="gdbm gb3"></div>' + rg + wh + '<div class="gdrain">' + st + '</div><div class="gdbn"><small>NEW ORE DISCOVERED</small><b>Gordiane</b><i>the first ore below 7000 m \u00b7 the officer takes command</i></div>'; bigFirst(el, 65, '#d4102e', '#ffffff');
   document.body.appendChild(el); setTimeout(() => el.remove(), 11200); for (let k = 0; k < 4; k++) setTimeout(() => gordBurst(x, y, 60, 1.5), 1000 + k * 320);
 }
-function stellarBurst(x, y, n, pw) {   // golden and sky-blue sparks fly out of a mined Stellarite, with a comet-tail streak
+function stellarBurst(x, y, n, pw) { if (eLo()) { sfx.suisei(0); return; } n = fxN(n);   // golden and sky-blue sparks fly out of a mined Stellarite, with a comet-tail streak
   for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = (1.5 + Math.random() * 7) * pw; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, life: .8 + Math.random() * .9, c: i % 3 ? '#ffd23a' : i % 3 === 0 && i % 2 ? '#8fd8ff' : '#fff6c8' }); }
   for (let i = 0; i < 6; i++) parts.push({ x: x + .5 - i * .1, y: y + .5 - i * .08, vx: 7 * pw, vy: 5.5 * pw, life: .5 - i * .05, c: i % 2 ? '#ffe9a0' : '#8fd8ff' });
   sfx.suisei(0);
@@ -1378,7 +1392,7 @@ function drawPings() {
       const k = Math.min(dx > 0 ? (Rr - cx0) / dx : dx < 0 ? (L - cx0) / dx : 1e9, dy > 0 ? (Bt - cy0) / dy : dy < 0 ? (Tp - cy0) / dy : 1e9);
       px = cx0 + dx * k; py = cy0 + dy * k;
     }
-    for (let r = 0; r < 3; r++) {   // ripples, one after another
+    for (let r = 0, nr = eHi() ? 3 : eLo() ? 0 : 1; r < nr; r++) {   // ripples, one after another
       const ph = ((q.t * .8 - r * .33) % 1 + 1) % 1; if (q.t * .8 - r * .33 < 0) continue;
       ctx.strokeStyle = col; ctx.globalAlpha = Math.max(0, fade) * (1 - ph) * .8; ctx.lineWidth = Math.max(2, TS * .07);
       ctx.beginPath(); ctx.arc(px, py, (on ? TS * .4 : 12) + ph * (on ? TS * 1.6 : 30), 0, 7); ctx.stroke();
@@ -1425,7 +1439,7 @@ function tryPlace(tx, ty) {
 }
 let lockCd = 0;
 function chips(x, y, t, n) {
-  const col = INFO[t].o || INFO[t].c;
+  n = fxN(n); const col = INFO[t].o || INFO[t].c;
   for (let i = 0; i < n; i++) parts.push({ x: x + .5, y: y + .5, vx: (Math.random() - .5) * 4, vy: -Math.random() * 3 - .5, life: .35 + Math.random() * .2, c: col });
 }
 function handleTools(dt) {
@@ -1481,6 +1495,7 @@ function act(a) {
     toast('Gem-Infused Pickaxe bought' + (gipBoost() > 0 ? ': ' + fmtPct(gipBoost()) + ' mining speed' : ': accept a Factory offer to power it'));
   } else if (a === 'fexp' && fExp < FZ.length - 1 && (inv[FEXP[fExp].id] | 0) >= FEXP[fExp].n && GP >= FEXP[fExp].gp) {
     const X = FEXP[fExp]; inv[X.id] -= X.n; GP -= X.gp; fGrowPrev = [GW, GH]; fExp++; const up = FZ[fExp][1] - GH; [GW, GH] = FZ[fExp]; for (const q of fLay) q.y += up;   // the zone grows up and to the right: everything built stays put on the floor
+    fHistReset();
     fres = null; fsim = null; fLayVer++; sfx.buy(); sfx.cash(20000);
     if (inFac) { fGrowT = performance.now() + 300; setTimeout(() => sfx.fexp(), 300); } else fExpNew = 1;
     toast('Factory expanded: you can now build on ' + GW + ' × ' + GH + ' tiles');
@@ -1624,7 +1639,7 @@ function elvStep(dt) {
 }
 function teleportTop() {
   if (modalOpen() || elv) return;
-  const burst = () => { for (let i = 0; i < 10; i++) parts.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, life: .6, c: '#d7c9ee' }); };
+  const burst = () => { for (let i = 0, n = Math.max(1, fxN(10)); i < n; i++) parts.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, life: .6, c: '#d7c9ee' }); };
   burst();
   // drop in from a few blocks above the shop's unbreakable foundation
   p.x = SHOPX + .5; p.y = surf[SHOPX] - 3.5; p.vx = p.vy = 0;
@@ -1989,7 +2004,7 @@ function shopModal() {
       '<div class="nm">' + INFO[id].n + '<small>owned ' + n + ' · ' + money(PRICE[id]) + ' each <b id="sub-' + id + '"></b></small></div>' +
       '<div class="qc"><button data-plus="' + id + '"' + dis + '>+</button><input type="number" inputmode="numeric" min="0" max="' + n + '" value="' + q + '" data-qty="' + id + '" id="q-' + id + '"' + dis + '><button data-minus="' + id + '"' + dis + '>−</button><button class="mx" data-max="' + id + '"' + dis + '>max</button></div></div>';
   }
-  h += '</div><div class="sright">' + stallHTML() + '<div class="seltxt" id="seltxt"></div><button class="bigsell" id="sellgo" data-sellgo>Sell selected</button><button class="fxtog' + (settings.fx === false ? '' : ' on') + '" id="fxtog" data-fxtog><i></i>Celebration effects</button></div></div>';
+  h += '</div><div class="sright">' + stallHTML() + '<div class="seltxt" id="seltxt"></div><button class="bigsell" id="sellgo" data-sellgo>Sell selected</button></div></div>';
   h += '<h4 style="margin:14px 0 0">Upgrades</h4>';
   h += pick < PICK_MAX
     ? '<div class="shoprow"><div>Pickaxe · Lv ' + (pick + 1) + '<small>Dig speed ×' + sp(pick) + ' → ×' + sp(pick + 1) + (PICK_GP[pick] ? ' · this upgrade also needs Gem Power from the Factory' : '') + '</small></div><button data-act="pick" style="white-space:nowrap;flex:none;min-width:max-content"' + (cash >= COST_PICK[pick] && GP >= PICK_GP[pick] ? '' : ' disabled') + '>' + money(COST_PICK[pick]) + (PICK_GP[pick] ? '<br><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap">+ ' + gpIcon(14) + fmtGP(PICK_GP[pick]) + '</span>' : '') + '</button></div>'
@@ -2035,6 +2050,9 @@ function settingsModal() {
     (m ? '<div class="segl">Mobile controls</div><div class="seg">' + [['hold', 'Tap and Hold'], ['target', 'Target']].map(q => '<button data-mctl="' + q[0] + '" class="' + (settings.mctl === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join('') + '</div><p style="text-align:center;margin:0 0 6px;font-size:12px">' + (settings.mctl === 'target' ? 'Target mode: tap once to place a target that stays put relative to you as you move. Use the Target Mining button above Jump to hold it down.' : 'Tap and Hold mode: hold a block to dig it.') + '</p>' : '') +
     '<div class="segl">Time of day</div><div class="seg">' + [['day', '☀ Day'], ['night', '☾ Night'], ['auto', '☀☾ Auto']].map(q => '<button data-time="' + q[0] + '" class="' + (settings.time === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join('') + '</div>' +
     (settings.time === 'auto' ? '<p style="text-align:center;margin:0 0 4px;font-size:12px">Auto follows your clock: night from 7 pm to 6 am. It is ' + (isNightNow() ? 'night' : 'day') + ' right now.</p>' : '') +
+    [['anim', 'Animations', { high: 'Everything moves: ores, factory pieces and the parallax backgrounds.', med: 'An occasional gleam on ores and a few arrows and beams on factory pieces. Backgrounds hold still.', low: 'Ores, pieces and backgrounds hold still. Your pickaxe still swings.' }],
+     ['efx', 'Effects', { high: 'All particles, sale confetti and upgrader effects.', med: 'Fewer particles and confetti, and simpler upgrader effects and marble auras.', low: 'Almost no particles: at most one small effect for each thing that happens.' }]].map(([k, name, tip]) =>
+      '<div class="segl">' + name + '</div><div class="seg">' + [['high', 'High'], ['med', 'Medium'], ['low', 'Low']].map(q => '<button data-' + k + '="' + q[0] + '" class="' + (settings[k] === q[0] ? 'on' : '') + '">' + q[1] + '</button>').join('') + '</div><p style="text-align:center;margin:0 0 6px;font-size:12px">' + tip[settings[k]] + '</p>').join('') +
     '<div class="modeRow"><span class="' + (settings.mute ? '' : 'on') + '">Sound</span><label class="switch"><input type="checkbox" id="sndSwitch"' + (settings.mute ? '' : ' checked') + '><i></i></label><input type="range" id="vol" min="0" max="100" value="' + Math.round(settings.vol * 100) + '" aria-label="Volume"></div>' +
     '<div class="segl">Checkpoint pick-up hold: <b id="cpholdv">' + settings.cphold.toFixed(1) + ' s</b></div><div class="modeRow"><input type="range" id="cphold" min="3" max="30" step="1" value="' + Math.round(settings.cphold * 10) + '" aria-label="Checkpoint pick-up hold time"></div><p style="text-align:center;margin:0 0 6px;font-size:12px">How long to hold the checkpoint button (or C) to pick the flag up. A quick tap still teleports you to it.</p>' +
     '<p><b>PC:</b> A/D to move, W or Space to jump, click to dig, right-click to build, E to interact, T to teleport, scroll to zoom.<br><br>' +
@@ -2138,7 +2156,7 @@ const ICONS = {
 };
 function iconSVG(id, size, still) {
   const D = ICONS[id]; if (!D) return '';
-  const lv = FXLV[id] || 0, an = !still;
+  const lv = FXLV[id] || 0, an = !still && aHi(), tw = !still && !aLo();
   let defs = D.g || '';
   if (lv >= 2) defs += '<radialGradient id="h' + id + '"><stop offset="0" stop-color="' + D.h + '" stop-opacity="' + [0, 0, .5, .7, .9, 1][lv] + '"/><stop offset="1" stop-color="' + D.h + '" stop-opacity="0"/></radialGradient>';
   if (lv >= 4 && D.clip) defs += '<clipPath id="k' + id + '"><path d="' + D.clip + '"' + (D.ct ? ' transform="' + D.ct + '"' : '') + '/></clipPath>';
@@ -2147,8 +2165,9 @@ function iconSVG(id, size, still) {
   o += D.b;
   if (lv >= 4 && D.clip) o += '<g clip-path="url(#k' + id + ')"><rect' + (an ? ' class="sweep" style="animation-delay:-' + ((id * .43) % 2.6).toFixed(2) + 's"' : '') + ' x="-14" y="-4" width="9" height="48" fill="rgba(255,255,255,.7)"/></g>';
   const ns = [0, 0, 1, 2, 4, 6][lv];
-  for (let i = 0; i < ns; i++) { const q = SPK[i]; o += '<g transform="translate(' + q[0] + ' ' + q[1] + ') scale(' + q[2] + ')"><path' + (an ? ' class="tw" style="animation-delay:' + (i * .45 + (id % 5) * .13).toFixed(2) + 's"' : '') + ' d="' + SPARK + '" fill="#fff" stroke="' + D.h + '" stroke-width=".8"/></g>'; }
+  for (let i = 0; i < ns; i++) { const q = SPK[i]; o += '<g transform="translate(' + q[0] + ' ' + q[1] + ') scale(' + q[2] + ')"><path' + (tw ? ' class="tw" style="animation-delay:' + (i * .45 + (id % 5) * .13).toFixed(2) + 's"' : '') + ' d="' + SPARK + '" fill="#fff" stroke="' + D.h + '" stroke-width=".8"/></g>'; }
   o += '</svg>';
+  if (!aHi()) o = o.replace(/<animate(Transform)?\b[^>]*\/>/g, '');
   const u = '_' + (iconSVG.n = (iconSVG.n || 0) + 1), ids = [...o.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);   // every icon gets its own gradient and clip ids: copies of the same ore's icon sharing ids broke whenever the first copy sat in a hidden panel (black gems, an unclipped white bar)
   ids.forEach(i => { o = o.split(' id="' + i + '"').join(' id="' + i + u + '"').split('url(#' + i + ')').join('url(#' + i + u + ')'); });
   return o;
@@ -2213,7 +2232,8 @@ function doSell() {
 function celebrateSale(total, x, y) {
   const cols = ['#f4a0a0', '#f5d878', '#bfe3c6', '#d7c9ee', '#8fe3ff', '#ffb04d'];
   sfx.cash(total);
-  if (settings.fx === false) return;
+  if (eLo()) return;   // the one item flying into the stall is the whole show
+  if (!eHi()) { burst(x, y - 10, 30, 8, cols); spray(x, y - 10, total >= 10000 ? 24 : 12, 9, 'coin', ['#ffd95a']); return; }
   burst(x, y - 10, 90, 9, cols);
   spray(x, y - 10, 28, 9, 'star', ['#ffe27a', '#ffd23f', '#fff3b0']);
   spray(x, y - 10, total >= 100000 ? 12 : Math.min(60, 16 + Math.round(total / 400)), 9, 'coin', ['#ffd95a']);
@@ -2229,10 +2249,10 @@ const cpCoords = c => 'X ' + (Math.floor(c.x) - XO) + ', Y ' + Math.floor(c.y);
 const cpb = document.getElementById('cpbtn');
 let cpDownAt = 0, cpTimer = 0;
 const cpRing = f => { cpb.style.setProperty('--p', f * 100); cpb.style.setProperty('--po', f > 0 ? 1 : 0); };
-function cpPoof(x, y) { for (let i = 0; i < 10; i++) parts.push({ x, y, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, life: .6, c: '#f4a0a0' }); }
+function cpPoof(x, y) { for (let i = 0, n = Math.max(1, fxN(10)); i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, life: .6, c: '#f4a0a0' }); }
 let cpAT = 0, cpT0 = -9, cpGhost = null;
 function cpAnim(k) { cpb.classList.remove('plant', 'lift'); void cpb.offsetWidth; cpb.classList.add(k); clearTimeout(cpAT); cpAT = setTimeout(() => cpb.classList.remove(k), 800); }
-function cpDust(x, y) { for (let i = 0; i < 9; i++) parts.push({ x: x + (Math.random() - .5) * .5, y, vx: (Math.random() - .5) * 4.5, vy: -Math.random() * 2.2 - .4, life: .45, c: i % 2 ? '#c9a37a' : '#e0c9a6' }); }
+function cpDust(x, y) { for (let i = 0, n = Math.max(1, fxN(9)); i < n; i++) parts.push({ x: x + (Math.random() - .5) * .5, y, vx: (Math.random() - .5) * 4.5, vy: -Math.random() * 2.2 - .4, life: .45, c: i % 2 ? '#c9a37a' : '#e0c9a6' }); }
 function cpPlace() {
   if (nearBuilding()) { toast("Checkpoints can't be placed at the shop or enchanter"); return; }
   cp = { x: p.x, y: p.y }; cpPoof(p.x, p.y); cpT0 = gt; cpGhost = null; cpAnim('plant'); { const fx = cp.x, fy = cp.y + p.h / 2; setTimeout(() => cpDust(fx, fy), 230); }
@@ -2610,7 +2630,7 @@ function iconImg(id) {
   if (!im) { im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSVG(id, 64, true)); iconImgs[id] = im; }
   return im;
 }
-const fxSpr = {};
+const fxSpr = {}, fxIcon = {};
 function fxSprite(kind, c) {   // coin, dollar bill and star shapes, drawn once at 16 px and reused
   const key = kind + c; if (fxSpr[key]) return fxSpr[key];
   const S = 16, cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = cv.height = S * 2 + 8; g.translate(S + 4, S + 4);
@@ -2642,7 +2662,7 @@ function spray(x, y, n, power, kind, cols) {   // fountain from a point: stars, 
 function launchFlyers(items, rects, target) {   // sold items fly from the list to the market stall over 1-2 seconds
   let span = 0;
   items.forEach((it, k) => {
-    const n = Math.min(8, 2 + Math.ceil(Math.log2(it.q + 1)));
+    const n = eHi() ? Math.min(8, 2 + Math.ceil(Math.log2(it.q + 1))) : k < (eLo() ? 1 : 12) ? 1 : 0;
     for (let i = 0; i < n; i++) {
       const delay = Math.random() * .35, dur = 1.1 + Math.random() * .55;
       const x0 = rects[k].x + (Math.random() - .5) * 14, y0 = rects[k].y + (Math.random() - .5) * 14, x1 = target.x + (Math.random() - .5) * 60, y1 = target.y + (Math.random() - .5) * 24;
@@ -2676,14 +2696,15 @@ function fxLoop(now) {
     const f = flyers[i]; f.age += dt; if (f.age < 0) continue;
     const u = Math.min(1, f.age / f.dur), e = u * u * (3 - 2 * u), m = 1 - e;
     const x = m * m * f.x0 + 2 * m * e * f.cx + e * e * f.x1, y = m * m * f.y0 + 2 * m * e * f.cy + e * e * f.y1, sz = 40 * (1 - .45 * e);
-    const im = iconImg(f.id);
+    let im = iconImg(f.id);
+    if (im.complete && im.naturalWidth) im = fxIcon[f.id] || (fxIcon[f.id] = (() => { const k = document.createElement('canvas'); k.width = k.height = 80; k.getContext('2d').drawImage(im, 0, 0, 80, 80); k.complete = true; k.naturalWidth = 80; return k; })());   // turn the icon into pixels once, not on every frame
     fctx.save(); fctx.translate(x, y); fctx.rotate(f.rot * e); fctx.globalAlpha = u > .88 ? Math.max(0, (1 - u) * 8) : 1;
     if (im.complete && im.naturalWidth) fctx.drawImage(im, -sz / 2, -sz / 2, sz, sz); else { fctx.fillStyle = INFO[f.id].o || '#ccc'; fctx.beginPath(); fctx.arc(0, 0, sz * .35, 0, 7); fctx.fill(); }
     fctx.restore();
-    if ((FXLV[f.id] || 0) >= 3 && Math.random() < dt * 20) fxp.push({ x, y, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 40, r: 0, vr: 3, w: 4 + Math.random() * 3, h: 4, life: .45, age: 0, c: '#fff6c0', kind: 'star' });
+    if (eHi() && (FXLV[f.id] || 0) >= 3 && Math.random() < dt * 20) fxp.push({ x, y, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 40, r: 0, vr: 3, w: 4 + Math.random() * 3, h: 4, life: .45, age: 0, c: '#fff6c0', kind: 'star' });
     if (u >= 1) {
       flyers.splice(i, 1); bumpStall(); sfx.stall();
-      for (let k = 0; k < 2; k++) fxp.push({ x: f.x1, y: f.y1, vx: (Math.random() - .5) * 160, vy: -Math.random() * 160, r: 0, vr: 5, w: 5 + Math.random() * 3, h: 4, life: .6, age: 0, c: '#ffe27a', kind: 'star' });
+      for (let k = 0, nk = eHi() ? 2 : eLo() ? 0 : 1; k < nk; k++) fxp.push({ x: f.x1, y: f.y1, vx: (Math.random() - .5) * 160, vy: -Math.random() * 160, r: 0, vr: 5, w: 5 + Math.random() * 3, h: 4, life: .6, age: 0, c: '#ffe27a', kind: 'star' });
     }
   }
   fctx.globalAlpha = 1;
@@ -2694,8 +2715,10 @@ function celebrate(L, E) {
   sfx.ench(L.value >= 0);
   const rc = st.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
   st.style.setProperty('--g', E.color); st.classList.add('flash'); setTimeout(() => st.classList.remove('flash'), 1100);
-  if (L.value < 0) { st.classList.add('shake'); setTimeout(() => st.classList.remove('shake'), 600); burst(cx, cy, 26, 3, ['#b9b4c9', '#9d97b3', '#d2cde0']); return; }
+  if (L.value < 0) { st.classList.add('shake'); setTimeout(() => st.classList.remove('shake'), 600); burst(cx, cy, fxN(26), 3, ['#b9b4c9', '#9d97b3', '#d2cde0']); return; }
+  if (eLo()) return;   // the card's flash is enough
   const cols = (E === ENCH.ofa ? [OG1, OG2, '#e0a2e6'] : [E.color]).concat(['#f5d878', '#f4a0a0', '#bfe3c6', '#d7c9ee', '#8fe3ff']), n = L.z >= 2 ? 260 : L.z >= 1 ? 160 : 90;
+  if (!eHi()) return burst(cx, cy, Math.round(n * .35), 8, cols);
   burst(cx, cy, n, 8 + Math.max(0, L.z) * 2, cols);
   if (L.z >= 1) setTimeout(() => burst(cx, cy - 20, n * .6, 9, cols), 380);
   if (L.z >= 2) setTimeout(() => burst(cx, cy - 40, n * .5, 10, cols), 760);
@@ -2858,7 +2881,7 @@ document.addEventListener('dragover', e => { if (e.target.closest && e.target.cl
 document.addEventListener('drop', e => { const t = e.target.closest && e.target.closest('[data-slot]'); if (!t) return; e.preventDefault(); placeBook(+e.dataTransfer.getData('text/plain'), +t.dataset.slot); });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-fsel],[data-gall],[data-gcomp],[data-gprev],[data-gtile],[data-fest],[data-uit],[data-prs],[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-fxtog],[data-act],[data-m],[data-sel],[data-gem],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-eview],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline],[data-fbuild],[data-fdrawer],[data-fhelp],[data-fmin],[data-ffollow]');
+  const t = e.target.closest('[data-fsel],[data-gall],[data-gcomp],[data-gprev],[data-gtile],[data-fest],[data-uit],[data-prs],[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-act],[data-m],[data-sel],[data-gem],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-eview],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-fundo],[data-fredo],[data-anim],[data-efx],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline],[data-fbuild],[data-fdrawer],[data-fhelp],[data-fmin],[data-ffollow]');
   if (!t) { if (shopSel && modalKind === 'shop' && e.target.closest && e.target.closest('#modal .box') && !e.target.closest('.fdet')) { shopSel = null; sfx.ui(); shopModal(); } return; }
   if (t.blur) t.blur();
   if (t.dataset.fsel) { shopSel = shopSel === t.dataset.fsel ? null : t.dataset.fsel; sfx.ui(); if (modalKind === 'shop') { shopModal(); const dd = document.getElementById('fdet'); if (dd) dd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } return; }
@@ -2881,13 +2904,13 @@ document.addEventListener('click', e => {
   if (t.dataset.star) { if (rolling) return; const bk = books.find(x => x.id === +t.dataset.star); if (!bk || !bk.ench) return; bk.star = bk.star ? 0 : 1; sfx.ui(); save(); if (modalKind === 'ench') enchModal(); else pickModal(); return; }
   if (t.dataset.bkf) { const [u, k] = t.dataset.bkf.split(':'); if (u === 'ench' && rolling) return; bkFilt[u] = k; sfx.ui(); if (u === 'ench') enchModal(); else pickModal(); return; }
   if (t.dataset.ebook) { if (!rolling) { enchSel = +t.dataset.ebook; lastResult = null; enchModal(); } return; }
+  if (t.dataset.anim || t.dataset.efx) { const k = t.dataset.anim ? 'anim' : 'efx'; settings[k] = t.dataset[k]; applyPerf(); saveSettings(); save(); ui(); if (inFac) fPanel(); sfx.ui(); const y = $('#mbox').scrollTop; settingsModal(); $('#mbox').scrollTop = y; return; }
   if (t.dataset.mctl) { settings.mctl = t.dataset.mctl; tmine = false; toff = null; applyMode(); saveSettings(); sfx.ui(); settingsModal(); return; }
   if (t.dataset.time) { settings.time = t.dataset.time; applyTime(); saveSettings(); sfx.ui(); settingsModal(); return; }
   if (t.dataset.bdir != null) { const i = +t.dataset.bdir; bdir[i] = bdir[i] ? 0 : 1; sfx.ui(); blastModal(); save(); return; }
   if (t.dataset.elv != null) return elevPress(t);
   if (t.dataset.rtog) { const id = +t.dataset.rtog; if (rdOff[id]) delete rdOff[id]; else rdOff[id] = 1; sfx.ui(); radarModal(); save(); return; }
   if (t.dataset.rall != null) { rdOff = {}; if (t.dataset.rall === '0') for (const id of ORES) rdOff[id] = 1; sfx.ui(); radarModal(); save(); return; }
-  if (t.dataset.fxtog !== undefined) { settings.fx = settings.fx === false; saveSettings(); sfx.ui(); const cb = document.getElementById('fxtog'); if (cb) cb.className = 'fxtog' + (settings.fx === false ? '' : ' on'); return; }
   if (t.dataset.pset) return presetClick(t.dataset.pset);
   if (t.dataset.pbook) { selBook = +t.dataset.pbook; pickModal(); return; }
   if (t.dataset.slot) { const i = +t.dataset.slot; if (selBook) placeBook(selBook, i); else if (slots[i]) takeBook(i); else toast('Select a book from the list first'); return; }
@@ -3012,12 +3035,22 @@ $('#mmode').addEventListener('click', () => { buildMode = !buildMode; $('#mmode'
 /* ---------- rendering ---------- */
 let VW = 0, VH = 0, TS = 28, baseTS = 28, dpr = 1;
 const SKEY = 'pastel-dig-settings';
-const settings = { mode: 'pc', zoom: 1, vol: .7, mute: false, time: 'day', mctl: 'hold', cphold: 1 };
+const settings = { mode: 'pc', zoom: 1, vol: .7, mute: false, time: 'day', mctl: 'hold', cphold: 1, anim: 'high', efx: 'high' };
+const LVLS = ['high', 'med', 'low'];
+const STILL_T = 3;   // the moment idle animations are frozen at below High
+const aHi = () => settings.anim === 'high', aLo = () => settings.anim === 'low', eHi = () => settings.efx === 'high', eLo = () => settings.efx === 'low';
+const aclock = () => settings.anim === 'high' ? performance.now() / 1000 : STILL_T;
+const fxN = n => settings.efx === 'high' ? n : settings.efx === 'med' ? Math.ceil(n * .4) : 0;   // particle counts per effects level
 try { if (matchMedia('(pointer:coarse)').matches) settings.mode = 'mobile'; } catch (e) {}
 try {
   const st = JSON.parse(localStorage.getItem(SKEY) || 'null');
-  if (st) { if (st.mode === 'pc' || st.mode === 'mobile') settings.mode = st.mode; if (isFinite(st.zoom)) settings.zoom = Math.max(.25, Math.min(4, st.zoom)); if (isFinite(st.vol)) settings.vol = Math.max(0, Math.min(1, st.vol)); settings.mute = !!st.mute; if (isFinite(st.cphold)) settings.cphold = Math.max(.3, Math.min(3, +st.cphold)); if (st.mctl === 'hold' || st.mctl === 'target') settings.mctl = st.mctl; if (st.time === 'day' || st.time === 'night' || st.time === 'auto') settings.time = st.time; }
+  if (st) { if (st.mode === 'pc' || st.mode === 'mobile') settings.mode = st.mode; if (isFinite(st.zoom)) settings.zoom = Math.max(.25, Math.min(4, st.zoom)); if (isFinite(st.vol)) settings.vol = Math.max(0, Math.min(1, st.vol)); settings.mute = !!st.mute; if (isFinite(st.cphold)) settings.cphold = Math.max(.3, Math.min(3, +st.cphold)); if (st.mctl === 'hold' || st.mctl === 'target') settings.mctl = st.mctl; if (LVLS.includes(st.anim)) settings.anim = st.anim; if (LVLS.includes(st.efx)) settings.efx = st.efx; if (st.time === 'day' || st.time === 'night' || st.time === 'auto') settings.time = st.time; }
 } catch (e) {}
+function applyPerf() {   // after the Animations or Effects level changes (or at start): drop every cached picture so it is rebuilt the new way
+  const c = document.body.classList; for (const l of ['med', 'low']) { c.toggle('an-' + l, settings.anim === l); c.toggle('fx-' + l, settings.efx === l); }
+  blkReset(); fSpr.clear(); fSprPx = 0; flyKey = ''; skyKey = ''; caveKey = '';
+  if (eLo()) { parts.length = 0; }
+}
 /* ---------- time of day: day / night / auto ---------- */
 let nightT = 0, nightA = 0, lastNT = 0, uiNight = false;
 let faceD = 1, swA = 0, swPh = 0, swStrike = 1.7, swKick = 0, swT = null;   // held pickaxe: which way the player faces, swing blend, swing phase, angle of the hit
@@ -3275,6 +3308,8 @@ function resize() {
   VW = innerWidth; VH = innerHeight;
   cv.width = VW * dpr; cv.height = VH * dpr;
   fx.width = VW; fx.height = VH;
+  // show both canvases at exactly the size they're drawn at: on phone browsers 100vh is taller than innerHeight (toolbars), which stretched the world
+  for (const c of [cv, fx]) { c.style.width = VW + 'px'; c.style.height = VH + 'px'; }
   baseTS = Math.max(22, Math.round(Math.min(VW, VH) / 20));
   TS = baseTS * zoomV;
 }
@@ -3317,7 +3352,7 @@ function drawCaveBG(ctx, xa = 0, xb = VW, ya = 0, yb = VH) {   // only the recta
   ctx.fillStyle = gl; ctx.fillRect(xa, ya, xb - xa, yb - ya);
   const step = Math.max(8, TS * .4), xs = xa - 4, xe = xb + step;
   for (const L of CAVE_LAYERS) {
-    const col = rgbs(mixc(base, tint, L.t)), P = L.P, ox = camx * L.f, oy = camy * L.fy, sd = 900 + L.s * 13, hw = VW / 2 / TS;
+    const col = rgbs(mixc(base, tint, L.t)), P = L.P, ox = (aHi() ? camx : BGX()) * L.f, oy = (aHi() ? camy : SURF + 40) * L.fy, sd = 900 + L.s * 13, hw = VW / 2 / TS;
     ctx.fillStyle = col;
     const xl = ox + (xa - VW / 2) / TS, xr = ox + (xb - VW / 2) / TS;
     const j0 = Math.floor((oy - VH / 2 / TS) / P) - 1, j1 = Math.floor((oy + VH / 2 / TS) / P) + 1;
@@ -3346,7 +3381,7 @@ function drawCaveBG(ctx, xa = 0, xb = VW, ya = 0, yb = VH) {   // only the recta
       if (L.s === 1) {   // glints drifting in the far air
         for (let c = Math.floor(xl / 3) - 1; c <= Math.ceil(xr / 3) + 1; c++) {
           const h1 = hash(c, j, sd + 30); if (h1 > .3) continue;
-          const x = ((c + hash(c, j, sd + 31)) * 3 - ox) * TS + VW / 2, y = top + P * TS * (.3 + .4 * hash(c, j, sd + 32)), tw = .5 + .5 * Math.sin(gt * 2 + h1 * 40), q = 2.5 + 3 * hash(c, j, sd + 33);
+          const x = ((c + hash(c, j, sd + 31)) * 3 - ox) * TS + VW / 2, y = top + P * TS * (.3 + .4 * hash(c, j, sd + 32)), tw = .5 + .5 * Math.sin((aHi() ? gt : STILL_T) * 2 + h1 * 40), q = 2.5 + 3 * hash(c, j, sd + 33);
           ctx.fillStyle = 'rgba(215,205,255,' + (.15 + .4 * tw) * (.4 + .6 * dd) + ')';
           ctx.beginPath(); ctx.moveTo(x, y - q); ctx.lineTo(x + q * .6, y); ctx.lineTo(x, y + q); ctx.lineTo(x - q * .6, y); ctx.closePath(); ctx.fill(); ctx.fillStyle = col;
         }
@@ -4133,7 +4168,7 @@ const i_seed = (a, b) => (a * 12.9898 + b * 78.233) % 6.28;
 // and the little twinkling glints on ordinary ores are drawn live on top of the cached picture.
 const BLK = 8, BLK_MAX_PX = 24e6, blocks = new Map(), blkPool = [], blkKind = new Uint8Array(256);
 let blkTS = 0, blkDpr = 0, blkStable = 0, blkPx = 0, blkFrame = 0, blkBuilt = 0;
-function tileLive(t) { let k = blkKind[t]; if (!k) { const I = INFO[t]; k = (I.tier === 2 || I.gx === 'gleam' || I.chest) ? 2 : 1; blkKind[t] = k; } return k === 2; }
+function tileLive(t) { if (settings.anim !== 'high') return false; let k = blkKind[t]; if (!k) { const I = INFO[t]; k = (I.tier === 2 || I.gx === 'gleam' || I.chest) ? 2 : 1; blkKind[t] = k; } return k === 2; }
 function blkFree(B) { blkPool.push(B.cv); }
 function blkReset() { blocks.clear(); blkPool.length = 0; blkPx = 0; }
 function blkInval(x, y) {
@@ -4151,7 +4186,7 @@ function blkBuild(bi, bj, S1, fine) {
     for (let lj = 0; lj < BLK; lj++) for (let li = 0; li < BLK; li++) {
       const i = bi * BLK + li, j = bj * BLK + lj, t = getTile(i, j);
       if (t === 0 || tileLive(t)) continue;
-      paintTile(t, i, j, Math.round(li * TS), Math.round(lj * TS), S1, fine, 1);
+      paintTile(t, i, j, Math.round(li * TS), Math.round(lj * TS), S1, fine, aHi() ? 1 : 0);
     }
   } finally { ctx = saved; }
   const B = { cv: cvs, bw, u: blkFrame, bx: 0, by: 0 };
@@ -4489,8 +4524,22 @@ function sceneH(L, wx) {
   return L.H0 + (L.H1 - L.H0) * Math.max(0, Math.min(1, n));
 }
 const moonR = () => Math.max(18, Math.min(40, TS * 1.1));
+let skyKey = '', skyC = null, caveKey = '';
+const BGX = () => ELX + .5;   // below High the scenery is composed for this spot and never slides
 function drawSky(time) {
-  const dt = Math.min(.1, Math.max(0, time - (lastNT || time))); lastNT = time;
+  if (aHi()) return drawSkyRaw(time, camx);
+  const k = Math.min(.1, Math.max(0, time - (lastNT || time))), na0 = nightA + (nightT - nightA) * Math.min(1, k * 2.5);
+  const hy = (SURF - 2 - camy) * TS + VH / 2, key = [VW, VH, dpr, TS.toFixed(2), Math.round(hy), Math.round(na0 * 40)].join('|');
+  if (camy - VH / 2 / TS > SURF + 8) return drawSkyRaw(STILL_T, BGX(), time);
+  if (!skyC) skyC = document.createElement('canvas');
+  if (key !== skyKey) {   // painted once, then copied: it only changes when the ground moves up or down the screen
+    skyKey = key; const w = Math.round(VW * dpr), h = Math.round(VH * dpr); if (skyC.width !== w || skyC.height !== h) { skyC.width = w; skyC.height = h; }
+    const main = ctx, g = skyC.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); ctx = g; try { drawSkyRaw(STILL_T, BGX(), time); } finally { ctx = main; }
+  } else { lastNT = time; nightA = Math.abs(nightT - na0) < .004 ? nightT : na0; }
+  ctx.drawImage(skyC, 0, 0, VW, VH);
+}
+function drawSkyRaw(time, camx, clock = time) {
+  const dt = Math.min(.1, Math.max(0, clock - (lastNT || clock))); lastNT = clock;
   nightA += (nightT - nightA) * Math.min(1, dt * 2.5); if (Math.abs(nightT - nightA) < .004) nightA = nightT;
   const na = nightA, hy = (SURF - 2 - camy) * TS + VH / 2, Hs = Math.max(hy, VH * .5);
   const dayC = [252, 239, 228];
@@ -4590,7 +4639,8 @@ function draw(time) {
   const bx0 = darkAll ? Math.max(0, Math.floor(lcx - lrr)) : 0, by0 = darkAll ? Math.max(0, Math.floor(lcy - lrr)) : 0, bx1 = darkAll ? Math.min(VW, Math.ceil(lcx + lrr)) : VW, by1 = darkAll ? Math.min(VH, Math.ceil(lcy + lrr)) : VH;
   if (TS !== blkTS || dpr !== blkDpr) { blkReset(); blkTS = TS; blkDpr = dpr; blkStable = 0; } else blkStable++;   // zooming (TS changing) never builds blocks
   blkFrame++; blkBuilt = 0; if (blkFrame % 60 === 0) blkPrune();
-  const useBlk = Math.ceil((Math.ceil(BLK * TS) + 3) * dpr) <= 1000, fb = new Map(), blist = [], glints = [];
+  const useBlk = Math.ceil((Math.ceil(BLK * TS) + 3) * dpr) <= 1000, fb = new Map(), blist = [], glints = [], gleams = [], medA = settings.anim === 'med';
+  if (!aHi()) gt = STILL_T;   // below High the blocks are painted as still pictures
   let sMax = 0; if (x0 > 0 && x1 < W - 1) for (let i = x0; i <= x1; i++) if (surf[i] > sMax) sMax = surf[i];
   const allUnder = x0 > 0 && x1 < W - 1 && y0 > sMax + 1;   // whole view is underground: no sky, no clip needed (solid tiles are painted opaque on top)
   const airP = allUnder ? null : new Path2D(), solids = []; let anyAir = allUnder;
@@ -4605,6 +4655,7 @@ function draw(time) {
         if (!allUnder && j > surf[i] && i > 0 && i < W - 1) { airP.rect(sx, sy, S1, S1); anyAir = true; }
         continue;
       }
+      if (medA && fine && INFO[t].o) { const ph = (time + hash(i, j, 311) * 7) % 7; if (ph < .6) gleams.push(sx, sy, i, j, ph / .6); }
       if (useBlk) {
         const bi = i >> 3, bj = j >> 3, bk = bj * 64 + bi;
         let B = fb.get(bk);
@@ -4614,7 +4665,7 @@ function draw(time) {
           if (B) { B.u = blkFrame; B.bx = Math.round((bi * BLK - camx) * TS + VW / 2); B.by = Math.round((bj * BLK - camy) * TS + VH / 2); blist.push(B); } else B = 0;
           fb.set(bk, B);
         }
-        if (B && !tileLive(t)) { if (fine && INFO[t].s) glints.push(t, i, j, B.bx + Math.round((i & 7) * TS), B.by + Math.round((j & 7) * TS)); continue; }
+        if (B && !tileLive(t)) { if (fine && INFO[t].s && aHi()) glints.push(t, i, j, B.bx + Math.round((i & 7) * TS), B.by + Math.round((j & 7) * TS)); continue; }
       }
       solids.push(t, i, j, sx, sy);
     }
@@ -4627,16 +4678,28 @@ function draw(time) {
       const bs = Math.max(1, dpr * .5), bw = Math.round(VW * bs), bh = Math.round(VH * bs);   // the wall is soft parallax: half resolution is plenty
       if (!bgc) { bgc = document.createElement('canvas'); bgx = bgc.getContext('2d'); }
       if (bgc.width !== bw || bgc.height !== bh) { bgc.width = bw; bgc.height = bh; }
-      bgx.setTransform(bs, 0, 0, bs, 0, 0); bgx.fillStyle = g; bgx.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
-      drawCaveBG(bgx, bx0, bx1, by0, by1);
+      const ck = aHi() ? '' : [bw, bh, TS.toFixed(2), Math.round((camy - SURF) / 2)].join('|');   // a still wall is only repainted as you change depth
+      if (aHi() || ck !== caveKey) {
+        caveKey = ck; bgx.setTransform(bs, 0, 0, bs, 0, 0); bgx.fillStyle = g;
+        if (aHi()) { bgx.fillRect(bx0, by0, bx1 - bx0, by1 - by0); drawCaveBG(bgx, bx0, bx1, by0, by1); } else { bgx.fillRect(0, 0, VW, VH); drawCaveBG(bgx); }
+      }
       ctx.save(); if (!allUnder) ctx.clip(airP); ctx.globalAlpha = caveA; if (darkAll) ctx.drawImage(bgc, bx0 * bs, by0 * bs, (bx1 - bx0) * bs, (by1 - by0) * bs, bx0, by0, bx1 - bx0, by1 - by0); else ctx.drawImage(bgc, 0, 0, VW, VH); ctx.restore();
     }
   }
   for (const B of blist) ctx.drawImage(B.cv, 0, 0, B.bw, B.bw, B.bx, B.by, B.bw / dpr, B.bw / dpr);
   for (let k = 0; k < solids.length; k += 5) paintTile(solids[k], solids[k + 1], solids[k + 2], solids[k + 3], solids[k + 4], S1, fine);
   for (let k = 0; k < glints.length; k += 5) paintGem(INFO[glints[k]], glints[k + 1], glints[k + 2], glints[k + 3], glints[k + 4], S1, 2);
+  gt = time;
+  if (gleams.length) {   // Medium: now and then a single four-point gleam crosses an ore
+    ctx.fillStyle = '#fff';
+    for (let k = 0; k < gleams.length; k += 5) {
+      const u = gleams[k + 4], r = TS * .24 * Math.sin(Math.PI * u), x = gleams[k] + TS * (.22 + .56 * hash(gleams[k + 2], gleams[k + 3], 312)), y = gleams[k + 1] + TS * (.22 + .56 * hash(gleams[k + 2], gleams[k + 3], 313)), q = r * .22;
+      ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + q, y - q); ctx.lineTo(x + r, y); ctx.lineTo(x + q, y + q); ctx.lineTo(x, y + r); ctx.lineTo(x - q, y + q); ctx.lineTo(x - r, y); ctx.lineTo(x - q, y - q); ctx.fill();
+    }
+  }
 
   // buildings
+  if (aLo()) gt = STILL_T;
   for (const b of ALLB) {
     const hx = (b.x - 1 - camx) * TS + VW / 2, hy = (gyOf(b) - 2 - camy) * TS + VH / 2;
     if (hx < -TS * 7 || hx > VW + TS * 7 || hy < -TS * 7 || hy > VH + TS * 3) continue;
@@ -4657,12 +4720,13 @@ function draw(time) {
     }
   }
 
+  gt = time;
   for (const F of [cp, cpGhost && gt - cpGhost.t < .5 ? cpGhost : null]) if (F) {   // checkpoint flag: drops in and plants firmly on a little mound, floats away when picked up
     const ghost = F === cpGhost, age = ghost ? gt - F.t : gt - cpT0;
     let off = 0, al = 1;
     if (ghost) { off = -(age / .5) * 1.3; al = Math.max(0, 1 - age / .5); }
     else if (age < .62) { const q = age / .62; off = q < .55 ? -1.5 * Math.pow(1 - q / .55, 2) : .1 * Math.sin((q - .55) / .45 * Math.PI) * -1; }
-    const cfx = (F.x - camx) * TS + VW / 2, cfy = (F.y + p.h / 2 - camy) * TS + VH / 2, wv = Math.sin(gt * 4) * TS * .06, top = cfy + off * TS;
+    const cfx = (F.x - camx) * TS + VW / 2, cfy = (F.y + p.h / 2 - camy) * TS + VH / 2, wv = aLo() ? 0 : Math.sin(gt * 4) * TS * .06, top = cfy + off * TS;
     ctx.save(); ctx.globalAlpha = al;
     if (!ghost || age < .5) {   // the mound stays on the ground
       ctx.fillStyle = 'rgba(80,60,40,.18)'; ctx.beginPath(); ctx.ellipse(cfx, cfy + TS * .02, TS * .34, TS * .08, 0, 0, 7); ctx.fill();
@@ -4724,7 +4788,7 @@ function draw(time) {
       const size = TS * sc;
       const sx = (target.x - camx) * TS + VW / 2 - (size - TS) / 2, sy = (target.y - camy) * TS + VH / 2 - (size - TS) / 2;
       if (sc > 1.002) {
-        ctx.save(); ctx.shadowColor = 'rgba(91,84,112,.35)'; ctx.shadowBlur = TS * .4;
+        ctx.save(); if (eHi()) { ctx.shadowColor = 'rgba(91,84,112,.35)'; ctx.shadowBlur = TS * .4; }
         paintTile(t, target.x, target.y, sx, sy, size, TS >= 10);
         ctx.restore();
       }
@@ -4746,10 +4810,10 @@ function draw(time) {
 
   for (const q of snaps) {   // instant-break burst: white flash, then a square shockwave with eight little rays
     const u = q.t / .24, cx = (q.x - camx) * TS + VW / 2, cy = (q.y - camy) * TS + VH / 2, hs = TS * (.5 + u * .55);
-    if (u < .35) { ctx.fillStyle = 'rgba(255,255,255,' + (.75 * (1 - u / .35)) + ')'; ctx.fillRect(cx - TS / 2, cy - TS / 2, TS, TS); }
+    if (u < .35 && !eLo()) { ctx.fillStyle = 'rgba(255,255,255,' + (.75 * (1 - u / .35)) + ')'; ctx.fillRect(cx - TS / 2, cy - TS / 2, TS, TS); }
     ctx.strokeStyle = 'rgba(255,255,255,' + Math.max(0, 1 - u) + ')'; ctx.lineWidth = Math.max(2, TS * .1); ctx.lineJoin = 'round'; ctx.strokeRect(cx - hs, cy - hs, hs * 2, hs * 2);
     ctx.strokeStyle = q.c; ctx.globalAlpha = Math.max(0, 1 - u); ctx.lineWidth = Math.max(2, TS * .07); ctx.beginPath();
-    for (let k = 0; k < 8; k++) { const a = k * .7854 + .39, r1 = TS * (.35 + u * .5), r2 = r1 + TS * .22 * (1 - u); ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); }
+    if (eHi()) for (let k = 0; k < 8; k++) { const a = k * .7854 + .39, r1 = TS * (.35 + u * .5), r2 = r1 + TS * .22 * (1 - u); ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); }
     ctx.stroke(); ctx.globalAlpha = 1;
   }
 
@@ -4779,11 +4843,11 @@ function draw(time) {
     ctx.save(); ctx.translate(hX, hY); ctx.scale(faceD, 1); ctx.rotate(ang - .408); ctx.scale(TS * .0042, TS * .0042); ctx.translate(-104, -224);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     if (gip) {   // Gem-Infused: a pink-magenta fresnel and glow round the handle
-      const pu = .75 + .25 * Math.sin(gt * 3.2);
-      ctx.save(); ctx.shadowColor = 'rgba(255,47,176,' + pu.toFixed(2) + ')'; ctx.shadowBlur = TS * .55 * pu; ctx.strokeStyle = '#ff4fc4'; ctx.lineWidth = 25; ctx.stroke(PK_H); ctx.restore();
+      const pu = aLo() ? .8 : .75 + .25 * Math.sin(gt * 3.2);
+      ctx.save(); if (!aLo()) ctx.shadowColor = 'rgba(255,47,176,' + pu.toFixed(2) + ')'; ctx.shadowBlur = aLo() ? 0 : TS * .55 * pu; ctx.strokeStyle = '#ff4fc4'; ctx.lineWidth = 25; ctx.stroke(PK_H); ctx.restore();
     }
-    { const hk = handleKind(); ctx.strokeStyle = hk ? HCOL[hk][0] : '#a9743f'; ctx.lineWidth = 20; ctx.stroke(PK_H); ctx.strokeStyle = hk ? handleGrad(ctx, gt) : '#c98f5a'; ctx.lineWidth = 14; ctx.stroke(PK_H); }
-    if (gip) { ctx.strokeStyle = 'rgba(255,120,210,.42)'; ctx.lineWidth = 14; ctx.stroke(PK_H); ctx.save(); ctx.setLineDash([34, 200]); ctx.lineDashOffset = -((gt * 70) % 234); ctx.strokeStyle = 'rgba(255,235,250,.95)'; ctx.lineWidth = 6; ctx.stroke(PK_H); ctx.restore(); }   // the shine sliding along the handle
+    { const hk = handleKind(); ctx.strokeStyle = hk ? HCOL[hk][0] : '#a9743f'; ctx.lineWidth = 20; ctx.stroke(PK_H); ctx.strokeStyle = hk ? handleGrad(ctx, aLo() ? STILL_T : gt) : '#c98f5a'; ctx.lineWidth = 14; ctx.stroke(PK_H); }
+    if (gip && aHi()) { ctx.strokeStyle = 'rgba(255,120,210,.42)'; ctx.lineWidth = 14; ctx.stroke(PK_H); ctx.save(); ctx.setLineDash([34, 200]); ctx.lineDashOffset = -((gt * 70) % 234); ctx.strokeStyle = 'rgba(255,235,250,.95)'; ctx.lineWidth = 6; ctx.stroke(PK_H); ctx.restore(); }   // the shine sliding along the handle
     ctx.strokeStyle = PICKCOL[pick] || '#c9ccd6'; ctx.lineWidth = 24; ctx.stroke(PK_HEAD);
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 5; ctx.stroke(PK_HI);
     { const hk = handleKind(); ctx.fillStyle = hk ? HCOL[hk][0] : '#a9743f'; ctx.beginPath(); ctx.arc(174, 52, 10, 0, 7); ctx.fill(); ctx.fillStyle = hk ? HCOL[hk][2] : '#c98f5a'; ctx.beginPath(); ctx.arc(174, 52, 5, 0, 7); ctx.fill(); }
@@ -5156,7 +5220,7 @@ function gear(c, x, y, r, n, rot, fill, stroke) {
   c.fillStyle = stroke; c.beginPath(); c.arc(x, y, r * .28, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(x, y, r * .1, 0, 7); c.fill();
 }
 function drawBigBody(c) {   // a big machine casing in Moonstone white with Garnet red pipes and gears
-  const tm = performance.now() / 1000;
+  const tm = aclock();
   c.fillStyle = '#f2f3fc'; c.strokeStyle = '#a9b2e2'; c.lineWidth = .05; c.beginPath(); c.roundRect ? c.roundRect(.04, .04, 2.92, 2.92, .22) : c.rect(.04, .04, 2.92, 2.92); c.fill(); c.stroke();
   c.fillStyle = '#e1e5f8'; c.fillRect(.14, .14, 2.72, .72); c.fillRect(.14, 2.14, 2.72, .72);   // upper and lower machinery bays
   c.strokeStyle = '#c4cbee'; c.lineWidth = .025; c.setLineDash([.08, .06]); c.strokeRect(.14, .14, 2.72, .72); c.strokeRect(.14, 2.14, 2.72, .72); c.setLineDash([]);
@@ -5467,7 +5531,7 @@ function drawAzurifierEv(c) {
 }
 
 function drawStasisEv(c) {
-  const now = performance.now() / 1000; c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  const now = aclock(); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const ig = c.createLinearGradient(0, .25, 0, 1.75); ig.addColorStop(0, 'rgba(250,247,254,.9)'); ig.addColorStop(.5, 'rgba(255,253,255,.95)'); ig.addColorStop(1, 'rgba(249,246,253,.9)'); c.fillStyle = ig; c.fillRect(0, .25, 2, 1.5);   // the frosty tunnel
   c.save(); c.beginPath(); c.rect(0, .25, 2, 1.5); c.clip();
   for (let k = 0; k < 14; k++) { const u = (now * (.1 + (k % 3) * .04) + k * .31) % 1, px = (k * .37 + now * .05) % 2, py = .25 + u * 1.5, al = Math.sin(u * Math.PI); c.fillStyle = 'rgba(255,255,255,' + al + ')'; c.beginPath(); c.arc(px, py, .02 + .012 * (k % 3), 0, 7); c.fill(); }   // snow drifting down
@@ -5486,7 +5550,7 @@ function drawStasisEv(c) {
 }
 
 function drawAstralEv(c, rot, q) {   // Shorekeeper / space / stars: a midnight-to-ocean-cyan star chart, a lit tunnel with a star-gate, and her Stellarealm in the middle of the bend
-  const W = performance.now() / 1000, PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.asts && fsim.asts.includes(q) && !fsim.done ? fsim : null;
+  const W = aclock(), PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.asts && fsim.asts.includes(q) && !fsim.done ? fsim : null;
   const ht = S ? S.ast.get(q) : undefined, hk = ht !== undefined ? Math.max(0, 1 - (S.t - ht) / .7) : 0;
   const pathOf = pts => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };
   const A = AST.wall(AST.w), B = AST.wall(AST.w + BAR), I = AST.wall(-AST.w);
@@ -5671,7 +5735,7 @@ function drawCultivator(c, q) {
   c.restore();
 }
 function drawDecibowl(c) {
-  const T = performance.now() / 1000, L = DCB_L, A = c.globalAlpha;
+  const T = aclock(), L = DCB_L, A = c.globalAlpha;
   c.lineCap = 'round'; c.lineJoin = 'round';
   const hg = c.createLinearGradient(0, DB_Y1, 0, 2); hg.addColorStop(0, '#26370a'); hg.addColorStop(1, '#9ccf00');   // the hole, glowing lime
   c.fillStyle = hg; c.fillRect(DB_H, DB_Y1, 3 - 2 * DB_H, 2 - DB_Y1);
@@ -5710,7 +5774,7 @@ function drawDecibowl(c) {
   c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = .025; c.beginPath(); c.arc(ox, oy, .105 + .015 * Math.sin(T * 9), 0, 7); c.stroke();
 }
 function drawChromobowl(c) {   // glitch / tech / code: a dark green circuit bowl with scrolling code, running pulses and now-and-then tearing
-  const T = performance.now() / 1000, L = DCB_L, A = c.globalAlpha, hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
+  const T = aclock(), L = DCB_L, A = c.globalAlpha, hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
   const tk = Math.floor(T * 9), tear = hs(tk * 3.7) < .3, GL = '#22e07a', CH = '01{}<>/;#$=+';
   c.lineCap = 'round'; c.lineJoin = 'round';
   const hg = c.createLinearGradient(0, DB_Y1, 0, 2); hg.addColorStop(0, '#04170c'); hg.addColorStop(1, '#1fd070');   // the hole: a shaft of green light with falling bits
@@ -5783,7 +5847,7 @@ function drawGlitchMarble(c, x, y, r, S, m) {   // the marble tears into offset 
   c.strokeStyle = 'rgba(60,255,150,.8)'; c.lineWidth = Math.max(1.5, r * .12); for (let k = 0; k < 2; k++) { const a0 = h(70 + k) * 6.283; c.beginPath(); c.arc(x, y, r * 1.3, a0, a0 + .5 + h(75 + k) * 1.2); c.stroke(); }
 }
 function drawChronostasis(c, rot, q) {   // time / clock / analog: a pale-yellow clockwork piece with a navy tunnel, a spinning 12-hour clock and a pad that reads the time
-  const S = typeof fsim !== 'undefined' && fsim && q && fsim.chrs && fsim.chrs.includes(q) && !fsim.done ? fsim : null, T = S ? S.t : performance.now() / 1000, W = performance.now() / 1000, PI = Math.PI;
+  const S = typeof fsim !== 'undefined' && fsim && q && fsim.chrs && fsim.chrs.includes(q) && !fsim.done ? fsim : null, T = S ? S.t : aclock(), W = aclock(), PI = Math.PI;
   const hit = S && S.chr && S.chr.q === q && S.t - S.chr.t < .8 ? S.chr : null, hk = hit ? 1 - (S.t - hit.t) / .8 : 0;
   const D = Math.PI / 180, P = (R, a) => [CHR_C[0] + R * Math.cos(a), CHR_C[1] + R * Math.sin(a)];   // a point at radius R and angle a round the tunnel's centre (180° = left, 90° = straight down)
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
@@ -5829,7 +5893,7 @@ function drawChronostasis(c, rot, q) {   // time / clock / analog: a pale-yellow
   c.restore();
 }
 function drawGambler(c) {   // roulette / gamble / Vegas: a red lacquer casino cabinet with gold trim, chasing marquee bulbs, a roulette wheel and a four-armed wooden-and-gold spinner
-  const T = spinT, D = Math.PI / 180, W = performance.now() / 1000, ORD = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26], RED = new Set([32, 19, 21, 25, 34, 27, 36, 30, 23, 5, 16, 1, 14, 9, 18, 7, 12, 3]);
+  const T = spinT, D = Math.PI / 180, W = aclock(), ORD = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26], RED = new Set([32, 19, 21, 25, 34, 27, 36, 30, 23, 5, 16, 1, 14, 9, 18, 7, 12, 3]);
   c.lineCap = 'round'; c.lineJoin = 'round';
   const GD = c.createLinearGradient(0, 0, 3, 3); GD.addColorStop(0, '#fff2a8'); GD.addColorStop(.35, '#f0c040'); GD.addColorStop(.7, '#b8860b'); GD.addColorStop(1, '#f6d46a');
   const pg = c.createLinearGradient(0, 0, 3, 3); pg.addColorStop(0, '#f0304a'); pg.addColorStop(.5, '#b0102a'); pg.addColorStop(1, '#4a0612');
@@ -5892,7 +5956,7 @@ function drawGambler(c) {   // roulette / gamble / Vegas: a red lacquer casino c
   for (let k = 0; k < 4; k++) { const ph = (W * .7 + k * .27) % 1, a = k * 1.9 + 1; c.fillStyle = 'rgba(255,248,200,' + Math.sin(ph * Math.PI) * .9 + ')'; const x = 1.5 + Math.cos(a) * 1.0, y = 1.5 + Math.sin(a) * 1.0, q = .035 * Math.sin(ph * Math.PI); c.fillRect(x - q * 3, y - q * .5, q * 6, q); c.fillRect(x - q * .5, y - q * 3, q, q * 6); }   // twinkles
 }
 function drawZenith(c, rot) {   // rainbow / pinnacle / extravagant: a black-edged rainbow lazer with a live multiplier readout
-  const W = performance.now() / 1000, PI = Math.PI, n = fPc.zen | 0, mul = zenMul(n), L = lzLen === 3 ? 4 : lzLen, hue = k => 'hsl(' + ((k + W * 50) % 360) + ',100%,62%)';
+  const W = aclock(), PI = Math.PI, n = fPc.zen | 0, mul = zenMul(n), L = lzLen === 3 ? 4 : lzLen, hue = k => 'hsl(' + ((k + W * 50) % 360) + ',100%,62%)';
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
   {   // the beam: a rainbow band 1 wide that fades away from the lens, with light pulses
     const x0 = 1.75, bg = c.createLinearGradient(0, .5, 0, 1.5); for (let k = 0; k <= 6; k++) bg.addColorStop(k / 6, 'hsla(' + ((k * 50 + W * 40) % 360) + ',100%,62%,1)');
@@ -5923,7 +5987,7 @@ function drawZenith(c, rot) {   // rainbow / pinnacle / extravagant: a black-edg
   c.restore();
 }
 function drawAlephZ(c) {
-  const T = performance.now() / 1000, cx = 2, cy = 2, hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
+  const T = aclock(), cx = 2, cy = 2, hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
   c.save(); c.lineCap = 'round';
   let g = c.createRadialGradient(cx, cy, .2, cx, cy, ALZ_R); g.addColorStop(0, 'rgba(60,20,130,.6)'); g.addColorStop(.35, 'rgba(70,35,160,.26)'); g.addColorStop(.8, 'rgba(110,70,220,.08)'); g.addColorStop(1, 'rgba(130,90,255,0)');
   c.fillStyle = g; c.beginPath(); c.arc(cx, cy, ALZ_R, 0, 7); c.fill();   // the pull zone
@@ -5956,7 +6020,7 @@ function drawAlephZ(c) {
 }
 /* Deviation: a pair of set squares with a diagonal tunnel between them (Chisa: scissors, a school ruler, the Thread of Severed Fate) */
 function drawDeviation(c, q) {
-  const T = performance.now() / 1000, D = DEV_D, PI = Math.PI;
+  const T = aclock(), D = DEV_D, PI = Math.PI;
   const S = typeof fsim !== 'undefined' && fsim && q && fsim.devs && fsim.devs.includes(q) && !fsim.done ? fsim : null;
   const cut = S && S.dsl.has(q) ? S.t - S.dsl.get(q) : 9;   // seconds since the thread was cut
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
@@ -6014,7 +6078,7 @@ function drawDeviation(c, q) {
 }
 /* Aleph-0 / Aleph-1: Denia (white hole, space, Void Particles, Human Mimicry Protocol). The merged form also wears Aleph-Z's black hole */
 function drawAlephZero(c, merged) {
-  const T = performance.now() / 1000, cx = 2, cy = 2, PI = Math.PI, hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
+  const T = aclock(), cx = 2, cy = 2, PI = Math.PI, hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
   c.save(); c.lineCap = 'round';
   const g = c.createRadialGradient(cx, cy, .2, cx, cy, ALZ_R);
   if (merged) { g.addColorStop(0, 'rgba(30,20,90,.5)'); g.addColorStop(.3, 'rgba(70,90,200,.34)'); g.addColorStop(.65, 'rgba(120,185,255,.24)'); g.addColorStop(1, 'rgba(150,210,255,0)'); }
@@ -6222,7 +6286,7 @@ function drawParfum(c, q, rIn) {
   if (fld) for (let i = 0; i < 3; i++) { const ph = (T * .2 + i / 3) % 1, px = .5 + Math.sin(ph * 5 + i * 2) * .1 + (i - 1) * .1, py = .05 - ph * .05, al = Math.sin(ph * 3.1416) * .8;
     c.strokeStyle = 'rgba(255,255,255,' + al + ')'; c.fillStyle = 'rgba(' + M.g + ',' + al * .25 + ')'; c.lineWidth = .014; c.beginPath(); c.arc(px, py + .02 - ph * .02, .028 + .006 * i, 0, 7); c.fill(); c.stroke(); }
 }
-const ftime = () => fsim && !fsim.done ? fsim.t : performance.now() / 1000, HV_P = 1.2, hvDir = t => Math.floor(((t % HV_P) + HV_P) % HV_P / HV_P * 3);
+const ftime = () => fsim && !fsim.done ? fsim.t : aclock(), HV_P = 1.2, hvDir = t => Math.floor(((t % HV_P) + HV_P) % HV_P / HV_P * 3);
 function drawRose(c, cx, cy, R, tm) {
   const cols = ['#8f0c2e', '#c4153f', '#e63a5f', '#ff6f8e'];
   for (let L = 0; L < 4; L++) {
@@ -6238,7 +6302,7 @@ function drawRose(c, cx, cy, R, tm) {
   c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(cx - R * .25, cy - R * .3, R * .09, 0, 7); c.fill();
 }
 function drawHeavensGate(c) {
-  const tm = ftime(), now = performance.now() / 1000, lit = hvDir(tm), cx = 1.5, cy = 1.5;
+  const tm = ftime(), now = aclock(), lit = hvDir(tm), cx = 1.5, cy = 1.5;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const plus = () => { c.beginPath(); c.rect(1, 0, 1, 3); c.rect(0, 1, 3, 1); };
   plus(); const bg = c.createRadialGradient(cx, cy, .1, cx, cy, 1.9); bg.addColorStop(0, '#fdfdfe'); bg.addColorStop(.35, '#f0f0f3'); bg.addColorStop(1, '#d2d2d9'); c.fillStyle = bg; c.fill();
@@ -6283,7 +6347,7 @@ function drawHeavensGate(c) {
 }
 const rrc = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
 function drawRSpr(c) {
-  const now = performance.now() / 1000, pu = .6 + .4 * Math.sin(now * 8);
+  const now = aclock(), pu = .6 + .4 * Math.sin(now * 8);
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const gl = c.createRadialGradient(.5, .5, 0, .5, .5, .85); gl.addColorStop(0, 'rgba(255,170,60,' + .5 * pu + ')'); gl.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = gl; c.fillRect(-.35, -.35, 1.7, 1.7);   // a hot glow round it
   c.fillStyle = '#b5540a'; rrc(c, .05, .9, .9, .1, .03); c.fill(); c.fillStyle = '#ffd08a'; for (const bx of [.14, .86]) { c.beginPath(); c.arc(bx, .95, .025, 0, 7); c.fill(); }
@@ -6303,7 +6367,7 @@ function drawRSpr(c) {
 }
 function drawPortal(c, t) {
   const o = t === 'pso' ? { body: '#2f55d6', dark: '#14267c', glow: '#a9c8ff', mid: '#5b8cff', core: '#eaf2ff' } : t === 'phk' ? { body: '#f06aaf', dark: '#a02462', glow: '#ffe3f1', mid: '#ff9ccb', core: '#fff5fa' } : t === 'pcr' ? { body: '#22c06a', dark: '#0a5a30', glow: '#aaf5c8', mid: '#3fe08a', core: '#eafff2' } : { body: '#ff9a3c', dark: '#a8500a', glow: '#ffd9a0', mid: '#ffb45a', core: '#fff3de' };
-  const now = performance.now() / 1000, pair = fLay.filter(q => q.t === t).length >= 2, k = pair ? 1 : .55, R = .5 - BAR;
+  const now = aclock(), pair = fLay.filter(q => q.t === t).length >= 2, k = pair ? 1 : .55, R = .5 - BAR;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const bg = c.createLinearGradient(0, 0, 1, 1); bg.addColorStop(0, o.mid); bg.addColorStop(1, o.dark); c.fillStyle = bg; c.strokeStyle = o.dark; c.lineWidth = .045; rrc(c, .005, .005, .99, .995, .16); c.fill(); c.stroke();
   c.save(); c.beginPath(); c.moveTo(BAR, 1); c.lineTo(BAR, .5); c.arc(.5, .5, R, Math.PI, Math.PI * 2); c.lineTo(1 - BAR, 1); c.closePath(); c.clip();   // the curved inside
@@ -6331,7 +6395,7 @@ function fireTongue(c, bx, by, ang, len, w, lean) {   // a flame tongue growing 
   c.quadraticCurveTo(bx + nx * w * .62 + dx * len * .5, by + ny * w * .62 + dy * len * .5, bx + nx * w / 2, by + ny * w / 2); c.closePath();
 }
 function drawCinderizer(c, q) {   // Changli / flamethrower / phoenix: vermilion wings washed white to orange to pink, each with a weiqi board, round a roaring shaft of fire
-  const W = performance.now() / 1000, PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.cnds && fsim.cnds.includes(q) && !fsim.done ? fsim : null;
+  const W = aclock(), PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.cnds && fsim.cnds.includes(q) && !fsim.done ? fsim : null;
   const ig = S ? S.ign.get(q) : undefined, hk = ig !== undefined ? Math.max(0, 1 - (S.t - ig) / .6) : 0;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const SX = 1 + BAR, EX = 2 - BAR;   // the shaft runs between x = 1.14 and x = 1.86
@@ -6394,7 +6458,7 @@ const STL_LV = [null, { d: 1.0, a: '140,205,255', b: '255,226,150' }, { d: 1.3, 
 const STL_LINES = [null, [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6]], [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7], [1, 5], [2, 6]], [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7], [1, 5], [2, 6], [0, 4], [3, 7], [0, 6], [4, 2], [1, 7], [5, 3]]];
 const fiveStar = (c, x, y, R, r2, rot) => { c.beginPath(); for (let n = 0; n < 10; n++) { const a = rot + n * Math.PI / 5 - Math.PI / 2, rr = n % 2 ? r2 : R; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); };   // a five-point star (her hair-clip)
 function drawStellarella(c, q) {
-  const W = performance.now() / 1000, PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.stls && fsim.stls.includes(q) && !fsim.done ? fsim : null;
+  const W = aclock(), PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.stls && fsim.stls.includes(q) && !fsim.done ? fsim : null;
   const hit = S ? S.stl.get(q) : null, LV = hit ? STL_LV[hit.lv] : null, age = hit ? S.t - hit.t : 9, hk = hit ? Math.max(0, 1 - age / (LV.d + .3)) : 0, hk2 = hit ? Math.min(1, age / .25) * hk : 0;
   const hs = k => { const v = Math.sin(k * 127.1 + 17.3) * 43758.5453; return v - Math.floor(v); };
   const rr = () => { c.beginPath(); if (c.roundRect) c.roundRect(.02, .02, 2.96, 2.96, .16); else c.rect(.02, .02, 2.96, 2.96); };
@@ -6487,7 +6551,7 @@ function astStrips(c, P, Q, U, pal) {   // fill the band between two parallel po
 const AST_TUN = [[0, '#0f58b4'], [.3, '#071a55'], [.72, '#2fd2dc'], [1, '#0f58b4']], AST_BAND = [[0, '#126aa6'], [.3, '#0a2a80'], [.72, '#1ab4cc'], [1, '#126aa6']];
 const AST_TUN_E = [[0, '#8143d1'], [.3, '#2f1452'], [.72, '#d185d8'], [1, '#8143d1']], AST_BAND_E = [[0, '#8b45b5'], [.3, '#562497'], [.72, '#ca65d3'], [1, '#8b45b5']];
 function drawAstral(c, rot, q) {   // Shorekeeper / space / stars: a midnight-to-ocean-cyan star chart, a lit tunnel with a star-gate, and her Stellarealm in the middle of the bend
-  const W = performance.now() / 1000, PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.asts && fsim.asts.includes(q) && !fsim.done ? fsim : null;
+  const W = aclock(), PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.asts && fsim.asts.includes(q) && !fsim.done ? fsim : null;
   const ht = S ? S.ast.get(q) : undefined, hk = ht !== undefined ? Math.max(0, 1 - (S.t - ht) / .7) : 0;
   const pathOf = pts => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };
   const A = AST.wall(AST.w), B = AST.wall(AST.w + BAR), I = AST.wall(-AST.w);
@@ -6533,7 +6597,7 @@ function drawAstral(c, rot, q) {   // Shorekeeper / space / stars: a midnight-to
   c.restore();
 }
 function drawStasis(c) {
-  const now = performance.now() / 1000; c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  const now = aclock(); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const ig = c.createLinearGradient(0, .25, 0, 1.75); ig.addColorStop(0, 'rgba(210,235,255,.9)'); ig.addColorStop(.5, 'rgba(245,252,255,.95)'); ig.addColorStop(1, 'rgba(200,228,255,.9)'); c.fillStyle = ig; c.fillRect(0, .25, 2, 1.5);   // the frosty tunnel
   c.save(); c.beginPath(); c.rect(0, .25, 2, 1.5); c.clip();
   for (let k = 0; k < 14; k++) { const u = (now * (.1 + (k % 3) * .04) + k * .31) % 1, px = (k * .37 + now * .05) % 2, py = .25 + u * 1.5, al = Math.sin(u * Math.PI); c.fillStyle = 'rgba(255,255,255,' + al + ')'; c.beginPath(); c.arc(px, py, .02 + .012 * (k % 3), 0, 7); c.fill(); }   // snow drifting down
@@ -6553,7 +6617,7 @@ function drawStasis(c) {
 function dvgBite(S, q) { for (const m of S.marbles) if (m.dvq === q) return m; return null; }
 const dvgClose = (S, q) => { const bm = S && !S.done && q ? dvgBite(S, q) : null, t = bm ? bm.dvt : -1; return bm ? (t < .18 ? t / .18 : t < .38 ? 1 : Math.max(0, 1 - (t - .38) / .12)) : .12; };   // how far the spears have closed (0..1)
 function drawDevilsGate(c, q) {   // the casing (the spears that bite are drawn over the marbles, see drawDvgSpears)
-  const now = performance.now() / 1000, bm = fsim && !fsim.done && q ? dvgBite(fsim, q) : null, t = bm ? bm.dvt : -1;
+  const now = aclock(), bm = fsim && !fsim.done && q ? dvgBite(fsim, q) : null, t = bm ? bm.dvt : -1;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const bg = c.createLinearGradient(0, 0, 3, 3); bg.addColorStop(0, '#ff4057'); bg.addColorStop(.5, '#a8102a'); bg.addColorStop(1, '#4a0814'); c.fillStyle = bg; c.strokeStyle = '#2b050c'; c.lineWidth = .06; rrc(c, .04, .04, 2.92, 2.92, .2); c.fill(); c.stroke();
   const rg = c.createLinearGradient(0, 1, 0, 2); rg.addColorStop(0, '#3d0610'); rg.addColorStop(.5, '#7a0d1f'); rg.addColorStop(1, '#3d0610'); c.fillStyle = rg; c.fillRect(.04, 1, 2.92, 1);   // the dark red tunnel
@@ -6640,7 +6704,7 @@ function axCrystal(c, x, y, z, hi, mid, lo, glow, k) {   // a lazer crystal: a t
   c.fillStyle = 'rgba(255,255,255,' + (.7 + .3 * k) + ')'; c.beginPath(); c.arc(x - z * .16, y - z * .25, z * .13, 0, 7); c.fill();
 }
 function drawAxium(c, q) {
-  const W = performance.now() / 1000, PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.axms && fsim.axms.includes(q) && !fsim.done ? fsim : null;
+  const W = aclock(), PI = Math.PI, S = typeof fsim !== 'undefined' && fsim && q && fsim.axms && fsim.axms.includes(q) && !fsim.done ? fsim : null;
   const hit = S ? S.ax.get(q) : null, hk = hit ? Math.max(0, 1 - (S.t - hit.t) / 1.1) : 0, pls = .5 + .5 * Math.sin(W * 2.2);
   const [S1, S2, A, B] = [AX.S1, AX.S2, AX.A, AX.B];
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
@@ -7286,7 +7350,8 @@ function metalBars(c, bars) {
   for (const [x, y, w, h, vert] of bars) { c.beginPath(); if (vert) { for (let k = .3; k < w; k += .045) { c.moveTo(x + k, y + .02); c.lineTo(x + k, y + h - .02); } } else { for (let k = .3 * h; k < h; k += .045) { c.moveTo(x + .02, y + k); c.lineTo(x + w - .02, y + k); } } c.stroke(); }
 }
 function rivet(c, x, y) { c.fillStyle = '#8b93a6'; c.beginPath(); c.arc(x, y, .022, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(x - .006, y - .006, .009, 0, 7); c.fill(); }
-function shimmer(c, bars, tm, sp) {   // a slow bar of light that glides across the metal now and then
+function shimmer(c, bars, tm, sp) {
+  if (!aHi()) return;   // a slow bar of light that glides across the metal now and then
   const u = ((tm * sp) % 3.2) / 1.6; if (u > 1) return; const sx = -.3 + u * 1.6;
   c.save(); c.beginPath(); for (const [x, y, w, h] of bars) c.rect(x, y, w, h); c.clip();
   const g = c.createLinearGradient(sx - .14, 0, sx + .14, .35); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 1, 1); c.restore();
@@ -7378,7 +7443,7 @@ function drawPiece(c, t, r, x, y, s, a) {
     c.fillStyle = '#a8cdf5'; c.lineWidth = .05; c.beginPath(); c.moveTo(.3, .97); c.lineTo(.7, .97); c.stroke(); c.lineWidth = .05;
   }
   if (isLz(t)) {   // the beam: a soft band with light pulses running away from the emitter, drawn behind the body
-    const en = t === 'elz', tm = performance.now() / 1000, L = lzLen, g = c.createLinearGradient(1, 0, 1 + L, 0);
+    const en = t === 'elz', tm = aLo() ? STILL_T : performance.now() / 1000, L = lzLen, g = c.createLinearGradient(1, 0, 1 + L, 0);
     g.addColorStop(0, en ? 'rgba(255,205,70,.55)' : 'rgba(80,215,235,.55)'); g.addColorStop(1, en ? 'rgba(255,205,70,.14)' : 'rgba(80,215,235,.14)');
     c.fillStyle = g; c.fillRect(.5, .3, .5 + L, .4);
     c.fillStyle = en ? 'rgba(255,248,210,.9)' : 'rgba(225,253,255,.9)'; c.fillRect(.5, .46, .5 + L, .08);
@@ -7457,6 +7522,7 @@ function paintPieceIcons() {
 
 /* state */
 let fPc = zeroPc(), fLay = [], fOre = [0, 0, 0], fRate = 0, fAct = [], GP = 0, fSeen = 0;
+let fTap = null;   // the last tap on empty space (touch), for double tap then drag
 let fMulti = [], fBox = null;   // fMulti: pieces picked with the selection box (2 or more). fBox: the box being dragged
 let fTool = 'move', fRot = 0, fSel = null, fDrag = null, fHover = null, fOpen = -1, fSpeed = 1, fCs = 32, fDpr = 1, fsim = null, fres = null;
 const fCovers = (q, x, y) => { const d = pdim(q.t, q.r); if (q.ev && EVA[q.t]) return x > q.x && x < q.x + d[0] - 1 && y > q.y && y < q.y + d[1] - 1; return x >= q.x && x < q.x + d[0] && y >= q.y && y < q.y + d[1]; };
@@ -8019,8 +8085,8 @@ function energyFor(y) {
 }
 function fmtEn(v) {
   if (!isFinite(v)) return 'out of reach';
-  if (v >= 1e36) return v.toExponential(3).replace('e+', ' × 10^');
-  if (v >= 1e15) { const K = [[1e33, 'Dc'], [1e30, 'Nn'], [1e27, 'Of'], [1e24, 'Sp'], [1e21, 'Sx'], [1e18, 'Qn'], [1e15, 'Qd']]; for (const [k, u] of K) if (v >= k) return (Math.round(v / k * 100) / 100).toString() + ' ' + u; }
+  if (v >= 1e66) return v.toExponential(3).replace('e+', ' × 10^');
+  if (v >= 1e15) { const K = [[1e63, 'Vg'], [1e60, 'Nd'], [1e57, 'Od'], [1e54, 'St'], [1e51, 'Sd'], [1e48, 'Qi'], [1e45, 'Qa'], [1e42, 'Td'], [1e39, 'Dd'], [1e36, 'Ud'], [1e33, 'Dc'], [1e30, 'Nn'], [1e27, 'Of'], [1e24, 'Sp'], [1e21, 'Sx'], [1e18, 'Qn'], [1e15, 'Qd']]; for (const [k, u] of K) if (v >= k) return (Math.round(v / k * 100) / 100).toString() + ' ' + u; }
   if (v < 100) return (Math.round(v * 100) / 100).toLocaleString('en-US');
   const full = Math.ceil(v).toLocaleString('en-US'), U = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M']];
   for (const [k, u] of U) if (v >= k) return full + ' (≈ ' + (v / k).toFixed(2).replace(/\.?0+$/, '') + ' ' + u + ')';
@@ -8071,7 +8137,22 @@ function fFinish() {
 function fStop() { fsim = null; }   // an undecided offer is kept when the window closes
 
 /* editing the board */
-function fEdit() { fsim = null; fres = null; fLayVer++; fPanel(); }
+const FHIST = 10;   // how many layout changes can be undone
+let fUndo = [], fRedo = [], fHistNow = '[]';
+const fLayStr = () => JSON.stringify(fLay.map(q => [q.t, q.x, q.y, q.r, q.ev ? 1 : 0]));
+function fHistReset() { fUndo = []; fRedo = []; fHistNow = fLayStr(); }
+function fHistSync() { if (fLayStr() !== fHistNow) fHistReset(); }   // the layout was changed by something else (a load, a new world)
+function fHistPush() { const s = fLayStr(); if (s === fHistNow) return; fUndo.push(fHistNow); if (fUndo.length > FHIST) fUndo.shift(); fRedo = []; fHistNow = s; }
+function fHistGo(back) {
+  const from = back ? fUndo : fRedo, to = back ? fRedo : fUndo;
+  if (!from.length || facBusy()) return;
+  to.push(fHistNow); fHistNow = from.pop();
+  fLay = JSON.parse(fHistNow).map(a => a[4] ? { t: a[0], x: a[1], y: a[2], r: a[3], ev: 1 } : { t: a[0], x: a[1], y: a[2], r: a[3] });
+  fSel = null; fMulti = []; fBox = null; fDrag = null; fEvF = null; fFuse = null; fEdPops = [];
+  if (fTool !== 'move' && fTool !== 'erase' && fTool !== 'in' && fTool !== 'out' && fStock(fTool) <= 0) fTool = 'move';
+  fMenuClose(); hidePieceInfo(); fsim = null; fres = null; fLayVer++; fPanel(); sfx.ui();
+}
+function fEdit() { fsim = null; fres = null; fLayVer++; fHistPush(); fPanel(); }
 function fPlace(x, y) {
   const t = fTool, o = fAtT(t, x, y);
   if (o && o.t === t) { fSel = o; if (fRotTry(o)) { fEdit(); sfx.place(); } else fPanel(); return; }
@@ -8135,6 +8216,7 @@ let fEdPops = [];   // quick fading words over the board in the editor, like the
 const fEdPop = (x, y, txt, col) => { fEdPops.push({ x, y, txt, c: col, t0: performance.now() }); if (fEdPops.length > 6) fEdPops.shift(); };
 function fRotate() { if (fMulti.length && fTool === 'move') { toast('Select a single piece to rotate it'); return; } if (fSel && fLay.indexOf(fSel) >= 0) { if (fRotTry(fSel)) { fEdit(); sfx.place(); } } else { fRot = (fRot + 1) & rotMask(fTool); if (fTool === 'pdl') { const h = fHover || [GW / 2 - .5, GH / 2]; fEdPop(h[0] + .5, h[1] + .1, PDL_MODES[fRot & 3].n, 'rgb(' + PDL_MODES[fRot & 3].g + ')'); } fPanel(); sfx.ui(); } }
 function facKey(e) {
+  if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyZ' || e.code === 'KeyY')) { fHistGo(e.code === 'KeyZ' && !e.shiftKey); return true; }
   if (e.code === 'KeyR') { if (!e.repeat && !(fsim && !fsim.done)) fRotate(); return true; }
   if ((e.code === 'Delete' || e.code === 'Backspace') && (fSel || fMulti.length) && !(fsim && !fsim.done)) { if (fMulti.length) fRemoveMulti(); else fRemove(fSel); return true; }
   return false;
@@ -8233,6 +8315,8 @@ function facClick0(d) {
   if (d.ffollow !== undefined) { fFollow = !fFollow; sfx.ui(); return true; }
   if (d.fhelp !== undefined) { fHelp = !fHelp; fPanel(); facHelpDraw(); sfx.ui(); return true; }
   if (d.frot !== undefined) { fRotate(); return true; }
+  if (d.fundo !== undefined) { fHistGo(true); return true; }
+  if (d.fredo !== undefined) { fHistGo(false); return true; }
   if (d.fdelsel !== undefined) { fRemoveMulti(); return true; }
   if (d.fclear !== undefined) {
     if (!fLay.length) return true;
@@ -8304,10 +8388,33 @@ function drawMarble(c, x, y, r, cols, rot) {
   else { const g = c.createLinearGradient(x - Math.cos(rot) * r, y - Math.sin(rot) * r, x + Math.cos(rot) * r, y + Math.sin(rot) * r); cols.forEach((col, i) => g.addColorStop(i / (cols.length - 1), col)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }   // the ores' colours blend into each other
   c.strokeStyle = 'rgba(91,84,112,.28)'; c.lineWidth = Math.max(1, r * .12); c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke();
 }
+const FXC = { z: '#ff4fa8', c: '#ff8a2a', s: '#3d8cff', a: '#4fb8e8', i: '#e8185a', p: '#b070ff', d: '#d0143c', r: '#d81f78', h: '#c4153f', g: '#2fae6a', f: '#4f8fe0', m: '#e0802a', e: '#9aa0b4' };
+function simpleFlash(c, f, s, e) {   // Medium effects: one ring and a small star in place of the full upgrader effect
+  const x = f.x * s, y = f.y * s, k = 1 - e, col = f.c && /^\d/.test(f.c) ? 'rgb(' + f.c + ')' : FXC[f.k[0]] || '#ff8fcb';
+  c.save(); c.globalAlpha = k; c.strokeStyle = col; c.lineWidth = Math.max(1.5, s * .09 * k); c.beginPath(); c.arc(x, y, s * (.2 + .8 * (1 - k * k)), 0, 7); c.stroke();
+  c.fillStyle = '#fff'; star4(c, x, y, s * .45 * k, .22); c.fill(); c.restore();
+}
+function simpleMarble(c, S, m, x, y, r, s) {   // Medium: a tint and countdown rings; Low: one ring in the colour of the strongest effect on it
+  const lo = eLo(), L = m.dside === 'L';
+  const st = [m.rp && ['#ff5a7e', 1 - (S.t - m.rp) / 5], m.ang > 0 && ['#8c0a1e', m.ang / 3], m.fe && ['#ff7a1a', 1 - (S.t - m.fe) / 5], m.fr > 0 && ['#7fc4ff', m.fr / 3],
+    m.sm && ['#ffb81c', 1 - (S.t - m.sm) / (m.smd || 5)], m.du && [L ? '#ff9ccb' : '#37d0f5', 1], m.sx > 0 && ['#4a90ff', 1], m.pu > 0 && ['#c98aff', 1], m.zn && ['#ff4fa8', 1], m.az && ['#3c8cff', 1], m.fl > 0 && ['#ff8fcb', m.fl / 3], m.sw && ['#ffd65a', 1]].filter(Boolean);
+  if (!lo && L && m.du && m.du.R.st === 'live') { c.strokeStyle = 'rgba(190,190,245,.8)'; c.lineWidth = Math.max(1.5, r * .18); c.beginPath(); c.moveTo(x, y); c.lineTo(m.du.R.x * s, m.du.R.y * s); c.stroke(); }
+  if (m.gl && !lo) drawGlitchMarble(c, x, y, r, S, m); else drawMarble(c, x, y, r, S.cols, m.x * 2.2 + m.y);
+  if (st.length) {
+    if (!lo) { c.save(); c.globalAlpha = .3; c.fillStyle = st[0][0]; c.beginPath(); c.arc(x, y, r * 1.6, 0, 7); c.fill(); c.restore(); }
+    c.lineWidth = Math.max(1.5, r * .22);
+    for (let i = 0, n = lo ? 1 : Math.min(2, st.length); i < n; i++) { c.strokeStyle = st[i][0]; c.beginPath(); c.arc(x, y, r * (1.45 + .4 * i), -1.57, -1.57 + 6.283 * Math.max(0, Math.min(1, st[i][1]))); c.stroke(); }
+  }
+  if (s >= 16) { c.fillStyle = uiNight ? '#ece7f8' : '#5b5470'; c.font = '800 ' + Math.round(s * .3) + 'px Nunito, sans-serif'; c.textAlign = 'center'; if (m.gl) glitchLabel(c, x, y - r - 4, S, m, s, uiNight); else c.fillText(Math.floor(m.e), x, y - r - 4); }
+}
+const MEDA = { in: 1, out: 1, bst: 1, upg: 1, cup: 1 };   // Medium animations: only the arrow pieces (and the lazer pulses) keep moving
+const FNOFX = {}; for (const k of ['agf', 'smf', 'swf', 'irh', 'irf', 'irr', 'ign', 'stl', 'ast', 'ax', 'cuf', 'dsl']) FNOFX[k] = new Map(); FNOFX.chr = null;
 function fDraw(c, s, V) {
   const H2 = GH * s;
-  spinT = fsim && !fsim.done ? fsim.t : performance.now() / 1000;
-  fPieces(c, s, V);
+  spinT = fsim && !fsim.done ? fsim.t : aclock();
+  if (fsim && eLo()) {   // Low effects: the pieces are drawn without their reactions to marbles
+    const real = fsim; fsim = Object.assign(Object.create(real), FNOFX); try { fPieces(c, s, V); } finally { fsim = real; }
+  } else fPieces(c, s, V);
   for (const q of fLay) {
     if (q.t === 'cmb' && fsim && fsim.cst) { const st = fsim.cst.get(q); if (st && st.cap) { c.strokeStyle = '#2a9ac8'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.arc((q.x + .5) * s, (q.y + .5) * s, s * .42, -1.5708, -1.5708 + 6.2832 * st.ct); c.stroke(); } }
     if (fbuild && (fSel === q || fMulti.includes(q))) { const d = pdim(q.t, q.r); c.strokeStyle = '#f4a0a0'; c.lineWidth = 2.5; c.setLineDash([6, 4]); c.strokeRect(q.x * s + 1.5, q.y * s + 1.5, s * d[0] - 3, s * d[1] - 3); c.setLineDash([]); }
@@ -8331,7 +8438,7 @@ function fDraw(c, s, V) {
       c.save(); c.beginPath(); c.rect(0, 0, W2, H2); c.rect(0, (GH - pv[1]) * s, pv[0] * s, pv[1] * s); c.clip('evenodd');
       c.fillStyle = 'rgba(255,170,215,' + .45 * k + ')'; c.fillRect(0, 0, W2, H2);
       const sx = u * 1.5 * (W2 + H2) - H2, sg = c.createLinearGradient(sx - s * 3, 0, sx + s * 3, s * 3); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,' + .85 * k + ')'); sg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = sg; c.fillRect(0, 0, W2, H2);
-      for (let n = 0; n < 90; n++) { const a = Math.sin(Math.PI * Math.min(1, Math.max(0, u * 1.4 - hsx(n) * .4))) * k; if (a > .02) { c.fillStyle = 'rgba(255,255,255,' + a + ')'; star4(c, hsx(n + 3) * W2, hsx(n + 9) * H2, s * (.2 + .25 * hsx(n + 5)), .25); c.fill(); } }
+      for (let n = 0, nn = eHi() ? 90 : 20; n < nn; n++) { const a = Math.sin(Math.PI * Math.min(1, Math.max(0, u * 1.4 - hsx(n) * .4))) * k; if (a > .02) { c.fillStyle = 'rgba(255,255,255,' + a + ')'; star4(c, hsx(n + 3) * W2, hsx(n + 9) * H2, s * (.2 + .25 * hsx(n + 5)), .25); c.fill(); } }
       c.restore();
     }
   }
@@ -8382,11 +8489,13 @@ function fDraw(c, s, V) {
       c.restore();
     }
   }
+  if (!eHi()) { if (eLo()) { fEvF = null; fFuse = null; fGrowT = 0; } }
   const S = fsim;
   if (S) {
     for (const m of S.marbles) {
       if (m.st !== 'live' || m.x < V[0] - 4 || m.x > V[2] + 4 || m.y < V[1] - 4 || m.y > V[3] + 4) continue;
       const x = m.x * s, y = m.y * s, r = m.r * s;
+      if (!eHi()) { simpleMarble(c, S, m, x, y, r, s); continue; }
       c.fillStyle = 'rgba(120,80,130,.18)'; c.beginPath(); c.arc(x + 1.5, y + 2.5, r, 0, 7); c.fill();
       if (m.az) {   // Azurified: a soft blue aura and a few sparkles
         const ag = c.createRadialGradient(x, y, r * .5, x, y, r * 2.1); ag.addColorStop(0, 'rgba(90,190,255,.55)'); ag.addColorStop(1, 'rgba(60,140,255,0)'); c.fillStyle = ag; c.beginPath(); c.arc(x, y, r * 2.1, 0, 7); c.fill();
@@ -8447,6 +8556,7 @@ function fDraw(c, s, V) {
     for (const q of S.dvgs) drawDvgSpears(c, q, S, s);
     for (let i = S.flashes.length - 1; i >= 0; i--) {   // the Azurify flash: a bloom, a ring and a four-point star
       const f = S.flashes[i]; f.t += fDt; const e = f.t / (f.d || .7); if (e >= 1) { S.flashes.splice(i, 1); continue; }
+      if (!eHi()) { if (!eLo()) simpleFlash(c, f, s, e); continue; }   // Low: the energy number is the one effect
       const fx0 = f.x * s, fy0 = f.y * s, k = 1 - e, ez = 1 - k * k;
       if (NEWFX[f.k]) { drawNewFx(c, f, s, e, fx0, fy0); continue; }
       if (f.k === 'zn') {   // The Zenith: a white bloom, rings of every colour, a twelve-point rainbow star and a burst of confetti
@@ -8558,10 +8668,11 @@ function fDraw(c, s, V) {
       c.strokeStyle = 'rgba(255,255,255,' + k + ')'; c.lineWidth = Math.max(1.5, s * .06 * k); c.lineCap = 'round'; c.beginPath();
       const ln = s * (.2 + 1.0 * ez); c.moveTo(fx0 - ln, fy0); c.lineTo(fx0 + ln, fy0); c.moveTo(fx0, fy0 - ln * .8); c.lineTo(fx0, fy0 + ln * .8); c.stroke();
     }
+    if (eLo() && S.pops.length > 8) S.pops.splice(0, S.pops.length - 8);
     for (let i = S.pops.length - 1; i >= 0; i--) {
       const p = S.pops[i]; p.t += fDt; if (p.t > 1) { S.pops.splice(i, 1); continue; }
       c.globalAlpha = 1 - p.t; c.fillStyle = p.c; c.font = '800 ' + Math.round(s * (p.big ? .5 : .36)) + 'px Nunito, sans-serif'; c.textAlign = 'center';
-      if (p.rb) { const tw = c.measureText(p.txt).width, gg = c.createLinearGradient(p.x * s - tw / 2, 0, p.x * s + tw / 2, 0); for (let n = 0; n <= 5; n++) gg.addColorStop(n / 5, 'hsl(' + (n * 60 + p.t * 300) % 360 + ',100%,58%)'); c.fillStyle = gg; c.strokeStyle = 'rgba(40,20,60,.6)'; c.lineWidth = 3; c.lineJoin = 'round'; c.strokeText(p.txt, p.x * s, p.y * s - p.t * s * .9); } c.fillText(p.txt, p.x * s, p.y * s - p.t * s * .9); c.globalAlpha = 1;
+      if (p.rb && eHi()) { const tw = c.measureText(p.txt).width, gg = c.createLinearGradient(p.x * s - tw / 2, 0, p.x * s + tw / 2, 0); for (let n = 0; n <= 5; n++) gg.addColorStop(n / 5, 'hsl(' + (n * 60 + p.t * 300) % 360 + ',100%,58%)'); c.fillStyle = gg; c.strokeStyle = 'rgba(40,20,60,.6)'; c.lineWidth = 3; c.lineJoin = 'round'; c.strokeText(p.txt, p.x * s, p.y * s - p.t * s * .9); } c.fillText(p.txt, p.x * s, p.y * s - p.t * s * .9); c.globalAlpha = 1;
     }
     c.textAlign = 'left';
   }
@@ -8614,7 +8725,7 @@ function facClampCam() {
   facCam.x = x0 > x1 ? (FW - FLOBBY) / 2 : Math.max(x0, Math.min(x1, facCam.x));
   facCam.y = y0 > y1 ? y1 : Math.max(y0, Math.min(y1, facCam.y));
 }
-function facResetPointers() { fpt.clear(); fPan = fPinch = fPtr = null; if (fLP) { clearTimeout(fLP.t); fLP = null; } fBox = null; fDrag = null; fHover = null; for (const k in fk) delete fk[k]; }
+function facResetPointers() { fTap = null; fpt.clear(); fPan = fPinch = fPtr = null; if (fLP) { clearTimeout(fLP.t); fLP = null; } fBox = null; fDrag = null; fHover = null; for (const k in fk) delete fk[k]; }
 
 function enterFactory() {
   fSeen = 1; inFac = true; fbuild = false; fDrawer = false; fFollow = false; fsim = null; fLayVer++;
@@ -8623,7 +8734,7 @@ function enterFactory() {
   document.body.classList.add('fac'); document.body.classList.remove('fbuild'); $('#mjump').textContent = 'FLY ▲';
   fTS = facZoomTS(); facCam.x = facP.x; facCam.y = facP.y - 1; facClampCam(); facZoomLabel();
   if (fExpNew) { fExpNew = 0; fGrowT = performance.now() + 500; setTimeout(() => sfx.fexp(), 500); }
-  fFade = 1; sfx.open(); fPanel(); ui();
+  fHistSync(); fFade = 1; sfx.open(); fPanel(); ui();
   if (!fOwnedAny()) toast('Welcome to your Factory. Buy pieces at the shop by the door');
 }
 function leaveFactory(quiet) {
@@ -8673,6 +8784,8 @@ function facHot() {
   dr.classList.toggle('on', fDrawer); dr.scrollTop = keep;
   const slot = (k, ic, label, key) => '<button class="ftool' + (fTool === k ? ' on' : '') + '" data-ftool="' + k + '"' + (run ? ' disabled' : '') + ' title="' + label + '"><b class="ti">' + ic + '</b><i class="hk">' + key + '</i><span>' + label + '</span></button>';
   $('#fhot').innerHTML = slot('move', SELICON, 'Select+', 1) + slot('erase', '✕', 'Erase', 2) + hbar.map((t, i) => tool(t, i + 3)).join('') + '<button class="fmore" data-fdrawer title="All pieces">' + (fDrawer ? '▼' : '▲') + '<span>All</span></button>';
+  const hb = (d, ic, label, n) => '<button class="fact" data-' + d + (run || !n ? ' disabled' : '') + ' title="' + label + '">' + ic + '<span>' + label + '</span></button>';
+  $('#fundo').innerHTML = hb('fundo', '↶', 'Undo', fUndo.length) + hb('fredo', '↷', 'Redo', fRedo.length);
   $('#facts').innerHTML = '<button class="fact' + (fHelp ? ' on' : '') + '" data-fhelp>❔<span>Controls</span></button>' +
     (fMulti.length && !run ? '<button class="fact" data-fdelsel>✕<span>Remove ' + fMulti.length + '</span></button>' : '') +
     '<button class="fact' + (fClearArm ? ' warn' : '') + '" data-fclear' + (run ? ' disabled' : '') + '>🗑<span>' + (fClearArm ? 'Sure?' : 'Clear all') + '</span></button>' +
@@ -8681,8 +8794,8 @@ function facHot() {
 }
 function facHelpDraw() {   // the controls guide: plain text in the bottom right corner
   const el = $('#fhelp'), mob = settings.mode === 'mobile';
-  const build = mob ? [['Tap a tile', 'place the picked piece'], ['Drag a piece', 'move it (Select+)'], ['Drag empty space', 'Select+: select several · piece picked: move the camera'], ['Tap a selected piece', 'rotate, flip or change fragrance'], ['Hold an empty tile', 'piece menu (Select+)'], ['Hold a piece', 'see what it does'], ['Two fingers', 'move and zoom the camera'], ['+ / −', 'zoom'], ['▲ All', 'every piece you own']]
-    : [['Click', 'place, or use the tool'], ['Drag a piece', 'move it'], ['Drag empty space', 'move the camera'], ['Shift + drag', 'select several'], ['Click a selected piece', 'rotate, flip or change fragrance'], ['R', 'rotate'], ['Delete', 'remove selected'], ['Right-click a piece', 'see what it does'], ['Right-drag / WASD', 'move the camera'], ['Scroll', 'zoom'], ['1 · 2 · 3–7', 'Select+ · Erase · pieces'], ['Esc', 'back'], ['F', 'explore']];
+  const build = mob ? [['Tap a tile', 'place the picked piece'], ['Drag a piece', 'move it (Select+)'], ['Drag empty space', 'move the camera'], ['Double tap, then drag', 'Select+: select several'], ['Tap a selected piece', 'rotate, flip or change fragrance'], ['Hold an empty tile', 'piece menu (Select+)'], ['Hold a piece', 'see what it does'], ['Two fingers', 'move and zoom the camera'], ['+ / −', 'zoom'], ['▲ All', 'every piece you own'], ['↶ ↷', 'undo · redo (10 steps)']]
+    : [['Click', 'place, or use the tool'], ['Drag a piece', 'move it'], ['Drag empty space', 'move the camera'], ['Shift + drag', 'select several'], ['Click a selected piece', 'rotate, flip or change fragrance'], ['R', 'rotate'], ['Delete', 'remove selected'], ['Ctrl+Z · Ctrl+Y', 'undo · redo'], ['Right-click a piece', 'see what it does'], ['Right-drag / WASD', 'move the camera'], ['Scroll', 'zoom'], ['1 · 2 · 3–7', 'Select+ · Erase · pieces'], ['Esc', 'back'], ['F', 'explore']];
   const walk = mob ? [['Hold screen edges', 'walk'], ['Hold FLY', 'rise'], ['Hold a piece', 'see what it does'], ['Shop / Exit button', 'use it']]
     : [['A / D', 'walk'], ['W / Space', 'fly'], ['S', 'drop faster'], ['E', 'shop / leave'], ['Right-click a piece', 'see what it does'], ['F', 'build mode']];
   const list = (t, a) => '<h4>' + t + '</h4>' + a.map(r => '<div><b>' + r[0] + '</b> ' + r[1] + '</div>').join('');
@@ -8722,13 +8835,17 @@ function facDown(e) {
   if (e.button === 1 || e.button === 2 || facBusy()) { fPan = { x: e.clientX, y: e.clientY, cx: facCam.x, cy: facCam.y, btn: e.button, moved: false }; return; }
   const mob = settings.mode === 'mobile' || e.pointerType === 'touch';
   const desk = e.pointerType === 'mouse' && settings.mode !== 'mobile', pan = o => { fPan = Object.assign({ x: e.clientX, y: e.clientY, cx: facCam.x, cy: facCam.y, btn: 0, moved: false, slop: e.pointerType === 'touch' ? 10 : 5 }, o); };
-  const hold = fn => { if (fLP) clearTimeout(fLP.t); fLP = { x: e.clientX, y: e.clientY, t: setTimeout(() => { fLP = null; fBox = null; fDrag = null; fPanel(); fn(); if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) {} }, 480) }; };
+  const hold = fn => { if (fLP) clearTimeout(fLP.t); fLP = { x: e.clientX, y: e.clientY, t: setTimeout(() => { fLP = null; fBox = null; fDrag = null; fPan = null; fPanel(); fn(); if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) {} }, 480) }; };
   if (fTool === 'erase') { if (q) fRemove(q); else pan(); return; }
   if (fTool === 'move') {
     if (q && fMulti.includes(q)) { fDrag = { q, from: c, group: fMulti.slice() }; return; }   // grab the whole selection
     if (q) { fMulti = []; fDrag = { q, from: c, was: fSel === q }; fSel = q; fPanel(); if (mob) hold(() => showPieceInfo(q.t, e.clientX, e.clientY, q.ev)); return; }
     if (desk && !e.shiftKey) { pan({ desel: true }); return; }
-    const [u, v] = roomAt(e.clientX, e.clientY);   // on touch (or with Shift), empty space starts a selection box (kept in tiles, so it survives panning)
+    if (!desk) {   // touch: a plain drag moves the camera; a second tap within 0.4 s of the last one starts a selection box when dragged
+      const dbl = fTap && performance.now() - fTap.t <= 400 && Math.hypot(e.clientX - fTap.x, e.clientY - fTap.y) < 45; fTap = null;
+      if (!dbl) { pan({ desel: true, tap: true }); if (c) hold(() => fMenuOpen(c[0], c[1])); return; }
+    }
+    const [u, v] = roomAt(e.clientX, e.clientY);   // double tap (or Shift on PC): a selection box, kept in tiles so it survives panning
     fBox = { x0: u, y0: v - zoneY(), x1: u, y1: v - zoneY(), moved: false };
     if (mob && c) hold(() => fMenuOpen(c[0], c[1]));
     return;
@@ -8767,7 +8884,7 @@ function facUp(e, cancelled) {
     if (!cancelled && !P.moved && P.btn === 0) {
       if (P.place) fPlace(P.place[0], P.place[1]);
       else if (P.locked) toast('That part of the Factory is locked: expand it at the shop');
-      else if (P.desel) { fSel = null; fMulti = []; fPanel(); }
+      else if (P.desel) { fSel = null; fMulti = []; if (P.tap) fTap = { t: performance.now(), x: e.clientX, y: e.clientY }; fPanel(); }
     }
     if (!cancelled && !P.moved && P.btn === 2) { const c = facCell(e.clientX, e.clientY), q = c && fAtP(c[0], c[1]); if (q) showPieceInfo(q.t, e.clientX, e.clientY, q.ev); else hidePieceInfo(); }
     return;
@@ -8841,12 +8958,12 @@ function facOutside(T) {
   const N = uiNight, na = N ? 1 : 0;
   // where the camera sits when you stand by the door: the view is composed for that spot
   const camx0 = -FLOBBY - 1 + VW / 2 / T, camy0 = FH + 4 - VH / 2 / T;
-  const base = VH / 2 + (FH - 4 - camy0) * T + (camy0 - facCam.y) * T * .2;   // the foot of the hills
+  const ox = aHi() ? facCam.x : camx0, base = VH / 2 + (FH - 4 - camy0) * T + (aHi() ? (camy0 - facCam.y) * T * .2 : 0);   // the foot of the hills (below High they hold still)
   const g = ctx.createLinearGradient(0, base - T * 9, 0, base);
   g.addColorStop(0, N ? '#161432' : '#c4e2f4'); g.addColorStop(1, N ? '#463a76' : '#fbeee6'); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
-  if (N) { ctx.fillStyle = '#fff8e6'; for (const q of STARS) { const x = mod_(q[0] * (VW + 80) - facCam.x * T * .03, VW + 80) - 40, y = base - T * 2.5 - (1 - q[1]) * VH * .8 ; if (y < -4) continue; ctx.globalAlpha = .45 + .55 * Math.pow(Math.sin(gt * 1.6 + q[3]), 2); ctx.beginPath(); ctx.arc(x, y, q[2], 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+  if (N) { ctx.fillStyle = '#fff8e6'; for (const q of STARS) { const x = mod_(q[0] * (VW + 80) - ox * T * .03, VW + 80) - 40, y = base - T * 2.5 - (1 - q[1]) * VH * .8 ; if (y < -4) continue; ctx.globalAlpha = .45 + .55 * Math.pow(Math.sin((aHi() ? gt : STILL_T) * 1.6 + q[3]), 2); ctx.beginPath(); ctx.arc(x, y, q[2], 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
   // one moon, seen through whichever window is in front of it
-  const mr = Math.max(5, T * .5), per = VW + T * 6, mxp = mod_(VW / 2 + (-5.2 - camx0) * T + (camx0 - facCam.x) * T * .1 + T * 3, per) - T * 3, myp = base - T * 3.9;
+  const mr = Math.max(5, T * .5), per = VW + T * 6, mxp = mod_(VW / 2 + (-5.2 - camx0) * T + (camx0 - ox) * T * .1 + T * 3, per) - T * 3, myp = base - T * 3.9;
   const gl = ctx.createRadialGradient(mxp, myp, mr * .9, mxp, myp, mr * 3); gl.addColorStop(0, 'rgba(255,244,205,' + (N ? .4 : .55) + ')'); gl.addColorStop(1, 'rgba(255,244,205,0)');
   ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(mxp, myp, mr * 3, 0, 7); ctx.fill();
   ctx.fillStyle = N ? '#fff7dc' : '#fffdf2'; ctx.beginPath(); ctx.arc(mxp, myp, mr, 0, 7); ctx.fill();
@@ -8854,7 +8971,7 @@ function facOutside(T) {
   // two layers of rolling hills, with the main world's shapes and colours
   for (const [L, f, sw, low, amp] of [[SCENE[2], .14, .2, 1.15, .32], [SCENE[4], .32, .17, .25, .36]]) {
     ctx.fillStyle = rgbs(mixc(L.d, L.n, na)); ctx.beginPath(); ctx.moveTo(-6, VH + 6);
-    for (let x = -6; x < VW + 12; x += 5) ctx.lineTo(x, base - T * (low + (sceneH(L, (x - VW / 2 + facCam.x * T * f) / (T * sw)) - L.H0) * amp));
+    for (let x = -6; x < VW + 12; x += 5) ctx.lineTo(x, base - T * (low + (sceneH(L, (x - VW / 2 + ox * T * f) / (T * sw)) - L.H0) * amp));
     ctx.lineTo(VW + 12, VH + 6); ctx.closePath(); ctx.fill();
   }
 }
@@ -8883,7 +9000,7 @@ function facRoom(T, x0, x1, y0, y1) {
   }
   // the lobby's turning gears
   if (x0 < 0) for (const [u, v, r, n, sp] of [[-10.4, FH - 8.5, 1.5, 12, .5], [-8.75, FH - 6.9, .9, 8, -.85], [-2.3, FH - 9.6, 1.6, 14, .35], [-1, FH - 7.7, .85, 9, -.67]])
-    gear(ctx, scrX(u), scrY(v), r * T, n, gt * sp, N ? '#423c6e' : '#d5c3cd', N ? '#57508a' : '#bfa9b8');
+    gear(ctx, scrX(u), scrY(v), r * T, n, (aHi() ? gt : STILL_T) * sp, N ? '#423c6e' : '#d5c3cd', N ? '#57508a' : '#bfa9b8');
   // side walls and the floor
   rect(-FLOBBY - 1, FCEIL - 1, 1, FH - FCEIL + 1, N ? '#4b4676' : '#a89bb0'); rect(FW, FCEIL - 1, 1, FH - FCEIL + 1, N ? '#4b4676' : '#a89bb0'); rect(-FLOBBY - 1, FCEIL - 1, FLOBBY + FW + 2, 1, N ? '#4b4676' : '#a89bb0');
   if (y1 > FH - 1) {
@@ -8998,18 +9115,34 @@ function facFrame(dt, now) {
 }
 
 /* ----- the pieces: only what is on screen is drawn, and a very busy view is painted into a layer that refreshes a few times a second ----- */
+let fSprPx = 0;
 const FSTATIC = { ramp: 1, rampf: 1, cramp: 1, cramf: 1, plat: 1 }, fSpr = new Map();
 let flyr = null, flyKey = '', flyT = 0, flyReg = null, fPieceMs = 0, fHeavy = false;
+const RUNLIVE = { spin: 1, cul: 1, chr: 1, hvg: 1, dvg: 1, cmb: 1, in: 1, out: 1 };   // pieces whose moving parts matter during a run
+const touched = q => { for (const k in FNOFX) { const m = fsim[k]; if (m && m.has && m.has(q)) { const v = m.get ? m.get(q) : 0; if (typeof v !== 'number' || fsim.t - v < 2) return true; } } return false; };
 function fPiecesTo(c, s, x0, y0, x1, y1) {
   const see = q => { const d = pdim(q.t, q.r); return q.x + d[0] + 5 > x0 && q.x - 5 < x1 && q.y + d[1] + 5 > y0 && q.y - 5 < y1; }, vis = fLay.filter(see);
   for (const q of vis.filter(q => !isLz(q.t) && q.t !== 'zen' && !isOv(q.t)).concat(vis.filter(q => isLz(q.t) || q.t === 'zen'), vis.filter(q => isOv(q.t)))) {   // beams are drawn last so they show over everything
     if (isOv(q.t) && fsim && !fsim.done && fsim.pgone && fsim.pgone.has(q)) continue;   // a spent bottle
     const a = fDrag && (fDrag.q === q || (fDrag.group && fDrag.group.includes(q))) ? .3 : 1;
-    if (s < 20 && a === 1 && FSTATIC[q.t]) {   // zoomed far out, plain ramps and platforms are stamped from a picture
+    const still = !aHi() && a === 1 && !isLz(q.t) && q.t !== 'zen' && !(settings.anim === 'med' && MEDA[q.t]) && !(facBusy() && (RUNLIVE[q.t] || (!eLo() && touched(q))));
+    if (still) {   // a piece that holds still is painted once and then stamped, which is far cheaper than redrawing it
+      const d = pdim(q.t, q.r), m = .5, px = s * dpr, key = [q.t, q.r, q.ev ? 1 : 0, px.toFixed(2), uiNight ? 1 : 0].join('|'); let k = fSpr.get(key);
+      if (!k) {
+        const w = Math.ceil((d[0] + 2 * m) * px), h = Math.ceil((d[1] + 2 * m) * px);
+        if (fSprPx + w * h > 12e6) { fSpr.clear(); fSprPx = 0; } fSprPx += w * h;
+        k = document.createElement('canvas'); k.width = w; k.height = h; const g = k.getContext('2d'), keep = spinT; spinT = STILL_T; const sim = fsim; fsim = null; drawQ = q; drawPiece(g, q.t, q.r, m * px, m * px, px, 1); drawQ = null; fsim = sim; spinT = keep; fSpr.set(key, k);
+      }
+      c.drawImage(k, (q.x - m) * s, (q.y - m) * s, k.width / dpr, k.height / dpr);
+    } else if (s < 20 && a === 1 && FSTATIC[q.t]) {   // zoomed far out, plain ramps and platforms are stamped from a picture
       const px = Math.max(4, Math.round(s * dpr * 1.5)), key = q.t + '|' + q.r + '|' + px; let k = fSpr.get(key);
-      if (!k) { if (fSpr.size > 120) fSpr.clear(); k = document.createElement('canvas'); k.width = k.height = px; const g = k.getContext('2d'), keep = spinT; spinT = 3; drawPiece(g, q.t, q.r, 0, 0, px, 1); spinT = keep; fSpr.set(key, k); }
+      if (!k) { if (fSpr.size > 300) { fSpr.clear(); fSprPx = 0; } k = document.createElement('canvas'); k.width = k.height = px; const g = k.getContext('2d'), keep = spinT; spinT = 3; drawPiece(g, q.t, q.r, 0, 0, px, 1); spinT = keep; fSpr.set(key, k); }
       c.drawImage(k, q.x * s, q.y * s, s, s);
-    } else { drawQ = q; drawPiece(c, q.t, q.r, q.x * s, q.y * s, s, a); drawQ = null; }
+    } else {
+      const keep = spinT, run = facBusy();
+      if (!aHi() && !(settings.anim === 'med' && MEDA[q.t]) && !(run && (q.t === 'spin' || q.t === 'cul'))) spinT = STILL_T;   // moving parts that matter to a run keep turning
+      drawQ = q; drawPiece(c, q.t, q.r, q.x * s, q.y * s, s, a); drawQ = null; spinT = keep;
+    }
   }
 }
 function fPieces(c, s, V) {
@@ -9020,7 +9153,7 @@ function fPieces(c, s, V) {
     if (fPieceMs > 11) { fHeavy = true; flyKey = ''; } return;
   }
   const key = [s.toFixed(2), fLayVer, fDrag ? 1 : 0, GW, facBusy() ? 1 : 0].join('|'), now = performance.now();
-  if (key !== flyKey || !flyReg || x0 < flyReg[0] || y0 < flyReg[1] || x1 > flyReg[2] || y1 > flyReg[3] || now - flyT > Math.max(70, fPieceMs * 4)) {
+  if (key !== flyKey || !flyReg || x0 < flyReg[0] || y0 < flyReg[1] || x1 > flyReg[2] || y1 > flyReg[3] || (now - flyT > Math.max(70, fPieceMs * 4) && (!aLo() || facBusy()))) {
     const reg = [Math.max(0, x0 - 4), Math.max(0, y0 - 4), Math.min(GW, x1 + 4), Math.min(GH, y1 + 4)], k = Math.min(dpr, 1.5);
     if (!flyr) flyr = document.createElement('canvas');
     const w = Math.ceil((reg[2] - reg[0]) * s * k), h = Math.ceil((reg[3] - reg[1]) * s * k);
@@ -9065,7 +9198,7 @@ function frame(now) {
 /* ---------- boot ---------- */
 async function boot() {
   applyTime(); nightA = nightT; setInterval(applyTime, 20000);
-  resize(); applyMode(); applyUis(true); setZoom(settings.zoom); $('#gpI').innerHTML = gpIcon(18);
+  resize(); applyPerf(); applyMode(); applyUis(true); setZoom(settings.zoom); $('#gpI').innerHTML = gpIcon(18);
   const s = await loadSave();
   if (s && s.v === 1) { try { applySave(s); toast('Welcome back'); } catch (e) { newWorld(); } }
   else { newWorld(); toast(settings.mode === 'mobile' ? 'Hold the screen edges to move · tap blocks to dig' : 'Click to dig · Shift+click to target · A/D move · W jump · E interact · scroll to zoom'); }
