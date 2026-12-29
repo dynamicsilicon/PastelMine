@@ -62,6 +62,18 @@ canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
 .shoprow small{display:block;color:var(--soft);font-size:12px;font-weight:600;margin-top:2px}
 .shoprow button{white-space:nowrap;min-width:84px}
 .shoprow.slim{padding:8px 0}
+.shoprow button.cinfo{min-width:0;width:20px;height:20px;padding:0;margin-left:7px;border-radius:50%;font:italic 800 12px Georgia,serif;line-height:1;vertical-align:middle;flex:none}
+#cinfo{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(60,50,80,.35);padding:14px}
+#cinfo .box{background:var(--w);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:12px 14px;width:min(430px,100%);max-height:min(560px,86%);display:flex;flex-direction:column;gap:8px}
+#cinfo h3{margin:0}#cinfo .rowtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#cinfo .ciw{overflow:auto;position:relative;overscroll-behavior:contain}
+#cinfo table{width:100%;border-collapse:collapse;font-size:12px;font-weight:700}
+#cinfo th{position:sticky;top:0;z-index:2;background:var(--w);text-align:left;color:var(--soft);padding:4px 6px}
+#cinfo td{white-space:nowrap;padding:5px 6px;border-top:1px solid var(--line);vertical-align:middle}
+#cinfo td svg{display:inline-block;vertical-align:middle;margin-right:3px}
+#cinfo tr.own{opacity:.5}#cinfo tr.next{background:var(--tint)}
+@media (max-width:460px){#cinfo{padding:8px}#cinfo .box{padding:10px 8px}#cinfo table{font-size:10.5px}#cinfo th,#cinfo td{padding-left:3px;padding-right:3px}#cinfo th{vertical-align:bottom}}
+@media (max-width:370px){#cinfo table{font-size:9.5px}#cinfo th,#cinfo td{white-space:normal}}
 .modeRow{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0;font-weight:800;color:var(--soft)}
 .modeRow span.on{color:var(--coral)}
 .switch{position:relative;width:58px;height:30px;display:inline-block}
@@ -634,6 +646,9 @@ body.mobile #fhot .hk{display:none}
 .fact.exit{border-color:#6cc58a}
 #fhot .ti{display:flex;align-items:center;justify-content:center;height:36px;font-size:24px;color:var(--ink)}
 #fhot .ti svg{width:30px;height:30px}
+#fhot .fpre.empty{border-style:dashed}#fhot .fpre.empty .ti{color:var(--soft)}#fhot .fpre.short canvas{opacity:.4}
+.prebox{margin-top:8px;border-top:2px solid var(--line);padding-top:7px}.prebox small{display:block;font-weight:800;font-size:11.5px;margin-bottom:5px}.prebox div{display:flex;gap:4px}.prebox button{flex:1;min-width:0;padding:7px 2px;font-size:12px}.prebox button.warn{flex:2.4;border-color:#d96a6a;background:var(--nobg)}
+.preask .pab{display:flex;flex-direction:column;gap:5px;margin-top:6px}.preask .pab button{padding:9px 6px;font-size:12.5px}.preask button.warn{border-color:#d96a6a;background:var(--nobg)}
 #fhelpbtn{position:fixed;z-index:5;right:178px;bottom:18px;height:46px;padding:0 16px;border-radius:23px;font-size:14px}
 #fhelpbtn.on{border-color:var(--coral);background:var(--tint)}
 body.fbuild #fhelpbtn{display:none}
@@ -1035,7 +1050,7 @@ const unb64 = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i
 function snapshot() {
   const ch = {};
   for (const k of mod) ch[k] = b64(chunks.get(k));
-  return { v: 1, xo: XO, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r, ev: q.ev ? 1 : 0 })), ga: gemAll, gc: gemCompact, fe: fExp, fz: 1, cph: settings.cphold, an: settings.anim, ef: settings.efx, us: { b: uis.bag, s: uis.side, d: uis.dg, p: uis.pr }, gi: gip, gx: gipX, fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
+  return { v: 1, xo: XO, seed, x: p.x, y: p.y, inv, cents: cash, pick, lamp, xs, books, slots, bookSeq, found, cp, ch, dp: Math.round(deep), ev: 1, pn: presetNames, pr: presets, bd: bdir, ro: Object.keys(rdOff).map(Number), rx: runX, fp: fPc, fpr: fPre, fl: fLay.map(q => ({ t: q.t, x: q.x, y: q.y, r: q.r, ev: q.ev ? 1 : 0 })), ga: gemAll, gc: gemCompact, fe: fExp, fz: 1, cph: settings.cphold, an: settings.anim, ef: settings.efx, us: { b: uis.bag, s: uis.side, d: uis.dg, p: uis.pr }, gi: gip, gx: gipX, fo: fOre, fq: fres && fres.rate > 0 ? { t: fres.total, r: fres.rate, s: fres.sec } : 0, fr: fRate, fa: fAct, fg: GP, fs: fSeen, mn: mined, t: Date.now() };
 }
 function idb() {
   return new Promise((res, rej) => {
@@ -1114,21 +1129,25 @@ function applySave(s) {
   for (let i = slotN(); i < 6; i++) if (slots[i]) { books.push(slots[i]); slots[i] = null; }
   presetNames = [0, 1, 2].map(i => s.pn && typeof s.pn[i] === 'string' && s.pn[i].trim() ? s.pn[i].trim().slice(0, 16) : 'Preset ' + (i + 1));
   presets = [0, 1, 2].map(i => cleanPreset(s.pr && s.pr[i]));
+  { const all = books.concat(slots.filter(Boolean));   // saves written while the target type was being dropped: take it back from the book itself, if it still has that roll
+    for (const P of presets) for (const e of P || []) if (e && e[2] === 'ofa' && !e[4]) { const b = all.find(x => x.id === e[0] && x.ench && x.ench.t === 'ofa' && Math.abs(x.ench.v - e[3]) < 1e-9); if (b) e[4] = b.ench.ty; } }
   bookSeq = Math.max(s.bookSeq | 0, 1, ...books.concat(slots.filter(Boolean)).map(b => b.id + 1));
   found = s.found && typeof s.found === 'object' ? s.found : {};
   for (const id in inv) if (inv[id] > 0) found[id] = 1;
   rdOff = {}; if (Array.isArray(s.ro)) for (const id of s.ro) if (isOre(id | 0)) rdOff[id | 0] = 1;
   bdir = Array.from({ length: 8 }, (_, i) => Array.isArray(s.bd) && i < s.bd.length ? (s.bd[i] ? 1 : 0) : 1);
-  runX = Math.max(0, Math.min(10, s.rx | 0)); fExp = Math.max(0, Math.min(FZ.length - 1, s.fe | 0)); [GW, GH] = FZ[fExp]; fExpNew = 0;
+  runX = Math.max(0, Math.min(COST_RUN.length, s.rx | 0)); fExp = Math.max(0, Math.min(FZ.length - 1, s.fe | 0)); [GW, GH] = FZ[fExp]; fExpNew = 0;
   const fdy = s.fz ? 0 : GH - 15;   // a layout from the old Factory window (15 tall) keeps sitting on the floor
   fPc = zeroPc(); for (const t of PKEYS) fPc[t] = Math.min(PMAX[t] || 1e9, Math.max(0, (s.fp && s.fp[t]) | 0));
+  fPre = Array.from({ length: 5 }, (_, i) => preClean(Array.isArray(s.fpr) ? s.fpr[i] : null)); fPreMode = false;
   { const seen = {}, seenP = {}, cnt = Object.assign(zeroPc(), { in: 0, out: 0 }); fLay = [];
     for (const q of (Array.isArray(s.fl) ? s.fl : [])) {
       if (!q || !(q.t === 'in' || q.t === 'out' || q.t === 'al1' || PIECES[q.t])) continue;
       const x = q.x | 0, y = (q.y | 0) + fdy, dm = pdim(q.t, (q.r | 0) & rotMask(q.t)), Zw = dm[0], Zh = dm[1]; if (x < 0 || y < 0 || x + Zw > GW || y + Zh > GH) continue;
       const SS = isOv(q.t) ? seenP : seen, eA = !!(q.ev && EVA[q.t] && cnt.evc < fPc.evc), o0 = eA ? 1 : 0; let clash = false; for (let j = o0; j < Zh - o0; j++) for (let i = o0; i < Zw - o0; i++) if (SS[(y + j) * GW + x + i]) clash = true; if (clash) continue;
       if (q.t === 'in' || q.t === 'out') { if (cnt[q.t]) continue; } else if (q.t === 'al1') { if (cnt.alz >= fPc.alz || cnt.al0 >= fPc.al0) continue; } else if (cnt[q.t] >= fPc[q.t]) continue;
-      if (q.t === 'al1') { cnt.alz++; cnt.al0++; } else cnt[q.t]++; for (let j = o0; j < Zh - o0; j++) for (let i = o0; i < Zw - o0; i++) SS[(y + j) * GW + x + i] = 1; { const evOk = q.ev && (EVT[q.t] || EVA[q.t]) && cnt.evc < fPc.evc; if (evOk) cnt.evc++; fLay.push(evOk ? { t: q.t, x, y, r: (q.r | 0) & rotMask(q.t), ev: 1 } : { t: q.t, x, y, r: (q.r | 0) & rotMask(q.t) }); }
+      if (q.t === 'swk' && fLay.some(o => o.t === 'swk' && swBeside(o, { x, y }))) continue;
+      if (q.t === 'al1') { cnt.alz++; cnt.al0++; } else cnt[q.t]++; for (let j = o0; j < Zh - o0; j++) for (let i = o0; i < Zw - o0; i++) SS[(y + j) * GW + x + i] = 1; { const evOk = q.ev && (EVT[q.t] || EVA[q.t]) && cnt.evc < fPc.evc; if (evOk) cnt.evc++; const r = q.t === 'pdl' ? pdlRot((q.r | 0) & 3) : (q.r | 0) & rotMask(q.t); fLay.push(evOk ? { t: q.t, x, y, r, ev: 1 } : { t: q.t, x, y, r }); }
     } }
   const okO = a => { const r = []; for (let i = 0; i < 3; i++) { const id = (a && a[i]) | 0; r.push(FQ[id] && r.indexOf(id) < 0 ? id : 0); } return r; };
   fOre = okO(s.fo); fAct = okO(s.fa);
@@ -1158,7 +1177,7 @@ function newWorld() {
   inv = {}; cash = 0; pick = 0; lamp = 0; xs = 0; sel = T.STONE; deep = 0; rdOff = {}; bdir = [1, 1, 1, 1, 1, 1, 1, 1];
   books = []; slots = [null, null, null, null, null, null]; presets = [null, null, null]; presetNames = ['Preset 1', 'Preset 2', 'Preset 3']; bookSeq = 1; found = {}; recalcEff(); cp = null; shownCash = 0;
   mined = 0; lastStabLv = 0; lastStabK = 0; resetting = false;
-  runX = 0; fPc = zeroPc(); fLay = []; fOre = [0, 0, 0]; fAct = [0, 0, 0]; fRate = 0; GP = 0; fSeen = 0; gip = 0; gipX = 0; fExp = 0; [GW, GH] = FZ[0]; fExpNew = 0; recalcEff(); fsim = null; fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
+  runX = 0; fPc = zeroPc(); fLay = []; fPre = [null, null, null, null, null]; fPreMode = false; fOre = [0, 0, 0]; fAct = [0, 0, 0]; fRate = 0; GP = 0; fSeen = 0; gip = 0; gipX = 0; fExp = 0; [GW, GH] = FZ[0]; fExpNew = 0; recalcEff(); fsim = null; fres = null; fSel = null; fMulti = []; fBox = null; fDrag = null; fOpen = -1; fTool = 'move';
   spawn(); p.vx = p.vy = 0; camx = p.x; camy = p.y;
 }
 
@@ -1499,7 +1518,7 @@ function act(a) {
     fres = null; fsim = null; fLayVer++; sfx.buy(); sfx.cash(20000);
     if (inFac) { fGrowT = performance.now() + 300; setTimeout(() => sfx.fexp(), 300); } else fExpNew = 1;
     toast('Factory expanded: you can now build on ' + GW + ' × ' + GH + ' tiles');
-  } else if (a === 'run' && runX < 10 && GP >= COST_RUN[runX]) {
+  } else if (a === 'run' && runX < COST_RUN.length && GP >= COST_RUN[runX]) {
     GP -= COST_RUN[runX]; runX++; sfx.buy(); toast('Factory trial runs now last ' + runSec() + ' seconds');
   } else if (a.startsWith('fb:')) {
     const [, t, how] = a.split(':'), P = PIECES[t]; if (!P) return;
@@ -1787,7 +1806,7 @@ function openModal(html, kind) {
   $('#mbox').innerHTML = html; $('#modal').classList.add('on'); $('#mbox').scrollTop = keep;
   if (!wasOpen) sfx.open();
 }
-function closeModal() { gemExpandKill(); { const fe = document.getElementById('fest'); if (fe) fe.remove(); } if ($('#modal').classList.contains('on')) sfx.close(); modalKind = ''; enchConf = null; prMode = false; prArm = -1; lastResult = null; sellQty = {}; sellConfirm = false; $('#modal').classList.remove('on'); $('#mbox').innerHTML = ''; }
+function closeModal() { costClose(); gemExpandKill(); { const fe = document.getElementById('fest'); if (fe) fe.remove(); } if ($('#modal').classList.contains('on')) sfx.close(); modalKind = ''; enchConf = null; prMode = false; prArm = -1; lastResult = null; sellQty = {}; sellConfirm = false; $('#modal').classList.remove('on'); $('#mbox').innerHTML = ''; }
 const modalOpen = () => $('#modal').classList.contains('on');
 function invModal() {
   const ids = [2, 3, ...ORES].filter(id => (inv[id] | 0) > 0);
@@ -1889,7 +1908,7 @@ function gemTipHTML(key) {
   }
   const P = PIECES[id], Q = pPrice(id), I = pieceInfo(id);
   const ores = (Q.ol || []).map(o => '<span class="gto">' + iconSVG(o[0], 16, true) + INFO[o[0]].n + ' ×' + o[1] + '</span>').join('');
-  return '<div class="gtp"><canvas data-pc="' + id + '" width="88" height="88"></canvas><div><div class="gth">' + PNAME[id] + '</div><div class="gtd">Costs ' + money(Q.usd) + ' or ' + fmtGP(Q.gp) + ' GP, plus:</div></div></div><div class="gtc">' + (ores || '<span class="gto">no ore</span>') + '</div>' + (id === 'zen' ? '<div class="gtd">The price rises with each one you own.</div>' : '') + '<div class="gtd">' + ((I && I.e) || P.d) + '</div>';
+  return '<div class="gtp"><canvas data-pc="' + id + '" width="88" height="88"></canvas><div><div class="gth">' + PNAME[id] + '</div><div class="gtd">Costs ' + money(Q.usd) + ' or ' + fmtGP(Q.gp) + ' GP, plus:</div></div></div><div class="gtc">' + (ores || '<span class="gto">no ore</span>') + '</div>' + (SCALES[id] ? '<div class="gtd">The price rises with each one you own.</div>' : '') + '<div class="gtd">' + ((I && I.e) || P.d) + '</div>';
 }
 let gtipEl = null, gtipFor = null;
 function gemTip(el) {
@@ -1907,8 +1926,8 @@ function gemUses(id) {   // what an ore is spent on: enchant recipes and factory
   let h = '';
   const en = RECIPES.filter(r => r.ores[id]).map(r => '<em class="gu' + (r.t === 'ofa' ? ' og' : '') + '" data-gt="e:' + r.id + '" style="--gc:' + ENCH[r.t].color + '">' + ENCH[r.t].icon + ' ' + r.name + ' <b>×' + r.ores[id] + '</b></em>');
   if (en.length) h += '<i>Enchanting</i><span>' + en.join('') + '</span>';
-  const pc = PKEYS.filter(t => PIECES[t] && PIECES[t].ol && PIECES[t].ol.some(o => o[0] === id)).map(t => '<em class="gu" data-gt="p:' + t + '" style="--gc:' + pieceCol(t) + '">' + PNAME[t] + ' <b>×' + PIECES[t].ol.find(o => o[0] === id)[1] + (t === 'zen' ? ' and up' : '') + '</b></em>');
-  if (pc.length) h += '<i>Factory pieces</i><span>' + pc.join('') + (id === 45 ? '<br><small>The Zenith needs more Ammolite with each one you own.</small>' : '') + '</span>';
+  const pc = PKEYS.filter(t => PIECES[t] && PIECES[t].ol && PIECES[t].ol.some(o => o[0] === id)).map(t => '<em class="gu" data-gt="p:' + t + '" style="--gc:' + pieceCol(t) + '">' + PNAME[t] + ' <b>×' + PIECES[t].ol.find(o => o[0] === id)[1] + (SCALES[t] ? ' and up' : '') + '</b></em>');
+  if (pc.length) h += '<i>Factory pieces</i><span>' + pc.join('') + (id === 45 || id === 51 || id === 59 ? '<br><small>' + (id === 45 ? 'The Zenith' : id === 51 ? 'Stellarella' : "Idol\'s Reprise") + ' needs more of it with each one you own.</small>' : '') + '</span>';
   if (!h) h = '<i>Used for</i><span>' + (id === 3 ? 'Building: it is the block you place by default' : 'Selling, and the factory bonus above') + '</span>';
   return h;
 }
@@ -1993,6 +2012,29 @@ const ALLSELL = () => [2, 3, ...ORES];
 const sellIds = () => ALLSELL().filter(id => (inv[id] | 0) > 0 || id <= 3 || found[id]);
 const allValue = () => { let t = 0; for (const id of ALLSELL()) t += (inv[id] | 0) * PRICE[id]; return t; };
 let shopSel = null;   // the factory piece whose details are open in the shop
+/* ---------- price lists: the small i beside each shop upgrade ---------- */
+const ciBtn = k => '<button class="cinfo" data-cinfo="' + k + '" aria-label="Show every level and its price" title="Show every level and its price">i</button>';
+function costTable(k) {   // { title, head, rows: [state, cells...] }, state: 1 owned, 2 next to buy, 0 later
+  const st = (i, have) => i < have ? 1 : i === have ? 2 : 0, gpc = v => v ? gpIcon(12) + fmtGP(v) : '—';
+  if (k === 'pick') return { t: 'Pickaxe levels', head: ['Level', 'Dig speed', 'Money', 'Gem Power'], rows: COST_PICK.map((c, i) => [st(i, pick), 'Lv ' + (i + 2), '×' + PSPD(i + 1).toFixed(1), money(c).replace(/\.00$/, ''), gpc(PICK_GP[i])]) };
+  if (k === 'lamp') return { t: 'Lantern levels', head: ['Level', 'Light radius', 'Money'], rows: COST_LAMP.map((c, i) => [st(i, lamp), 'Lv ' + (i + 2), (4 + (i + 1) * 2.5) + ' blocks', money(c).replace(/\.00$/, '')]) };
+  if (k === 'slot') return { t: 'Extra book slots', head: ['Upgrade', 'Book slots', 'Money'], rows: COST_SLOT.map((c, i) => [st(i, xs), 'Slot ' + (i + 4), (i + 4) + ' of 6', money(c).replace(/\.00$/, '')]) };
+  if (k === 'run') return { t: 'Factory trial run', head: ['Level', 'Trial length', 'Gem Power'], rows: COST_RUN.map((c, i) => [st(i, runX), 'Lv ' + (i + 2), (RUN_BASE + i + 1) + ' s', gpc(c)]) };
+  return { t: 'Factory expansions', head: ['Expansion', 'Build area', 'Ores', 'Gem Power'], rows: FEXP.map((X, i) => [st(i, fExp), (i + 1) + ' of ' + (FZ.length - 1), FZ[i + 1][0] + ' × ' + FZ[i + 1][1], iconSVG(X.id, 16) + X.n + ' ' + INFO[X.id].n, gpc(X.gp)]) };
+}
+function costClose() { const e = document.getElementById('cinfo'); if (!e) return false; e.remove(); return true; }
+function costOpen(k) {
+  costClose(); const T = costTable(k), el = document.createElement('div'); el.id = 'cinfo';
+  el.innerHTML = '<div class="box" role="dialog" aria-label="' + T.t + '"><div class="rowtop"><h3>' + T.t + '</h3><button data-ciclose aria-label="Close">✕</button></div><div class="ciw"><table><thead><tr>' + T.head.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
+    T.rows.map(r => '<tr class="' + (r[0] === 1 ? 'own' : r[0] === 2 ? 'next' : '') + '">' + r.slice(1).map((c, i) => '<td>' + c + (i === 0 && r[0] === 1 ? ' ✓' : '') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></div>';
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-ciclose]')) { costClose(); sfx.ui(); } });
+  el.addEventListener('pointerdown', e => e.stopPropagation());
+  document.body.appendChild(el); sfx.ui();
+  const n = el.querySelector('tr.next'), w = el.querySelector('.ciw'); if (n) w.scrollTop = Math.max(0, n.offsetTop - w.clientHeight / 2);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cinfo]'); if (b) costOpen(b.dataset.cinfo); });
+document.addEventListener('keydown', e => { if (e.code === 'Escape' && costClose()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
 function shopModal() {
   const sp = n => PSPD(n).toFixed(1), lr = n => 4 + n * 2.5;
   let h = '<div class="rowtop"><h3>Shop</h3><span class="gpb"><b id="mcash" style="color:var(--ink)">' + money(Math.round(shownCash)) + '</b>' + ((fSeen || GP > 0 || fRate > 0) ? gpIcon(20) + '<b id="mgpn">' + fmtGP(GP) + '</b>' : '') + '</span></div>';
@@ -2007,22 +2049,22 @@ function shopModal() {
   h += '</div><div class="sright">' + stallHTML() + '<div class="seltxt" id="seltxt"></div><button class="bigsell" id="sellgo" data-sellgo>Sell selected</button></div></div>';
   h += '<h4 style="margin:14px 0 0">Upgrades</h4>';
   h += pick < PICK_MAX
-    ? '<div class="shoprow"><div>Pickaxe · Lv ' + (pick + 1) + '<small>Dig speed ×' + sp(pick) + ' → ×' + sp(pick + 1) + (PICK_GP[pick] ? ' · this upgrade also needs Gem Power from the Factory' : '') + '</small></div><button data-act="pick" style="white-space:nowrap;flex:none;min-width:max-content"' + (cash >= COST_PICK[pick] && GP >= PICK_GP[pick] ? '' : ' disabled') + '>' + money(COST_PICK[pick]) + (PICK_GP[pick] ? '<br><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap">+ ' + gpIcon(14) + fmtGP(PICK_GP[pick]) + '</span>' : '') + '</button></div>'
-    : '<div class="shoprow"><div>Pickaxe · Lv ' + (PICK_MAX + 1) + '<small>Fully upgraded (×' + sp(PICK_MAX) + ')</small></div><button disabled>Max</button></div>';
+    ? '<div class="shoprow"><div>Pickaxe · Lv ' + (pick + 1) + ciBtn('pick') + '<small>Dig speed ×' + sp(pick) + ' → ×' + sp(pick + 1) + (PICK_GP[pick] ? ' · this upgrade also needs Gem Power from the Factory' : '') + '</small></div><button data-act="pick" style="white-space:nowrap;flex:none;min-width:max-content"' + (cash >= COST_PICK[pick] && GP >= PICK_GP[pick] ? '' : ' disabled') + '>' + money(COST_PICK[pick]) + (PICK_GP[pick] ? '<br><span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap">+ ' + gpIcon(14) + fmtGP(PICK_GP[pick]) + '</span>' : '') + '</button></div>'
+    : '<div class="shoprow"><div>Pickaxe · Lv ' + (PICK_MAX + 1) + ciBtn('pick') + '<small>Fully upgraded (×' + sp(PICK_MAX) + ')</small></div><button disabled>Max</button></div>';
   h += lamp < 4
-    ? '<div class="shoprow"><div>Lantern · Lv ' + (lamp + 1) + '<small>Light radius ' + lr(lamp) + ' → ' + lr(lamp + 1) + ' blocks</small></div><button data-act="lamp"' + (cash >= COST_LAMP[lamp] ? '' : ' disabled') + '>' + money(COST_LAMP[lamp]) + '</button></div>'
-    : '<div class="shoprow"><div>Lantern · Lv 5<small>Fully upgraded (' + lr(4) + ' blocks)</small></div><button disabled>Max</button></div>';
+    ? '<div class="shoprow"><div>Lantern · Lv ' + (lamp + 1) + ciBtn('lamp') + '<small>Light radius ' + lr(lamp) + ' → ' + lr(lamp + 1) + ' blocks</small></div><button data-act="lamp"' + (cash >= COST_LAMP[lamp] ? '' : ' disabled') + '>' + money(COST_LAMP[lamp]) + '</button></div>'
+    : '<div class="shoprow"><div>Lantern · Lv 5' + ciBtn('lamp') + '<small>Fully upgraded (' + lr(4) + ' blocks)</small></div><button disabled>Max</button></div>';
   h += xs < 3
-    ? '<div class="shoprow"><div>Extra book slot · ' + (slotN() + 1) + ' of 6<small>Carry one more enchanted book on your pickaxe</small></div><button data-act="slot"' + (cash >= COST_SLOT[xs] ? '' : ' disabled') + '>' + money(COST_SLOT[xs]) + '</button></div>'
-    : '<div class="shoprow"><div>Extra book slots<small>All 6 slots unlocked</small></div><button disabled>Max</button></div>';
-  h += runX < 10
-    ? '<div class="shoprow"><div>Factory trial run · ' + runSec() + ' s<small>Marbles get ' + (runSec() + 1) + ' seconds to reach the Processor in a trial run. Paid with Gem Power only.</small></div><button data-act="run" style="white-space:nowrap;flex:none;min-width:max-content"' + (GP >= COST_RUN[runX] ? '' : ' disabled') + '>' + gpIcon(15) + fmtGP(COST_RUN[runX]) + '</button></div>'
-    : '<div class="shoprow"><div>Factory trial run · 20 s<small>Longest trial run unlocked</small></div><button disabled>Max</button></div>';
+    ? '<div class="shoprow"><div>Extra book slot · ' + (slotN() + 1) + ' of 6' + ciBtn('slot') + '<small>Carry one more enchanted book on your pickaxe</small></div><button data-act="slot"' + (cash >= COST_SLOT[xs] ? '' : ' disabled') + '>' + money(COST_SLOT[xs]) + '</button></div>'
+    : '<div class="shoprow"><div>Extra book slots' + ciBtn('slot') + '<small>All 6 slots unlocked</small></div><button disabled>Max</button></div>';
+  h += runX < COST_RUN.length
+    ? '<div class="shoprow"><div>Factory trial run · ' + runSec() + ' s' + ciBtn('run') + '<small>Marbles get ' + (runSec() + 1) + ' seconds to reach the Processor in a trial run. Paid with Gem Power only.</small></div><button data-act="run" style="white-space:nowrap;flex:none;min-width:max-content"' + (GP >= COST_RUN[runX] ? '' : ' disabled') + '>' + gpIcon(15) + fmtGP(COST_RUN[runX]) + '</button></div>'
+    : '<div class="shoprow"><div>Factory trial run · ' + runSec() + ' s' + ciBtn('run') + '<small>Longest trial run unlocked</small></div><button disabled>Max</button></div>';
   { const ok = (inv[45] | 0) >= 10, bn = gipBoost();
     h += '<div class="shoprow fprow gipr"><span class="gipi">' + gipIcon() + '</span><div>Gem-Infused Pickaxe' + (gip ? ' · owned' : '') + '<small>Whenever you accept a Factory offer, your pickaxe also gets a mining speed boost of log<sub>(1.1 + 10/x)</sub>(x) %, where x is the energy your marbles collected (like an extra Mining Speed book).' + (gip ? ' Right now: <b>' + fmtPct(bn) + '</b>.' : ' If a Gem Power rate is already running, its energy is worked out from the rate.') + '</small>' +
       (gip ? '' : '<div class="chips" style="margin:6px 0 0"><span class="chip ' + (ok ? 'ok' : 'no') + '">' + iconSVG(45, 16) + '10 ' + INFO[45].n + ' <small>Held: ' + (inv[45] | 0) + '</small></span></div>') + '</div><div class="fbuy">' + (gip ? '<button disabled>Owned</button>' : '<button data-act="gip"' + (ok ? '' : ' disabled') + '>Buy</button>') + '</div></div>'; }
   { const M = FZ.length - 1, L = fExp, X = FEXP[Math.min(L, M - 1)], okO = L < M && (inv[X.id] | 0) >= X.n, okG = L < M && GP >= X.gp;
-    h += '<div class="shoprow"><div>Expand factory' + (L >= M ? ' · fully expanded' : ' · ' + (L + 1) + ' of ' + M) + '<small>' + (L >= M ? 'The whole ' + GW + ' × ' + GH + ' Factory Area is open to build on.' : 'Opens more of the Factory Area to build on (' + GW + ' × ' + GH + ' → ' + FZ[L + 1][0] + ' × ' + FZ[L + 1][1] + '). Pieces you have built stay put.') + '</small>' +
+    h += '<div class="shoprow"><div>Expand factory' + (L >= M ? ' · fully expanded' : ' · ' + (L + 1) + ' of ' + M) + ciBtn('fexp') + '<small>' + (L >= M ? 'The whole ' + GW + ' × ' + GH + ' Factory Area is open to build on.' : 'Opens more of the Factory Area to build on (' + GW + ' × ' + GH + ' → ' + FZ[L + 1][0] + ' × ' + FZ[L + 1][1] + '). Pieces you have built stay put.') + '</small>' +
       (L >= M ? '' : '<div class="chips" style="margin:6px 0 0"><span class="chip ' + (okO ? 'ok' : 'no') + '">' + iconSVG(X.id, 16) + X.n + ' ' + INFO[X.id].n + ' <small>Held: ' + (inv[X.id] | 0) + '</small></span><span class="chip ' + (okG ? 'ok' : 'no') + '">' + gpIcon(15) + fmtGP(X.gp) + '</span></div>') + '</div><div class="fbuy">' +
       (L >= M ? '<button disabled>Max</button>' : '<button data-act="fexp"' + (okO && okG ? '' : ' disabled') + '>Buy</button>') + '</div></div>'; }
   h += '<h4 style="margin:14px 0 0">Factory pieces</h4><p style="margin:2px 0 0;font-size:12px">Build a marble run at the Factory. Pay with money or Gem Power. Tap a piece for its details and the buy buttons.</p><div class="fgrid">';
@@ -2314,7 +2356,12 @@ const RECIPES = [   // ores: { item id: amount }, fee in dollars. Rolls follow a
   { id: 'rd4', t: 'radar', name: 'Radar IV',        mean: 20, sd: 7.5, fee: 4000000, ores: { 54: 3, 55: 2 } },
   { id: 'ms10', t: 'mine', name: 'Mining Speed X',  mean: 75, sd: 40, fee: 7000000, ores: { 56: 3, 57: 2 } },
   { id: 'lk8', t: 'luck',  name: 'Luck VIII',       mean: 55, sd: 25, fee: 12000000, ores: { 58: 3, 59: 2 } },
-  { id: 'ofa1', t: 'ofa',  name: 'One For All I',   mean: 1.5, sd: .5, q: 100, fee: 50000000, ores: { 45: 12, 51: 6, 59: 4 } }
+  { id: 'ofa1', t: 'ofa',  name: 'One For All I',   mean: 1.5, sd: .5, q: 100, fee: 50000000, ores: { 45: 12, 51: 6, 59: 4 } },
+  { id: 'rd5', t: 'radar', name: 'Radar V',         mean: 25, sd: 10, fee: 20000000, ores: { 60: 3, 61: 2 } },
+  { id: 'ms11', t: 'mine', name: 'Mining Speed XI', mean: 85, sd: 45, fee: 35000000, ores: { 62: 3, 63: 2 } },
+  { id: 'lk9', t: 'luck',  name: 'Luck IX',         mean: 60, sd: 30, fee: 60000000, ores: { 64: 3, 65: 2 } },
+  { id: 'rd6', t: 'radar', name: 'Radar VI',        mean: 30, sd: 12.5, fee: 100000000, ores: { 66: 3, 67: 2 } },
+  { id: 'ofa2', t: 'ofa',  name: 'One For All II',  mean: 1.6, sd: .6, q: 100, fee: 500000000, ores: { 59: 12, 65: 6, 68: 4 } }
 ];
 const fmtPct = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + '%';
 const fmtV = (t, v) => t === 'ofa' ? '×' + (Math.round(v * 100) / 100).toFixed(2) : fmtPct(v);   // One For All is a multiplier, everything else a percentage
@@ -2759,7 +2806,7 @@ function pickSVG() {
 }
 let presetNames = ['Preset 1', 'Preset 2', 'Preset 3'], presets = [null, null, null], prMode = false, prArm = -1, prArmT = 0;   // saved pickaxe setups: each preset is 5 entries [book id, kind, enchant type, value] or 0
 const escA = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const cleanPreset = q => Array.isArray(q) ? q.slice(0, 6).concat([0, 0, 0, 0, 0, 0]).slice(0, 6).map(e => Array.isArray(e) && isFinite(e[0]) && (e[2] === '' || (ENCH[e[2]] && isFinite(e[3]))) ? [e[0] | 0, Math.max(0, Math.min(4, e[1] | 0)), e[2], +e[3] || 0] : 0) : null;
+const cleanPreset = q => Array.isArray(q) ? q.slice(0, 6).concat([0, 0, 0, 0, 0, 0]).slice(0, 6).map(e => Array.isArray(e) && isFinite(e[0]) && (e[2] === '' || (ENCH[e[2]] && isFinite(e[3]))) ? [e[0] | 0, Math.max(0, Math.min(6, e[1] | 0)), e[2], +e[3] || 0].concat(e[2] === 'ofa' ? [ENCH_TYPES.indexOf(e[4]) >= 0 ? e[4] : ''] : []) : 0) : null;
 function presetHTML() {
   let h = '<div class="prh"><h4>Presets</h4><button data-pset="save"' + (prMode ? ' disabled' : '') + '>Save current setup</button></div>';
   if (prMode) {
@@ -2807,7 +2854,8 @@ function prwRender() {
     for (let j = 0; j < slotN(); j++) { const e = P && P[j]; h += e ? '<i>' + bookSVG({ id: e[0], k: e[1], ench: e[2] ? { t: e[2], v: e[3], ty: e[4] } : null }, 14) + '</i>' : '<i class="ee"></i>'; }
     h += '</span></div><div class="prf">' + (P ? (ks.length ? ks.map(t => '<span style="' + ecs(t) + '">' + ENCH[t].icon + fmtV(t, tot[t]) + '</span>').join('') : 'No enchants') : 'Empty') + '</div></button>';
   }
-  if (h !== prwKey) { el.innerHTML = h; prwKey = h; }
+  const key = h.replace(/ogb\d+/g, 'ogb');   // One For All books number their gradients afresh on every draw: that alone is not a change, and rebuilding under the pointer made the panel flicker
+  if (key !== prwKey) { el.innerHTML = h; prwKey = key; }
 }
 function savePreset(i) {
   presets[i] = slots.map(b => b ? [b.id, bookKind(b), b.ench ? b.ench.t : '', b.ench ? b.ench.v : 0, b.ench && b.ench.ty ? b.ench.ty : ''] : 0);
@@ -2881,7 +2929,7 @@ document.addEventListener('dragover', e => { if (e.target.closest && e.target.cl
 document.addEventListener('drop', e => { const t = e.target.closest && e.target.closest('[data-slot]'); if (!t) return; e.preventDefault(); placeBook(+e.dataTransfer.getData('text/plain'), +t.dataset.slot); });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-fsel],[data-gall],[data-gcomp],[data-gprev],[data-gtile],[data-fest],[data-uit],[data-prs],[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-act],[data-m],[data-sel],[data-gem],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-eview],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-fundo],[data-fredo],[data-anim],[data-efx],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline],[data-fbuild],[data-fdrawer],[data-fhelp],[data-fmin],[data-ffollow]');
+  const t = e.target.closest('[data-fsel],[data-gall],[data-gcomp],[data-gprev],[data-gtile],[data-fest],[data-uit],[data-prs],[data-time],[data-mctl],[data-bdir],[data-elv],[data-rtog],[data-rall],[data-act],[data-m],[data-sel],[data-gem],[data-star],[data-bkf],[data-cfm],[data-pbook],[data-pset],[data-slot],[data-ebook],[data-eview],[data-roll],[data-plus],[data-minus],[data-max],[data-sellgo],[data-sellall],[data-ftool],[data-fundo],[data-fredo],[data-fpre],[data-anim],[data-efx],[data-frot],[data-fclear],[data-fdelsel],[data-fslot],[data-fore],[data-frun],[data-fspeed],[data-fskip],[data-fstop],[data-faccept],[data-fdecline],[data-fbuild],[data-fdrawer],[data-fhelp],[data-fmin],[data-ffollow]');
   if (!t) { if (shopSel && modalKind === 'shop' && e.target.closest && e.target.closest('#modal .box') && !e.target.closest('.fdet')) { shopSel = null; sfx.ui(); shopModal(); } return; }
   if (t.blur) t.blur();
   if (t.dataset.fsel) { shopSel = shopSel === t.dataset.fsel ? null : t.dataset.fsel; sfx.ui(); if (modalKind === 'shop') { shopModal(); const dd = document.getElementById('fdet'); if (dd) dd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } return; }
@@ -4907,8 +4955,8 @@ function draw(time) {
 // the Factory Area is 100 x 50; the part that can be built on starts small and grows with the shop's expansions
 const FZ = [[20, 15], [35, 20], [55, 30], [75, 40], [100, 50]];
 let inFac = false, GW = FZ[0][0], GH = FZ[0][1]; const BAR = .14, SIMDT = 1 / 240, RUN_BASE = 15;
-const COST_RUN = [100, 130, 170, 220, 290, 380, 500, 650, 850, 1100].map(k => k * 1000);   // Gem Power for each extra second of trial run, up to +10 s
-let runX = 0;                                                  // extra trial seconds bought (0-10)
+const COST_RUN = [100, 130, 170, 220, 290, 380, 500, 650, 850, 1100, 1400, 1750, 2200, 2750, 3400, 4300, 5400, 6700, 8400, 10500, 13000, 16500, 20500, 25500, 32000].map(k => k * 1000);   // Gem Power for each extra second of trial run, 15 s up to 40 s
+let runX = 0;                                                  // extra trial seconds bought (0-25)
 const runSec = () => RUN_BASE + runX;
 const PIECES = {   // usd is in cents. gp is Gem Power
   ramp:  { n: 'Ramp',     d: 'A solid triangle. Marbles roll down its slope.',                                       usd: 60000, gp: 4000 },
@@ -4918,12 +4966,12 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   plat:  { n: 'Platform', d: 'A flat plank: use it as a floor, a ceiling or a wall.',                                usd: 15000,  gp: 1500 },
   spr:   { n: 'Springer', d: 'A plank on a spring. Hit its top face and a marble bounces off and gains +2 energy, once per marble. Any other hit is a plain plank.', usd: 480000, gp: 32000, ore: [6, 6] },
   upg:   { n: 'Upgrader', d: 'A tunnel. Each marble that passes through gets ×1.05 energy, once per marble.',      usd: 120000, gp: 8000, ore: [5, 5] },
-  bst:   { n: 'Booster', d: 'A conveyor tunnel. Each Booster a marble rolls through gives it ×1.08 energy and nudges it the way the arrow points. A marble can be boosted by up to 3 different Boosters.', usd: 192000, gp: 12800, ore: [7, 7] },
+  bst:   { n: 'Booster', d: 'A conveyor tunnel. Each Booster a marble rolls through gives it ×1.08 energy and nudges it the way the arrow points. A marble can be boosted by up to 5 different Boosters; any after that give no energy but still push it along.', usd: 192000, gp: 12800, ore: [7, 7] },
   elz:   { n: 'Energizing Lazer', short: 'Energizing', d: 'A 1×1 emitter that fires a beam through the 3 squares in front of it. The beam can pass through other pieces. A marble crossing a beam for the first time gains +3 energy. A marble can be energized by up to 5 different Energizing Lazers.', usd: 1900000, gp: 125000, ore: [15, 4] },
   rlz:   { n: 'Refining Lazer', short: 'Refining', d: 'Like the Energizing Lazer, but its beam multiplies a marble\'s energy by ×1.05 the first time the marble crosses it. A marble can be refined by up to 5 different Refining Lazers.', usd: 5400000, gp: 360000, ore: [16, 4] },
   big:   { n: 'THE BIG-RADER', short: 'BIG-RADER', d: 'A huge 3×3 factory machine with a straight 3-long tunnel through its middle row, like three Upgraders in a row. Each marble gets ×1.5 energy from a given BIG-RADER once (it flows through any further times). A marble can use any number of different BIG-RADERs.', usd: 7200000, gp: 480000, ore: [18, 5], ore2: [17, 5] },
   spin:  { n: 'Spinner-M', short: 'Spinner-M', d: 'A 2×2 plus-shaped blade that spins slowly (0.8 turns a second) inside a faint green circle, batting marbles around. The first time a marble enters its circle it gains +15 energy, once per marble per Spinner-M.', usd: 3600000, gp: 240000, ore: [20, 4] },
-  cup:   { n: 'C-Upgrader', d: 'A 2×2 curved C tunnel. A marble that rolls round the bend and out the other arm gets ×1.3 energy, once per marble. Works whichever way it faces.', usd: 780000, gp: 52000, ore: [8, 5] },
+  cup:   { n: 'C-Upgrader', d: 'A 2×2 curved C tunnel. A marble that rolls round the bend and out the other arm gets ×1.3 energy, once per marble. Works whichever way it faces; it can be flipped as well as turned, which reverses the way its arrows run.', usd: 780000, gp: 52000, ore: [8, 5] },
   flt:   { n: 'Floater',  d: 'Touch its small centre square and a marble floats upward for 3 s and gains +5 energy. One float per marble per Floater; touching another Floater tops the timer back up.', usd: 1680000, gp: 112000, ore: [12, 4] },
   ifl:   { n: 'Inverse Floater', short: 'Inv. Floater', d: 'The Floater\'s opposite. A floating marble that touches its centre square lands at once, with its float timer set to 0, and gains +5 energy, once per marble. It does nothing to a marble that is not floating.', usd: 1020000, gp: 68000, ore: [10, 3] },
   ffl:   { n: 'Free-Floater', short: 'Free-Floater', d: 'A soft pink bubble of anti-gravity filling its whole square. The moment a marble rolls into the square, gravity flips for 3 s and the marble gains +10 energy. A Free-Floater only works once per marble, a marble can use up to 3 different Free-Floaters, and only on a marble that is back under normal gravity.', usd: 4800000, gp: 300000, ore: [21, 3] },
@@ -4934,43 +4982,48 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   chb:   { n: 'Chromobowl', short: 'Chromobowl', d: 'A 3×2 bowl of glitching green circuitry, laid out like the Decibowl: a hole in its bottom middle and a core blocking the top middle. A marble that drops in from the top is corrupted: it glitches, and its energy readout turns to garbage until it comes out of the hole. Out of the hole it gets a random multiplier: ×0 (10%), ×1.5 (10%), ×2 (20%), ×3 (40%), ×4 (10%) or ×6 (10%). Once per marble per Chromobowl, and a marble can only pass through 3 of them. It only turns upright or upside down.', usd: 66000000, gp: 3960000, ore: [41, 3] },
   chr:   { n: 'Chronostasis', short: 'Chronostasis', d: 'A 3×3 clockwork tunnel that curves from the top left square down to the bottom right, with an upgrader pad halfway round. A big clock on the piece makes one full turn every second: a marble that touches the pad is multiplied by the hour the hand is pointing at, divided by 2 (11 o\'clock = ×5.5, 12 o\'clock = ×6). Once per marble per Chronostasis, and a marble can only use one Chronostasis.', usd: 78000000, gp: 4680000, ore: [42, 3], ore2: [43, 3] },
   gmb:   { n: "Gambler's Fallacy", short: "Gambler's", d: 'A 3×3 roulette casino: marbles drop in the top, tumble round a roulette wheel with a four-armed golden spinner in the middle (a quarter turn every second or so) and fall out of the bottom. A marble that comes out gains a lucky-dip amount of energy: every whole number from -50 to +150 is equally likely (it can\'t go below 0). The same run always plays out the same way. Once per marble per Gambler\'s Fallacy, and a marble can pass at most 2 of them.', usd: 60000000, gp: 3600000, ore: [44, 2], ore2: [39, 3] },
-  zen:   { n: 'The Zenith', short: 'The Zenith', d: 'A 2×2 piece with a 1½×1½ rainbow-and-black Ammolite lazer in the middle that fires a 1-wide beam 4 squares ahead. A marble crossing the beam for the first time is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, rising towards ×4 the more you buy (shown on the lazer). Once per marble per Zenith, and a marble can use only one Zenith. Each extra Zenith costs more money and Gem Power than the last, and from the third on more Ammolite too (1, 1, 2, 2, 3, 4...).', usd: 100000000, gp: 6000000, ore: [45, 1] },
+  zen:   { n: 'The Zenith', short: 'The Zenith', d: 'A 2×2 piece with a 1½×1½ rainbow-and-black Ammolite lazer in the middle that fires a 1-wide beam 4 squares ahead. A marble crossing the beam for the first time is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, rising towards ×4 the more you buy (shown on the lazer). Once per marble per Zenith, and a marble can use any number of different Zeniths. Buy as many as you like: the price (money, Gem Power and Ammolite alike) follows the primes, 1×, 2×, 3×, 5×, 7×, 11× and so on.', usd: 100000000, gp: 6000000, ore: [45, 1] },
   cnd:   { n: 'Cinderizer', short: 'Cinderizer', d: 'A 3×1 phoenix-fire furnace: a vertical Upgrader shaft with a wing of lacquer and flame either side (a weiqi board on each side). A marble that falls through the shaft is Enflamed: +200 energy at once and +2 more for every 0.1 s it burns. Run it through a Stasis, across a Refining Lazer or into a Cleansing Parfum de Lily within 5 s to put the fire out, or it burns up and is lost. Once per marble per Cinderizer, a marble can only be lit by 2 of them, and only when it is not already burning.', usd: 130000000, gp: 7800000, ore: [46, 2] },
   ast:   { n: 'Astral Module', short: 'Astral Module', d: 'A 2×2 starlit corner: a tunnel Upgrader-wide at both ends (so it sits flush with an Upgrader, a Platform or a Booster) curving from the top of its top left square round to the right of its bottom right square (flip it as well as turning it: 8 orientations). It gives a marble a slight speed boost. A marble that crosses the star-gate halfway round gains one Stellar stack: the next upgrade it gets from any piece is doubled (tripled with 2 stacks, and so on), whether it adds energy or multiplies it. Once per marble per Astral Module, but any number of different ones can stack.', usd: 160000000, gp: 9600000, ore: [47, 2] },
   alz:   { n: 'Aleph-Z', short: 'Aleph-Z', d: 'A 4×4 black hole: nothing else fits inside its circle. Marbles that enter the circle are pulled towards the singularity in the middle, harder the closer they get. A marble that leaves the circle gains +1 energy for barely entering, rising exponentially to +100 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-Z, and at most 3 Aleph-Zs can pay a marble.', usd: 36000000, gp: 2160000, ore: [33, 4] },
   dev:   { n: 'Deviation', short: 'Deviation', d: 'A 3×3 pair of red-and-black set squares with a tunnel running purely diagonally from the top left corner to the bottom right (turn it to run top right to bottom left). The slanted mouth is hard to line a marble up with. A crimson Thread of Severed Fate is pinned across the middle of the tunnel: a marble that cuts it is sliced for ×4.333 energy. Once per marble per Deviation, and a marble can use only one Deviation.', usd: 190000000, gp: 11400000, ore: [48, 2] },
   al0:   { n: 'Aleph-0', short: 'Aleph-0', d: 'A 4×4 white hole: an Aleph-Z in the colours of Denia. Marbles inside its circle are pulled towards the singularity twice as hard as by an Aleph-Z. A marble that leaves the circle gains 5 times what an Aleph-Z would pay: +5 energy for barely entering, rising exponentially to +500 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-0. Aleph-Z, Aleph-0 and Aleph-1 together can pay a marble at most 3 times. Place an Aleph-0 over an Aleph-Z (or an Aleph-Z over an Aleph-0) to merge them into an Aleph-1.', usd: 260000000, gp: 15600000, ore: [49, 3] },
-  pdl:   { n: 'Parfum de Lily', short: 'Parfum de Lily', d: 'A 1×1 round perfume bottle with a small white lily and bow, in honour of Lily the perfumer, whose scents weave short, gentle dreams. It has no body, so it sits on top of any other piece (or on an empty square), and it never rotates: instead it cycles through four fragrances. Indulgent (lavender): marbles in its circular 3×3 range are drawn towards it, about as hard as an Aleph-0 pulls. Repulsive (cyan): pushes them away just as hard. Cleansing (pearl): strips Enflamed, Frozen and Anguished, but never Stellar or Perfumed. Sacrifice (rose): no range; the first marble to touch the bottle is Perfumed, and the bottle is spent for that run. A marble gets each bottle\'s range effect only once, and +38 energy from each bottle the first time it enters the range or touches it. No more than five.', usd:330000000, gp:19800000, ore:[50,3] },
+  pdl:   { n: 'Parfum de Lily', short: 'Parfum de Lily', d: 'A 1×1 round perfume bottle with a small white lily and bow, in honour of Lily the perfumer, whose scents weave short, gentle dreams. It has no body, so it sits on top of any other piece (or on an empty square), and it never rotates: instead it cycles through four fragrances. Indulgent (lavender): marbles in its circular 3×3 range are drawn towards it, about as hard as an Aleph-0 pulls. Repulsive (cyan): pushes them away just as hard. Cleansing (pearl): strips Enflamed, Frozen and Anguished, but never Stellar or Perfumed. Sacrifice (rose): no range; the first marble to touch the bottle is Perfumed, and the bottle is spent for that run. Place as many bottles as you like, but only five can be on Sacrifice. A marble gets each bottle\'s range effect only once, and +38 energy from each bottle the first time it enters the range or touches it. No more than five.', usd:330000000, gp:19800000, ore:[50,3] },
   rsp:   { n: 'Richter Springer', short: 'Richter Spr.', d: 'A flashy orange Springer that hits three times as hard. Hit its top face and a marble is hurled off at 3× the bounce and gains +10 energy, once per marble per Richter Springer. If the same marble hits it again it just gives a normal Springer bounce and +0 energy. A marble can use any number of different Richter Springers.', usd: 9600000, gp: 640000, ore: [36, 2] },
   pso:   { n: 'Portal-SO', short: 'Portal-SO', d: 'A deep blue arch with a swirling portal inside. A marble that rolls into one Portal-SO comes out of the other, keeping its speed, turned to leave through the other portal\'s mouth, like the Portal games. It gives no upgrade. Marbles can use it as often as they like. Only 2 Portal-SOs can be bought and placed.', usd: 14400000, gp: 960000, ore: [37, 3] },
   phk:   { n: 'Portal-HK', short: 'Portal-HK', d: 'Exactly a Portal-SO, but pink: a fourth pair of portals for a run (the two Portal-HKs link to each other, not to the other colours). It gives no upgrade. Only 2 Portal-HKs can be bought and placed.', usd: 36000000, gp: 2400000, ore: [52, 3] },
+  pdj:   { n: 'Portal-DJ', short: 'Portal-DJ', d: 'Exactly a Portal-SO, but Danjinite crimson: a fifth pair of portals for a run (the two Portal-DJs link to each other, not to the other colours). It gives no upgrade. Only 2 Portal-DJs can be bought and placed.', usd: 54000000, gp: 3600000, ore: [54, 3] },
   pcr:   { n: 'Portal-CR', short: 'Portal-CR', d: 'Exactly a Portal-SO, but green: a third pair of portals for a run (the two Portal-CRs link to each other, not to the blue or orange ones). It gives no upgrade. Only 2 Portal-CRs can be bought and placed.', usd: 21600000, gp: 1440000, ore: [41, 3] },
   psp:   { n: 'Portal-SP', short: 'Portal-SP', d: 'Exactly a Portal-SO, but orange: a second pair of portals for a run (the two Portal-SPs link to each other, not to the blue ones). It gives no upgrade. Only 2 Portal-SPs can be bought and placed.', usd: 18000000, gp: 1200000, ore: [38, 3] },
   hvg:   { n: "Heaven's Gate", short: "Heaven's Gate", d: 'A 3×3 cloud shrine with a plus-shaped tunnel and a spinning red rose in the middle. A marble that drops in through the top arm and touches the rose gains ×2.8 energy and is shot out of the left, the bottom or the right, chosen only by the moment it touches the rose (the three arrows light up in turn). Once per marble per Heaven\'s Gate, and a marble can pass up to 2 of them.', usd: 28000000, gp: 1680000, ore: [34, 3], ore2: [35, 3] },
   sta:   { n: 'Stasis', short: 'Stasis', d: 'A frosty 2×2 block with a wide tunnel (1½ squares across) and an ice-crystal core. A marble that reaches the core gets ×2.1 energy once per Stasis, and is Frozen for 3 s: everything it does (falling, rolling, its speed) runs at half speed. Crossing any Lazer beam melts the ice at once. A marble can use any number of Stasis pieces.', usd: 42000000, gp: 2520000, ore: [39, 3] },
-  dvg:   { n: "Devil's Gate", short: "Devil's Gate", d: 'A blood-red 3×3 gate with a 1-wide tunnel through the middle. Iron spikes slam shut on a marble in 0.5 s, holding it dead still, then let go. It gets ×3.666 energy but is Anguished for 3 s: during that time anything that would multiply its energy (even a second Devil\'s Gate) wipes it to 0, but the Processor takes it as normal. Energy it gains by adding is fine. Once per marble per Devil\'s Gate, and a marble can pass at most 2.', usd: 54000000, gp: 3240000, ore: [40, 3] },
-  stl:   { n: 'Stellarella', short: 'Stellarella', d: 'A 3×3 night-sky shrine with a straight tunnel from top to bottom (the same path as THE BIG-RADER, turned to run down) and a golden star-clip upgrader glowing in the middle. A marble that reaches it is multiplied by ×3.0, plus 0.1 for every upgrade it had received before (energy added, energy multiplied, buffs such as Enflamed) up to ×6.0. It can be turned in quarter turns like a normal piece. Stellar and Perfumed stacks do not count as upgrades, but they still multiply this one. Stars flash, beam light to the marble and join into constellations, grander at 16 and at 30 previous upgrades. A marble can pass each Stellarella once and can only use one of them.', usd: 520000000, gp: 31200000, ore: [51, 3] },
-  axm:   { n: 'Axium Fracture', short: 'Axium Fracture', d: 'A 3×3 gothic-lolita shrine in the colours of Hikaria (white-pink) and Tairitsunia (dark gray-blue). One tunnel drops in from the top, then forks. Where it forks, twin lazers fire and split the marble in two: the Hikari marble gains +1000 energy and the Tairitsu marble is multiplied by ×5. Both get Duality for 6 s and shrink by 20% to fit the narrower fork tunnels, one leaving by each exit. When Duality ends, the richer marble survives (a tie goes to the right-hand one) and the other glides back into it. If either marble reaches the Processor or is destroyed, so is the other. It can only be flipped or turned half a turn: that swaps which marble leaves which exit. A marble can pass each Axium Fracture once, and a marble that is still split is destroyed by a second Axium Fracture.', usd: 1200000000, gp: 72000000, ore: [52, 3], ore2: [53, 3] },
+  dvg:   { n: "Devil's Gate", short: "Devil's Gate", d: 'A blood-red 3×3 gate with a 1-wide tunnel through the middle. Iron spikes slam shut on a marble in 0.5 s, holding it dead still, then let go. It gets ×3.666 energy but is Anguished for 3 s: the next upgrade in that time is halved (×2.2 becomes ×1.1, +20 becomes +10), which ends the Anguish. The Processor takes it as normal. Once per marble per Devil\'s Gate, and a marble can pass at most 2.', usd: 54000000, gp: 3240000, ore: [40, 3] },
+  stl:   { n: 'Stellarella', short: 'Stellarella', d: 'A 3×3 night-sky shrine with a straight tunnel from top to bottom (the same path as THE BIG-RADER, turned to run down) and a golden star-clip upgrader glowing in the middle. A marble that reaches it is multiplied by ×3.0, plus 0.1 for every upgrade it had received before (energy added, energy multiplied, buffs such as Enflamed) up to ×6.0. It can be turned in quarter turns like a normal piece. Stellar and Perfumed stacks do not count as upgrades, but they still multiply this one. Stars flash, beam light to the marble and join into constellations, grander at 16 and at 30 previous upgrades. A marble can pass each Stellarella once, but any number of different ones. Buy as many as you like: each costs twice the last (3, 6, 12 Stellarite...).', usd: 520000000, gp: 31200000, ore: [51, 3] },
+  axm:   { n: 'Axium Fracture', short: 'Axium Fracture', d: 'A 3×3 gothic-lolita shrine in the colours of Hikaria (white-pink) and Tairitsunia (dark gray-blue). One tunnel drops in from the top, then forks. Where it forks, twin lazers fire and split the marble in two: the Hikari marble gains +2500 energy and the Tairitsu marble is multiplied by ×10. Both get Duality for 6 s and shrink by 20% to fit the narrower fork tunnels, one leaving by each exit. When Duality ends, the richer marble survives (a tie goes to the right-hand one) and the other glides back into it. If either marble reaches the Processor or is destroyed, so is the other. It can only be flipped or turned half a turn: that swaps which marble leaves which exit. A marble can pass each Axium Fracture once, and a marble that is still split is destroyed by a second Axium Fracture.', usd: 1200000000, gp: 72000000, ore: [52, 3], ore2: [53, 3] },
   crb:   { n: 'Crimson Bloom', short: 'Crimson Bloom', d: 'A 1×1 scarlet bloom with a jade pendant at its heart, in honour of Danjin. Like a Parfum de Lily it has no body, never turns, and sits on top of any other piece (but not on a Parfum de Lily). The first marble to touch it consumes it for the run: the marble gains +750 energy and is Reposed for 5 s, wrapped in a crimson aura. Whenever a Reposed marble crosses another marble it rolls: 5% it is destroyed, 95% it gains +250 energy. If both marbles are Reposed they both roll, and a success pays +350 instead. A Reposed marble that reaches the Processor rolls once more: 5% it is destroyed instead of processed. A marble cannot be Reposed twice at once.', usd: 700000000, gp: 42000000, ore: [54, 3] },
   cmb:   { n: 'Cambolizer', short: 'Cambolizer', d: 'A hollow pale-blue ring. The first marble to roll into it is caught and held perfectly still for 1 s, gaining +5 energy five times (+25 in all), then released with no speed. While it holds a marble, other marbles pass straight through. Any number of uses, but never the same marble twice.', usd: 15000000, gp: 900000, ore: [28, 3] },
   ag:    { n: "Aether's Gaze", short: "Aether's Gaze", d: 'A 2×2 ethereal orrery in the silver-lavender of Xialite with a hint of Stellarite blue: a four-pointed star sits still in the middle while three planets circle it (one lap every 3.4, 5.2 and 8.0 s). It has no body, so marbles pass straight through. A marble has to cross the star for anything to count: it is multiplied by ×5.0, and every planet it crossed on this piece counts as ×1.5, which adds +0.5 to that (planets before the star are saved up for it, planets after it are added on top), up to ×6.5. A bright flash marks the star, a small one each planet. Once per marble per Aether\'s Gaze. Like any piece it cannot sit on another piece, but a Parfum de Lily or Crimson Bloom can be placed over it.', usd: 2400000000, gp: 144000000, ore: [55, 3], ore2: [51, 2] },
-  idl:   { n: "Idol's Reprise", short: "Idol's Reprise", d: "A 4×3 idol stage in the pink and royal red of Kanamoria. Drop marbles in anywhere along the open top and they roll down a funnel of stage wings towards the exit in the bottom middle. Along the wings a band stands ready: a crash cymbal, snare, keytar, xylophone, hi-hat, tom-tom, heart guitar and tambourine. Every one is a bouncer that kicks the marble across to the other side of the stage, and the first hit on each gives +127 energy (every bounce after that gives +5). The glowing heart on the stage screen gives +127 as the marble crosses it, and at the very bottom a microphone sings for +2000 as the marble rolls out. The band crowds closer and closer to the exit, so aim to hit as many as you can. Once per marble, and a marble can pass through only one Idol's Reprise. It only stands upright: it cannot be turned.", usd: 7200000000, gp: 432000000, ore: [59, 3] },
+  idl:   { n: "Idol's Reprise", short: "Idol's Reprise", d: "A 4×3 idol stage in the pink and royal red of Kanamoria. Drop marbles in anywhere along the open top and they roll down a funnel of stage wings towards the exit in the bottom middle. Along the wings a band stands ready: a crash cymbal, snare, keytar, xylophone, hi-hat, tom-tom, heart guitar and tambourine. Every one is a bouncer that kicks the marble across to the other side of the stage, and the first hit on each gives +127 energy (every bounce after that gives +5). The glowing heart on the stage screen gives +127 as the marble crosses it, and at the very bottom a microphone sings for +2000 as the marble rolls out. The band crowds closer and closer to the exit, so aim to hit as many as you can. Once per marble per stage, and a marble can pass any number of different ones. It only stands upright: it cannot be turned. Buy as many as you like: each costs twice the last (3, 6, 12 Kanamoria...).", usd: 7200000000, gp: 432000000, ore: [59, 3] },
   evc:   { n: 'Evanescence Casket', short: 'Evan. Casket', d: "A 2×2 reliquary of Ephemerium: a faint lavender tint, a subtle outline and, in the middle, a casket cube about 1×1 with a pulsar asleep inside. On its own it does nothing: marbles pass straight through as if it were not there. Place it on an Azurifier, Astral Module, Stasis or Aether's Gaze and the casket sinks into the piece, which turns Evanescent with new colours and a stronger upgrade. Place it on an Aleph-Z, Aleph-0 or Aleph-1 and the 12 outer squares of its 4×4 are freed for any other piece (the centre 2×2 stays blocked). It cannot sit on any other piece. Take the merged piece back and both pieces return to your inventory. You can own as many as you like.", usd: 3600000000, gp: 216000000, ore: [60, 3] },
   cul:   { n: 'Cultivator', short: 'Cultivator', d: "A 3×2 guqin in the turquoise of Qingxiaonia, with a 1-wide tunnel running down through its middle for two squares. Seven silk strings stretch across the whole width, each with a bright highlight gliding to and fro at its own speed, and the posts, pearls, cloud scrolls and a tiny flying sword nod to Qingxiao, the sword-and-qin Paragon of Wuthering Waves.", usd: 9000000000, gp: 540000000, ore: [61, 3] },
-  swk:   { n: 'Shutterwalk', short: 'Shutterwalk', d: 'A 3×3 runway through a photo studio, in the violet and gold of Lucillia, with a straight horizontal tunnel across it (it only ever lies flat, it cannot be turned upright). When a marble reaches the photo zone in the middle every light and camera flashes and the marble freezes for 0.3 s, then rolls on at the speed it was snapped at. It is multiplied by ×3.0 to ×7.0: the faster it is going, the bigger the multiplier (a marble fired straight from a Shotgun Upgrader gets over ×5). Once per marble per Shutterwalk, and a marble can pass at most 2.', usd: 5400000000, gp: 324000000, ore: [58, 3], ore2: [7, 40] },
+  swk:   { n: 'Shutterwalk', short: 'Shutterwalk', d: 'A 3×3 runway through a photo studio, in the violet and gold of Lucillia, with a straight horizontal tunnel across it (it only ever lies flat, it cannot be turned upright). When a marble reaches the photo zone in the middle every light and camera flashes and the marble freezes for 0.3 s, then rolls on at the speed it was snapped at. It is multiplied by ×5.0 to ×10.0: the faster it is going, the bigger the multiplier (a marble fired straight from a Shotgun Upgrader gets about ×8). Once per marble per Shutterwalk, and a marble can pass at most 4. Two Shutterwalks cannot sit side by side: leave a tile between their tunnels.', usd: 5400000000, gp: 324000000, ore: [58, 3], ore2: [7, 40] },
   smz:   { n: 'S.M.A.L.Z.', short: 'S.M.A.L.Z.', d: 'The Special Marble Apparatus Lightening Zone: a 3×2 hourglass turned on its side, in Aerolite teal with a Femtonium-yellow portal. The portal on the left is almost two squares tall, but half a square in front of it belongs to the piece and stays empty, so you have to fire a marble across the gap (a Shotgun Upgrader will do). A marble that gets in is squeezed through for 0.3 s and shot out of the one-square nozzle on the right ×4.0 energy, 50% smaller and Small for 5 s; then it pops back to normal size. A marble can pass at most 3 different S.M.A.L.Z.s and never the same one twice (it is destroyed if it tries). A marble that is already Small is squeezed through normally, keeps its size, is upgraded ×4.0 and has 5 s added to the time it has left. It can be turned in all four directions.', usd: 3600000000, gp: 216000000, ore: [56, 3], ore2: [57, 3] }
 };
 for (const t in PIECES) { const P = PIECES[t]; P.ol = [P.ore, P.ore2].filter(Boolean); }   // the ores a piece costs
-const ZEN_G = 1.7, zenMul = n => 4 - 4 / (Math.max(1, n) + 1);   // The Zenith: each one you own makes the next cost 1.7x as much; the multiplier is 4 - 4/(x+1)
-const pPrice = t => { const P = PIECES[t]; if (t !== 'zen') return { usd: P.usd, gp: P.gp, ol: P.ol }; const n = fPc.zen | 0, g = Math.pow(ZEN_G, n); return { usd: Math.round(P.usd * g / 1000) * 1000, gp: Math.round(P.gp * g / 1000) * 1000, ol: [[45, n < 2 ? 1 : n < 4 ? 2 : n - 1]] }; };
+const zenMul = n => 4 - 4 / (Math.max(1, n) + 1);   // The Zenith's multiplier is 4 - 4/(x+1)
+const primeAt = n => { let p = 1; for (let k = 2; n > 0; k++) { let ok = true; for (let d = 2; d * d <= k; d++) if (k % d === 0) { ok = false; break; } if (ok) { p = k; n--; } } return p; };   // 1, 2, 3, 5, 7, 11, 13...
+const SCALES = { zen: primeAt, stl: n => Math.pow(2, n), idl: n => Math.pow(2, n) };   // pieces whose price grows with each one you own: money, Gem Power and ore alike
+const pPrice = t => { const P = PIECES[t], f = SCALES[t]; if (!f) return { usd: P.usd, gp: P.gp, ol: P.ol }; const k = f(fPc[t] | 0); return { usd: P.usd * k, gp: P.gp * k, ol: P.ol.map(o => [o[0], o[1] * k]) }; };
 const isDcb = t => t === 'dcb' || t === 'chb';   // the Chromobowl is built exactly like the Decibowl
 const PKEYS = Object.keys(PIECES).sort((a, b) => PIECES[a].usd - PIECES[b].usd),   // cheapest first, in the shop and in the factory toolbar
-   PSIZE = { cul: 3, evc: 2, azf_e: 2, idl: 4, ag: 2, smz: 3, swk: 3, pdl: 1, cup: 2, big: 3, spin: 2, sgn: 2, mbl: 3, azf: 2, dcb: 3, chb: 3, chr: 3, gmb: 3, zen: 2, alz: 4, al0: 4, al1: 4, dev: 3, hvg: 3, sta: 2, dvg: 3, cnd: 3, ast: 2, stl: 3, axm: 3 }, isOv = t => t === 'pdl' || t === 'crb', psz = t => PSIZE[t] || 1, rotMask = t => t === 'pdl' ? 3 : t === 'crb' || t === 'ag' || t === 'swk' || t === 'idl' || t === 'evc' || t === 'mbl' || t === 'gmb' || t === 'cmb' || t === 'alz' || t === 'al0' || t === 'al1' || t === 'cnd' ? 0 : t === 'spin' || t === 'azf' || isDcb(t) || t === 'sta' || t === 'dev' ? 1 : (isF(t) || t === 'sgn') ? 7 : 3,
+   PSIZE = { cul: 3, evc: 2, azf_e: 2, idl: 4, ag: 2, smz: 3, swk: 3, pdl: 1, cup: 2, big: 3, spin: 2, sgn: 2, mbl: 3, azf: 2, dcb: 3, chb: 3, chr: 3, gmb: 3, zen: 2, alz: 4, al0: 4, al1: 4, dev: 3, hvg: 3, sta: 2, dvg: 3, cnd: 3, ast: 2, stl: 3, axm: 3 }, isOv = t => t === 'pdl' || t === 'crb', psz = t => PSIZE[t] || 1, rotMask = t => t === 'pdl' ? 3 : t === 'crb' || t === 'ag' || t === 'swk' || t === 'idl' || t === 'evc' || t === 'mbl' || t === 'gmb' || t === 'cmb' || t === 'alz' || t === 'al0' || t === 'al1' || t === 'cnd' ? 0 : t === 'spin' || t === 'azf' || isDcb(t) || t === 'sta' || t === 'dev' ? 1 : (isF(t) || t === 'sgn' || t === 'cup') ? 7 : 3,
   pdim = (t, r) => t === 'sgn' ? (((r >> 1) & 1) ? [1, 2] : [2, 1]) : t === 'cul' ? ((r & 1) ? [2, 3] : [3, 2]) : t === 'smz' ? ((r & 2) ? [2, 3] : [3, 2]) : isDcb(t) ? [3, 2] : t === 'idl' ? [4, 3] : t === 'cnd' ? [3, 1] : [psz(t), psz(t)],   // footprint (width, height) in squares: the Shotgun Upgrader is 2×1 and turns to 1×2
   isF = t => t === 'rampf' || t === 'cramf' || t === 'ast';   // these can be flipped as well as turned: 8 orientations (r bit 0 flips, r >> 1 is the quarter turns)
 const zeroPc = () => { const o = {}; for (const t of PKEYS) o[t] = 0; return o; };
 const SELICON = '<svg viewBox="0 0 24 24" width="30" height="30" style="vertical-align:middle" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14M7.6 5.4L10 3l2.4 2.4M7.6 14.6L10 17l2.4-2.4M5.4 7.6L3 10l2.4 2.4M14.6 7.6L17 10l-2.4 2.4"/><path d="M13.5 13l8 3.3-3.3 1.2-1.3 3.4z" fill="currentColor" stroke-width="1"/></svg>';
-const PMAX = { pso: 2, psp: 2, pcr: 2, phk: 2, pdl: 5 };   // portals come in pairs: no more than two of each kind
+const PMAX = { pso: 2, psp: 2, pcr: 2, phk: 2, pdj: 2 };   // portals come in pairs: no more than two of each kind
+const SACMAX = 5, sacN = ign => fLay.reduce((n, q) => n + (q.t === 'pdl' && (q.r & 3) === 3 && q !== ign ? 1 : 0), 0);   // any number of bottles, but only five on Sacrifice
+const pdlRot = (r, ign) => (r & 3) === 3 && sacN(ign) >= SACMAX ? 0 : r & 3;   // a sixth Sacrifice bottle skips on to the next fragrance
 const METAL = {
   ramp: { hi: '#f1f5fc', mid: '#bdc9de', lo: '#8c9bb8', edge: '#5a6a8a', line: 'rgba(255,255,255,.4)', diag: 1 },
   plat: { hi: '#fdebd0', mid: '#e0bd8e', lo: '#a97b4c', edge: '#76522d', line: 'rgba(255,248,230,.5)' },
@@ -4979,8 +5032,8 @@ const METAL = {
   cup: { hi: '#f1eaff', mid: '#c5b1f2', lo: '#8d72cc', edge: '#5a3f9d', line: 'rgba(255,255,255,.42)' }
 };
 METAL.rampf = METAL.cramp = METAL.cramf = METAL.ramp;
-const PCOL = { cul: ['#a8f6ff', '#0f9f9a'], evc: ['#f1e9ff', '#a98ee8'], idl: ['#ff8fb8', '#c3103a'], swk: ['#2a1048', '#f6c945'], ag: ['#0b1650', '#c9d0e4'], smz: ['#2fe0b0', '#ffa31a'], axm: ['#fff0f8', '#0f2a3a'], crb: ['#ff8aa6', '#b0143c'], pdl: ['#e6d8ff', '#6a3fc0'], dev: ['#ff3b52', '#14030a'], al0: ['#ffd9ee', '#7fc8ff'], al1: ['#1a1030', '#c8a0ff'], cnd: ['#ffb066', '#c4431a'], ast: ['#2a7fd8', '#0b2b78'], stl: ['#0a1e6e', '#ffd25a'], gmb: ['#c4132e', '#f0c040'], zen: ['#1a1030', '#ff7ac8'], chr: ['#fff0a8', '#1c3a8a'], chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], pcr: ['#22c06a', '#0a5a30'], phk: ['#ffc8e6', '#e0509a'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#e3e7ef', '#8b93a6'], out: ['#e3e7ef', '#8b93a6'] };
-const PNAME = { cul: 'Cultivator', evc: 'Evanescence Casket', idl: "Idol's Reprise", swk: 'Shutterwalk', ag: "Aether's Gaze", smz: 'S.M.A.L.Z.', axm: 'Axium Fracture', crb: 'Crimson Bloom', in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', stl: 'Stellarella', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', chr: 'Chronostasis', gmb: "Gambler's Fallacy", zen: 'The Zenith', cnd: 'Cinderizer', ast: 'Astral Module', dev: 'Deviation', al0: 'Aleph-0', al1: 'Aleph-1', alz: 'Aleph-Z', pdl: 'Parfum de Lily', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP', pcr: 'Portal-CR', phk: 'Portal-HK' };
+const PCOL = { cul: ['#a8f6ff', '#0f9f9a'], evc: ['#f1e9ff', '#a98ee8'], idl: ['#ff8fb8', '#c3103a'], swk: ['#2a1048', '#f6c945'], ag: ['#0b1650', '#c9d0e4'], smz: ['#2fe0b0', '#ffa31a'], axm: ['#fff0f8', '#0f2a3a'], crb: ['#ff8aa6', '#b0143c'], pdl: ['#e6d8ff', '#6a3fc0'], dev: ['#ff3b52', '#14030a'], al0: ['#ffd9ee', '#7fc8ff'], al1: ['#1a1030', '#c8a0ff'], cnd: ['#ffb066', '#c4431a'], ast: ['#2a7fd8', '#0b2b78'], stl: ['#0a1e6e', '#ffd25a'], gmb: ['#c4132e', '#f0c040'], zen: ['#1a1030', '#ff7ac8'], chr: ['#fff0a8', '#1c3a8a'], chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], pcr: ['#22c06a', '#0a5a30'], phk: ['#ffc8e6', '#e0509a'], pdj: ['#e0284c', '#6a0820'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#e3e7ef', '#8b93a6'], out: ['#e3e7ef', '#8b93a6'] };
+const PNAME = { cul: 'Cultivator', evc: 'Evanescence Casket', idl: "Idol's Reprise", swk: 'Shutterwalk', ag: "Aether's Gaze", smz: 'S.M.A.L.Z.', axm: 'Axium Fracture', crb: 'Crimson Bloom', in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', stl: 'Stellarella', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', chr: 'Chronostasis', gmb: "Gambler's Fallacy", zen: 'The Zenith', cnd: 'Cinderizer', ast: 'Astral Module', dev: 'Deviation', al0: 'Aleph-0', al1: 'Aleph-1', alz: 'Aleph-Z', pdl: 'Parfum de Lily', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP', pcr: 'Portal-CR', phk: 'Portal-HK', pdj: 'Portal-DJ' };
 // how many of each ore it costs to switch a rate on (rarer ore = fewer, but worth far more)
 const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2, 41: 2, 42: 2, 43: 2, 44: 2, 45: 2, 46: 2, 47: 2, 48: 2, 49: 2, 50: 2, 51: 2, 52: 2, 53: 2, 54: 2, 55: 2, 56: 2, 57: 2, 58: 2, 59: 2, 60: 2, 61: 2, 62: 2, 63: 2, 64: 2, 65: 2, 66: 2, 67: 2, 68: 2, 69: 2 };
 // what each ore does for the marbles. k: start (+energy), gain (x per metre), conv (x at the Processor), upg (+Upgrader multiplier), speed (+% roll speed), size (bigger marbles + gain), marbles (+count)
@@ -5139,7 +5192,7 @@ function baseGeom(t) {
     case 'swk': return [[[0, 1], [3, 1], [3, 1 + BAR], [0, 1 + BAR]], [[0, 2 - BAR], [3, 2 - BAR], [3, 2], [0, 2]]];   // 3x3: a flat tunnel across the middle row, like the Devil's Gate
     case 'dvg': return [[[0, 1], [3, 1], [3, 1 + BAR], [0, 1 + BAR]], [[0, 2 - BAR], [3, 2 - BAR], [3, 2], [0, 2]]];   // 3x3 like the BIG-RADER: a 1-wide tunnel through the middle
     case 'hvg': return [[[0, 0], [1, 0], [1, 1], [0, 1]], [[2, 0], [3, 0], [3, 1], [2, 1]], [[0, 2], [1, 2], [1, 3], [0, 3]], [[2, 2], [3, 2], [3, 3], [2, 3]]];   // four cloud blocks leave a plus-shaped tunnel
-    case 'pso': case 'psp': case 'pcr': case 'phk': {   // a one-square arch with a rounded inside, open at the bottom like the Input
+    case 'pso': case 'psp': case 'pcr': case 'phk': case 'pdj': {   // a one-square arch with a rounded inside, open at the bottom like the Input
       const out = [[[0, 0], [BAR, 0], [BAR, 1], [0, 1]], [[1 - BAR, 0], [1, 0], [1, 1], [1 - BAR, 1]]], N = 8, R = .5 - BAR, yi = x => .5 - Math.sqrt(Math.max(0, R * R - (x - .5) * (x - .5)));
       for (let k = 0; k < N; k++) { const a = BAR + (1 - 2 * BAR) * k / N, b = BAR + (1 - 2 * BAR) * (k + 1) / N; out.push([[a, 0], [b, 0], [b, yi(b)], [a, yi(a)]]); }
       return out;
@@ -5205,7 +5258,7 @@ function geom(t, r) {
   });
   if (t === 'smz') return geomCache[k] = baseGeom(t).map(poly => { const q = poly.map(p => boxPt(p, SMQ[r & 3], 3, 2)); let ar = 0; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; ar += a[0] * b[1] - b[0] * a[1]; } return ar < 0 ? q.reverse() : q; });
   if (t === 'axm') return geomCache[k] = baseGeom(t).map(poly => { const q = poly.map(p => { let x = p[0], y = p[1]; if (r & 1) x = 3 - x; if (r & 2) { x = 3 - x; y = 3 - y; } return [x, y]; }); let ar = 0; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; ar += a[0] * b[1] - b[0] * a[1]; } return ar < 0 ? q.reverse() : q; });
-  const Z = psz(t), flip = isF(t) ? r & 1 : 0, rot = isF(t) ? r >> 1 : r;
+  const Z = psz(t), flip = isF(t) ? r & 1 : t === 'cup' ? r >> 2 : 0, rot = isF(t) ? r >> 1 : r & 3;
   return geomCache[k] = baseGeom(t).map(poly => {
     let q = poly.map(p => rotP(flip ? [Z - p[0], p[1]] : p, rot, Z));
     let ar = 0; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; ar += a[0] * b[1] - b[0] * a[1]; }
@@ -6366,7 +6419,7 @@ function drawRSpr(c) {
   c.restore();
 }
 function drawPortal(c, t) {
-  const o = t === 'pso' ? { body: '#2f55d6', dark: '#14267c', glow: '#a9c8ff', mid: '#5b8cff', core: '#eaf2ff' } : t === 'phk' ? { body: '#f06aaf', dark: '#a02462', glow: '#ffe3f1', mid: '#ff9ccb', core: '#fff5fa' } : t === 'pcr' ? { body: '#22c06a', dark: '#0a5a30', glow: '#aaf5c8', mid: '#3fe08a', core: '#eafff2' } : { body: '#ff9a3c', dark: '#a8500a', glow: '#ffd9a0', mid: '#ffb45a', core: '#fff3de' };
+  const o = t === 'pdj' ? { body: '#d81c46', dark: '#6a0820', glow: '#ffc0cc', mid: '#ff5a78', core: '#fff0f3' } : t === 'pso' ? { body: '#2f55d6', dark: '#14267c', glow: '#a9c8ff', mid: '#5b8cff', core: '#eaf2ff' } : t === 'phk' ? { body: '#f06aaf', dark: '#a02462', glow: '#ffe3f1', mid: '#ff9ccb', core: '#fff5fa' } : t === 'pcr' ? { body: '#22c06a', dark: '#0a5a30', glow: '#aaf5c8', mid: '#3fe08a', core: '#eafff2' } : { body: '#ff9a3c', dark: '#a8500a', glow: '#ffd9a0', mid: '#ffb45a', core: '#fff3de' };
   const now = aclock(), pair = fLay.filter(q => q.t === t).length >= 2, k = pair ? 1 : .55, R = .5 - BAR;
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   const bg = c.createLinearGradient(0, 0, 1, 1); bg.addColorStop(0, o.mid); bg.addColorStop(1, o.dark); c.fillStyle = bg; c.strokeStyle = o.dark; c.lineWidth = .045; rrc(c, .005, .005, .99, .995, .16); c.fill(); c.stroke();
@@ -6930,7 +6983,7 @@ function drawSmalz(c, q) {
 }
 
 /* ---------- Shutterwalk: a runway through a photo studio, lit in the violet and gold of Lucillia. Inspired by Lucilla of Wuthering Waves: a headmistress in a wide-brim hat whose Resonance turns memories into photographs, with a Focus Ring that has to be timed and a camera for a weapon ---------- */
-const swMul = sp => +(3 + 4 * Math.pow(Math.min(1, Math.max(0, (sp - 2) / 22)), .85)).toFixed(2);   // 3.0 at a crawl, about 4 for a rolling marble, 5.4+ out of a Shotgun, 7.0 at full tilt
+const swMul = sp => +(5 + 5 * Math.pow(Math.min(1, Math.max(0, (sp - 2) / 22)), .85)).toFixed(2);   // 5.0 at a crawl, about 8 straight out of a Shotgun, 10.0 at full tilt
 function drawShutterwalk(c, q) {
   const T = spinT, PI = Math.PI, S = fsim, f0 = S && q && S.swf && !S.done ? S.swf.get(q) : undefined, fl = f0 === undefined ? 0 : Math.max(0, 1 - (S.t - f0) / .55), fq = fl * fl;
   const GOLD = '#f6c945', GOLD2 = '#b98714', GOLD3 = '#fff1b0', tw = (n, sp) => .5 + .5 * Math.sin(T * sp + n * 1.93);
@@ -7425,7 +7478,7 @@ const mchev = (c, x, y, w, col, al) => { const g0 = c.globalAlpha; c.lineCap = '
 
 let drawQ = null;   // the placed piece being drawn (for pieces whose look follows the simulation)
 function drawPiece(c, t, r, x, y, s, a) {
-  const Z = psz(t), ZW = isDcb(t) || t === 'cnd' || t === 'smz' ? 3 : t === 'idl' ? 4 : Z, ZH = isDcb(t) || t === 'smz' ? 2 : t === 'cnd' || false ? 1 : t === 'idl' ? 3 : Z, rot = t === 'spin' || t === 'pdl' || t === 'crb' || t === 'smz' ? 0 : t === 'axm' ? ((r >> 1) & 1) * 2 : isDcb(t) ? (r & 1) * 2 : isF(t) ? r >> 1 : r, flip = (isF(t) || t === 'axm') && (r & 1);
+  const Z = psz(t), ZW = isDcb(t) || t === 'cnd' || t === 'smz' ? 3 : t === 'idl' ? 4 : Z, ZH = isDcb(t) || t === 'smz' ? 2 : t === 'cnd' || false ? 1 : t === 'idl' ? 3 : Z, rot = t === 'spin' || t === 'pdl' || t === 'crb' || t === 'smz' ? 0 : t === 'axm' ? ((r >> 1) & 1) * 2 : isDcb(t) ? (r & 1) * 2 : isF(t) ? r >> 1 : r & 3, flip = ((isF(t) || t === 'axm') && (r & 1)) || (t === 'cup' && r >> 2);
   c.save(); c.globalAlpha = a;
   if (t === 'sgn') { const m = sgMat(r); c.translate(x, y); c.scale(s, s); c.transform(m[0], m[1], m[2], m[3], m[4], m[5]); }
   else if (t === 'cul') { const d = pdim(t, r); c.translate(x + d[0] * s / 2, y + d[1] * s / 2); c.rotate((r & 3) * Math.PI / 2); c.scale(s, s); c.translate(-1.5, -1); }
@@ -7455,7 +7508,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'cramp' || t === 'cramf') {   // one clean outline (the slices it is built from stay invisible)
     const A = CARC(t === 'cramf' ? 1 - BAR : 1); c.beginPath(); A.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.lineTo(1, 1); c.lineTo(0, 1); c.closePath(); c.fillStyle = metalFill(c, t, [[0, 0], [1, 1]]); c.fill(); c.stroke();
   } else if (t === 'sgn') drawShotgun(c, col);
-  else if (t === 'mbl' || t === 'azf' || isDcb(t) || t === 'cul' || t === 'alz' || t === 'al0' || t === 'al1' || t === 'dev' || t === 'pdl' || t === 'hvg' || t === 'rsp' || t === 'pso' || t === 'psp' || t === 'pcr' || t === 'phk' || t === 'sta' || t === 'dvg' || t === 'chr' || t === 'gmb' || t === 'zen' || t === 'cnd' || t === 'ast' || t === 'stl' || t === 'axm' || t === 'crb' || t === 'ag' || t === 'smz' || t === 'swk' || t === 'idl' || t === 'evc' || t === 'in' || t === 'out') { /* drawn below, in its own colours */ }
+  else if (t === 'mbl' || t === 'azf' || isDcb(t) || t === 'cul' || t === 'alz' || t === 'al0' || t === 'al1' || t === 'dev' || t === 'pdl' || t === 'hvg' || t === 'rsp' || t === 'pso' || t === 'psp' || t === 'pcr' || t === 'phk' || t === 'pdj' || t === 'sta' || t === 'dvg' || t === 'chr' || t === 'gmb' || t === 'zen' || t === 'cnd' || t === 'ast' || t === 'stl' || t === 'axm' || t === 'crb' || t === 'ag' || t === 'smz' || t === 'swk' || t === 'idl' || t === 'evc' || t === 'in' || t === 'out') { /* drawn below, in its own colours */ }
   else if (t === 'spin') drawSpinnerBody(c, spinT * 6.28318 * .8 * (r & 1 ? -1 : 1));
   else for (const poly of baseGeom(t)) { c.beginPath(); poly.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.closePath(); if (METAL[t]) c.fillStyle = metalFill(c, t, poly); c.fill(); c.stroke(); }
   if (METAL[t]) metalDetail(c, t);
@@ -7500,7 +7553,7 @@ function drawPiece(c, t, r, x, y, s, a) {
   if (t === 'sta') { if (ev) { drawStasisEv(c); evExtraSta(c, spinT); } else drawStasis(c); }
   if (t === 'dvg') drawDevilsGate(c, drawQ);
   if (t === 'rsp') drawRSpr(c);
-  if (t === 'pso' || t === 'psp' || t === 'pcr' || t === 'phk') drawPortal(c, t);
+  if (t === 'pso' || t === 'psp' || t === 'pcr' || t === 'phk' || t === 'pdj') drawPortal(c, t);
   if (t === 'alz') drawAlephZ(c);
   if (t === 'al0') drawAlephZero(c, false);
   if (t === 'al1') drawAlephZero(c, true);
@@ -7523,13 +7576,16 @@ function paintPieceIcons() {
 /* state */
 let fPc = zeroPc(), fLay = [], fOre = [0, 0, 0], fRate = 0, fAct = [], GP = 0, fSeen = 0;
 let fTap = null;   // the last tap on empty space (touch), for double tap then drag
+let fPre = [null, null, null, null, null], fPreMode = false;   // five saved layouts: { w, h, l: [[type, dx, dy, r, ev]] }; fPreMode shows them in hotbar slots 3-7
 let fMulti = [], fBox = null;   // fMulti: pieces picked with the selection box (2 or more). fBox: the box being dragged
 let fTool = 'move', fRot = 0, fSel = null, fDrag = null, fHover = null, fOpen = -1, fSpeed = 1, fCs = 32, fDpr = 1, fsim = null, fres = null;
 const fCovers = (q, x, y) => { const d = pdim(q.t, q.r); if (q.ev && EVA[q.t]) return x > q.x && x < q.x + d[0] - 1 && y > q.y && y < q.y + d[1] - 1; return x >= q.x && x < q.x + d[0] && y >= q.y && y < q.y + d[1]; };
 const fAt = (x, y) => fLay.find(q => !isOv(q.t) && fCovers(q, x, y));   // a Parfum de Lily has no body: it sits over other pieces and is not counted here
 const fAtP = (x, y) => fLay.find(q => isOv(q.t) && fCovers(q, x, y)) || fAt(x, y);   // what a click picks: a bottle first
 const fAtT = (t, x, y) => isOv(t) ? fLay.find(q => isOv(q.t) && fCovers(q, x, y)) : fAt(x, y);   // what would block a piece of type t
-const fFits = (t, x, y, ign, r) => { const d = pdim(t, r === undefined ? (ign ? ign.r : 0) : r); if (x < 0 || y < 0 || x + d[0] > GW || y + d[1] > GH) return false; for (let j = 0; j < d[1]; j++) for (let i = 0; i < d[0]; i++) { const o = fAtT(t, x + i, y + j); if (o && o !== ign) return false; } return true; };
+const swBeside = (a, b) => Math.abs(a.x - b.x) < 4 && Math.abs(a.y - b.y) < 2;   // tunnels end to end or corner to corner
+const swBlocked = (x, y, ign) => fLay.some(q => q.t === 'swk' && q !== ign && swBeside(q, { x, y }));
+const fFits = (t, x, y, ign, r) => { if (t === 'swk' && swBlocked(x, y, ign)) return false; const d = pdim(t, r === undefined ? (ign ? ign.r : 0) : r); if (x < 0 || y < 0 || x + d[0] > GW || y + d[1] > GH) return false; for (let j = 0; j < d[1]; j++) for (let i = 0; i < d[0]; i++) { const o = fAtT(t, x + i, y + j); if (o && o !== ign) return false; } return true; };
 const fPlaced = t => fLay.reduce((n, q) => n + (q.t === t || (q.t === 'al1' && (t === 'alz' || t === 'al0')) || (t === 'evc' && q.ev) ? 1 : 0), 0);   // an Aleph-1 counts as both an Aleph-Z and an Aleph-0, a merged piece counts as its own type and a Casket   // an Aleph-1 counts as both an Aleph-Z and an Aleph-0
 const EVT = { azf: 1, ast: 1, sta: 1, ag: 1 }, EVA = { alz: 1, al0: 1, al1: 1 };   // an Aleph with a Casket frees its 12 outer squares: only the centre 2x2 stays blocked
 //    // the pieces an Evanescence Casket can merge with
@@ -7568,7 +7624,7 @@ function fCollide(m, poly) {
     if (fCur) { if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + en, t: 0, c: strong ? '#e07a10' : '#4f8fe0', big: strong }); if (!fCur.quiet) { sfx.fspring(); if (strong) { fCur.flashes.push({ x: m.x, y: m.y, t: 0, k: 'rs', d: .45 }); sfx.fbump(8); } } }
     return -vn;
   }
-  if (vn < 0 && poly.ir && fCur && m.irq === poly.ir.q && !m.ird) {   // Idol's Reprise: a bouncer of the band. Always kicks the marble back out; the first hit on each is worth +50
+  if (vn < 0 && poly.ir && fCur && m.irq === poly.ir.q) {   // Idol's Reprise: a bouncer of the band. Always kicks the marble back out; the first hit on each is worth +50
     const q = poly.ir.q, i = poly.ir.i, bf = i === 0 || i === 4 ? 1.5 : 1.3, out = (Math.max(-vn * .55, 1.7) + .3) * bf; m.vx += (out - vn) * nx; m.vy += (out - vn) * ny;   // the two top cymbals bounce 50% harder, the rest 30%
     m.vx = (i < 4 ? 1 : -1) * Math.min(5 * bf, Math.max(Math.abs(m.vx), 2.4 * bf)); if (m.vy < 0) m.vy *= .2;   // always kicked across to the other side of the stage, never back out over the top
     const st = m.cs.get(q) | 0, bit = 1 << i, h = fCur.irh.get(q); if (h) h[i] = fCur.t; { const rr = fCur.irr.get(q); if (rr) { rr.push([fCur.t, 0]); if (rr.length > 14) rr.shift(); } }
@@ -7595,7 +7651,7 @@ function fStart() {
       let x0 = 99, x1 = -1, y0 = 99, y1 = -1; for (const v of w) { x0 = Math.min(x0, v[0]); x1 = Math.max(x1, v[0]); y0 = Math.min(y0, v[1]); y1 = Math.max(y1, v[1]); }
       for (let j = Math.max(0, Math.floor(y0 + 1e-6)); j <= Math.min(GH - 1, Math.floor(y1 - 1e-6)); j++) for (let i = Math.max(0, Math.floor(x0 + 1e-6)); i <= Math.min(GW - 1, Math.floor(x1 - 1e-6)); i++) grid[j * GW + i].push(w);
     }
-    if (q.t === 'idl') idls.push(q); else if (q.t === 'swk') swks.push(q); else if (q.t === 'ag') ags.push(q); else if (q.t === 'smz') smzs.push(q); else if (q.t === 'axm') axms.push(q); else if (q.t === 'crb') crbs.push(q); else if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'cul') culs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q); else if (q.t === 'azf') azfs.push(q); else if (q.t === 'dcb') dcbs.push(q); else if (q.t === 'chb') chbs.push(q); else if (q.t === 'chr') chrs.push(q); else if (q.t === 'gmb') gmbs.push(q); else if (q.t === 'zen') zens.push(q); else if (q.t === 'cnd') cnds.push(q); else if (q.t === 'ast') asts.push(q); else if (q.t === 'stl') stls.push(q); else if (q.t === 'dev') devs.push(q); else if (q.t === 'pdl') pdls.push(q); else if (q.t === 'alz' || q.t === 'al0' || q.t === 'al1') alzs.push(q); else if (q.t === 'hvg') hvgs.push(q); else if (q.t === 'sta') stas.push(q); else if (q.t === 'dvg') dvgs.push(q); else if (q.t === 'pso' || q.t === 'psp' || q.t === 'pcr' || q.t === 'phk') { ports.push(q); (pp[q.t] = pp[q.t] || []).push(q); }
+    if (q.t === 'idl') idls.push(q); else if (q.t === 'swk') swks.push(q); else if (q.t === 'ag') ags.push(q); else if (q.t === 'smz') smzs.push(q); else if (q.t === 'axm') axms.push(q); else if (q.t === 'crb') crbs.push(q); else if (q.t === 'upg') upgs.push(q); else if (q.t === 'cup') cups.push(q); else if (q.t === 'bst') bsts.push(q); else if (isLz(q.t)) lzs.push(q); else if (q.t === 'big') bigs.push(q); else if (q.t === 'cul') culs.push(q); else if (q.t === 'spin') spins.push(q); else if (q.t === 'ffl') ffls.push(q); else if (q.t === 'sgn') sgs.push(q); else if (q.t === 'mbl') mbls.push(q); else if (q.t === 'cmb') cams.push(q); else if (q.t === 'azf') azfs.push(q); else if (q.t === 'dcb') dcbs.push(q); else if (q.t === 'chb') chbs.push(q); else if (q.t === 'chr') chrs.push(q); else if (q.t === 'gmb') gmbs.push(q); else if (q.t === 'zen') zens.push(q); else if (q.t === 'cnd') cnds.push(q); else if (q.t === 'ast') asts.push(q); else if (q.t === 'stl') stls.push(q); else if (q.t === 'dev') devs.push(q); else if (q.t === 'pdl') pdls.push(q); else if (q.t === 'alz' || q.t === 'al0' || q.t === 'al1') alzs.push(q); else if (q.t === 'hvg') hvgs.push(q); else if (q.t === 'sta') stas.push(q); else if (q.t === 'dvg') dvgs.push(q); else if (q.t === 'pso' || q.t === 'psp' || q.t === 'pcr' || q.t === 'phk' || q.t === 'pdj') { ports.push(q); (pp[q.t] = pp[q.t] || []).push(q); }
   }
   const marbles = []; for (let i = 0; i < M.N; i++) marbles.push({ at: i * .6, k: i, st: 'wait', x: 0, y: 0, vx: 0, vy: 0, e: M.start, r: M.r, used: new Set(), cs: new Map(), fl: 0, sg: 0, sgt: 0, sgv: 0, mb: 0, az: 0, cap: null, alz: 0, am: new Map(), hv: 0, pcd: 0, pq: null, fr: 0, ang: 0, sw: null, swn: 0, irq: null, ird: 0, dv: 0, dvq: null, dvt: 0, dvd: 1, dvx: 0, cb: 0, gl: null, cr: 0, gf: 0, zn: 0, fe: 0, fp: 0, cn: 0, sx: 0, dn: 0, pu: 0, pf: new Map(), rp: 0, du: null, id: i });
   fsim = { idls, irf: new Map(), irh: new Map(idls.map(q => [q, new Array(8).fill(-9)])), irr: new Map(idls.map(q => [q, []])), swks, swf: new Map(), ags, smzs, agf: new Map(), smf: new Map(), culs, cuf: new Map(culs.map(q => [q, new Array(7).fill(-9)])), axms, crbs, nid: M.N, ax: new Map(), rxs: new Set(), cols: fMarbleCols(fOre), t: 0, M, grid, upgs, cups, bsts, lzs, bigs, spins, ffls, sgs, mbls, cams, azfs, dcbs, chbs, chrs, chr: null, gmbs, zens, cnds, asts, stls, stl: new Map(), devs, pdls, pgone: new Set(), dsl: new Map(), ign: new Map(), ast: new Map(), zmul: zenMul(fPc.zen | 0), alzs, hvgs, ports, pp, stas, dvgs, flashes: [], cst: new Map(cams.map(q => [q, { cap: null, ct: 0, paid: 0 }])), inp, out, dir: [[0, 1], [-1, 0], [0, -1], [1, 0]][inp.r], marbles, total: 0, done: false, acc: 0, pops: [], quiet: false };
@@ -7610,16 +7666,18 @@ function axResolve(S, P) {   // Duality ends: the marble with more energy surviv
 }
 function reposedCross(S, a, b) {   // a Reposed marble crosses another marble: 5% it is destroyed, 95% it gains energy (+350 if both are Reposed, +250 if only one is)
   const both = a.rp && b.rp, gain = both ? 350 : 250, who = both ? [a, b] : [a.rp ? a : b];
-  for (const m of who) { if (Math.random() < .05) { S.pops.push({ x: m.x, y: m.y - .5, txt: 'shattered!', t: 0, c: '#b0143c', big: 1 }); killMarble(S, m, 'rbx'); if (!S.quiet) sfx.rbx(); } else { m.e += gain; S.pops.push({ x: m.x, y: m.y - .4, txt: '+' + gain, t: 0, c: '#e0284c', big: both }); } }
+  for (const m of who) { if (Math.random() < .05) { S.pops.push({ x: m.x, y: m.y - .5, txt: 'shattered!', t: 0, c: '#b0143c', big: 1 }); killMarble(S, m, 'rbx'); if (!S.quiet) sfx.rbx(); } else { m.e += angHalf(m, gain, S, '+'); S.pops.push({ x: m.x, y: m.y - .4, txt: '+' + gain, t: 0, c: '#e0284c', big: both }); } }
   if (!S.quiet) { S.flashes.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, t: 0, k: both ? 'rbd' : 'rbf', d: both ? .75 : .42 }); if (both) sfx.rbd(); else sfx.rbf(); }
 }
 const stellarUse = (m, S) => {   // Stellar: the next upgrade a marble gets is worth (stacks + 1) times as much; Perfumed adds 3.8 for each stack. All of it is used up
   const sx = m.sx, pu = m.pu | 0, k = (sx > 0 ? sx + 1 : 0) + 3.8 * pu; m.sx = 0; m.pu = 0; const kt = Number.isInteger(k) ? k : +k.toFixed(1);
   S.pops.push({ x: m.x, y: m.y - .6, txt: (sx > 0 ? '★ ' : '') + (pu > 0 ? '✿ ' : '') + (pu > 0 ? 'Perfumed ×' : 'Stellar ×') + kt, t: 0, c: pu > 0 ? '#a63fd0' : '#2a8cff', big: 1 }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'sc', d: .45 }); sfx.fup(); } return k;
 };
-const addE = (m, n, S) => { if (n > 0) m.ups = (m.ups | 0) + 1; if (n > 0 && (m.sx > 0 || m.pu > 0)) n *= stellarUse(m, S); m.e += n; return n; };   // m.ups counts the upgrades a marble has had (the Stellarella pays by it)   // energy a piece adds (Stellar counts it)
-const mulE = (m, f, S) => {   // an Anguished marble that has its energy multiplied loses it all
-  if (m.ang > 0) { m.e = 0; S.pops.push({ x: m.x, y: m.y - .35, txt: 'wiped!', t: 0, c: '#8a0f1f' }); if (!S.quiet) sfx.fbump(6); } else { if (f > 1) m.ups = (m.ups | 0) + 1; if (f > 1 && (m.sx > 0 || m.pu > 0)) f *= stellarUse(m, S); m.e *= f; }
+const angHalf = (m, v, S, txt) => { if (!(m.ang > 0)) return v; m.ang = 0; v /= 2; S.pops.push({ x: m.x, y: m.y - .8, txt: 'halved ' + txt + +v.toFixed(2), t: 0, c: '#8a0f1f' }); if (!S.quiet) sfx.fbump(6); return v; };   // Anguished: the next upgrade is worth half, and that lifts it
+const addE = (m, n, S) => { if (n > 0) { m.ups = (m.ups | 0) + 1; if (m.sx > 0 || m.pu > 0) n *= stellarUse(m, S); n = angHalf(m, n, S, '+'); } m.e += n; return n; };   // m.ups counts the upgrades a marble has had (the Stellarella pays by it)   // energy a piece adds (Stellar counts it)
+const mulE = (m, f, S) => {
+  if (f > 1) { m.ups = (m.ups | 0) + 1; if (m.sx > 0 || m.pu > 0) f *= stellarUse(m, S); f = angHalf(m, f, S, '×'); }
+  m.e *= f;
 };
 const rotV = (r, dx, dy) => { for (let k = 0; k < (r & 3); k++) { const t = dx; dx = -dy; dy = t; } return [dx, dy]; };   // a direction in a piece's own frame -> the board, turned by the piece's quarter turns
 const toBox = (q, x, y, W, H) => { const X = x - q.x, Y = y - q.y, r = q.r & 3; return r === 0 ? [X, Y] : r === 1 ? [Y, H - X] : r === 2 ? [W - X, H - Y] : [W - Y, X]; };   // a board point -> a W x H piece's own frame
@@ -7681,7 +7739,7 @@ function fStep(S) {
     }
     if (m.cap) {   // held by a Cambolizer: perfectly still, +4 energy every 0.2 s, released after 1 s with no speed
       const st = S.cst.get(m.cap), q = m.cap; st.ct += SIMDT; m.vx = m.vy = 0;
-      const k = Math.min(5, Math.floor(st.ct / .2 + 1e-9)); while (st.paid < k) { st.paid++; if (st.paid === 1) { m.ups = (m.ups | 0) + 1; st.sm = m.sx > 0 || m.pu > 0 ? stellarUse(m, S) : 1; } m.e += 5 * st.sm; S.pops.push({ x: q.x + .5, y: q.y + .1 - st.paid * .12, txt: '+5', t: 0, c: '#2a9ac8' }); if (!S.quiet) sfx.fup(); }
+      const k = Math.min(5, Math.floor(st.ct / .2 + 1e-9)); while (st.paid < k) { st.paid++; if (st.paid === 1) { m.ups = (m.ups | 0) + 1; st.sm = m.sx > 0 || m.pu > 0 ? stellarUse(m, S) : 1; if (m.ang > 0) st.sm = angHalf(m, 25 * st.sm, S, '+') / 25; } m.e += 5 * st.sm; S.pops.push({ x: q.x + .5, y: q.y + .1 - st.paid * .12, txt: '+5', t: 0, c: '#2a9ac8' }); if (!S.quiet) sfx.fup(); }
       if (st.ct >= 1 - 1e-9) { st.cap = null; st.ct = 0; m.cap = null; }
       continue;
     }
@@ -7704,12 +7762,12 @@ function fStep(S) {
       if (S.pgone.has(q)) continue;
       const md = q.r & 3, ax = q.x + .5 - m.x, ay = q.y + .5 - m.y, d2 = ax * ax + ay * ay, st = m.pf.get(q);
       if (md === 3) {   // Sacrifice: the first marble to touch the bottle is Perfumed and the bottle is spent
-        const hr = .3 + m.r; if (d2 < hr * hr) { m.pu += 1 + (M.cons | 0); S.pgone.add(q); m.e += 38; S.pops.push({ x: m.x, y: m.y - .9, txt: '+38', t: 0, c: '#c0398a' }); S.pops.push({ x: m.x, y: m.y - .6, txt: '✿ Perfumed' + (m.pu > 1 ? ' ×' + m.pu : ''), t: 0, c: '#c0398a', big: 1 }); if (!S.quiet) { S.flashes.push({ x: q.x + .5, y: q.y + .5, t: 0, k: 'pdl', d: .8 }); sfx.perf(); } }
+        const hr = .3 + m.r; if (d2 < hr * hr) { m.pu += 1 + (M.cons | 0); S.pgone.add(q); m.e += angHalf(m, 38, S, '+'); S.pops.push({ x: m.x, y: m.y - .9, txt: '+38', t: 0, c: '#c0398a' }); S.pops.push({ x: m.x, y: m.y - .6, txt: '✿ Perfumed' + (m.pu > 1 ? ' ×' + m.pu : ''), t: 0, c: '#c0398a', big: 1 }); if (!S.quiet) { S.flashes.push({ x: q.x + .5, y: q.y + .5, t: 0, k: 'pdl', d: .8 }); sfx.perf(); } }
         continue;
       }
       if (d2 >= PDL_R * PDL_R) { if (st > 0) m.pf.set(q, -1); continue; }   // left the range: this bottle is done with it
       if (st === -1) continue;
-      if (st === undefined) { m.pf.set(q, S.t); m.e += 38; S.pops.push({ x: m.x, y: m.y - .3, txt: '+38', t: 0, c: '#c0398a' }); } else if (md !== 2 && S.t - st > 2.2) { m.pf.set(q, -1); continue; }   // a marble held in the haze for over two seconds is let go, so it can never be trapped
+      if (st === undefined) { m.pf.set(q, S.t); m.e += angHalf(m, 38, S, '+'); S.pops.push({ x: m.x, y: m.y - .3, txt: '+38', t: 0, c: '#c0398a' }); } else if (md !== 2 && S.t - st > 2.2) { m.pf.set(q, -1); continue; }   // a marble held in the haze for over two seconds is let go, so it can never be trapped
       if (md === 2) {   // Cleansing: strips Enflamed, Frozen and Anguished; never Stellar or Perfumed
         let ch = 0; if (m.fe) { m.fe = 0; m.fp = 0; ch = 1; } if (m.fr > 0) { m.fr = 0; ch = 1; } if (m.ang > 0) { m.ang = 0; ch = 1; }
         if (ch) { S.pops.push({ x: m.x, y: m.y - .45, txt: 'cleansed', t: 0, c: '#7f93d6' }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'pdc', d: .6 }); sfx.clean(); } }
@@ -7766,7 +7824,7 @@ function fStep(S) {
         b |= 1 << i; let first = 0;
         if (!(b & 128)) { b |= 128; m.cu = q; first = 1; mulE(m, 5, S); }
         const hit = Math.abs(cuHx(i, S.t) - lx) < CU_HW; let k = 0; for (let j = 0; j < 7; j++) if (b & (256 << j)) k++;
-        if (hit) { b |= 256 << i; if (m.ang > 0) m.e = 0; else m.e *= (5 + .5 * (k + 1)) / (5 + .5 * k); k++; }
+        if (hit) { b |= 256 << i; m.e *= (5 + .5 * (k + 1)) / (5 + .5 * k); k++; }
         S.cuf.get(q)[i] = S.t;
         S.pops.push(hit ? { x: m.x, y: m.y - .3, txt: '♪ ×' + (5 + .5 * k).toFixed(1), t: 0, c: '#0f9f9a', big: first } : { x: m.x, y: m.y - .3, txt: '×5.0', t: 0, c: '#5fcfc6' });
         if (!hit && !first) S.pops.pop();
@@ -7784,7 +7842,7 @@ function fStep(S) {
         const a = agAng(i, S.t), px = cx + Math.cos(a) * AG_R[i], py = cy + Math.sin(a) * AG_R[i];
         if (Math.hypot(m.x - px, m.y - py) > AG_PR[i] + .5 * m.r + .04) continue;
         const n0 = cnt(b); b |= 1 << i;
-        if (b & 8) { const tot = B0 + PL * (n0 + 1); if (m.ang > 0) m.e = 0; else m.e *= tot / (B0 + PL * n0); S.pops.push({ x: m.x, y: m.y - .35, txt: '☾ ×' + tot.toFixed(1), t: 0, c: '#7f8cf0' }); }
+        if (b & 8) { const tot = B0 + PL * (n0 + 1); m.e *= tot / (B0 + PL * n0); S.pops.push({ x: m.x, y: m.y - .35, txt: '☾ ×' + tot.toFixed(1), t: 0, c: '#7f8cf0' }); }
         else S.pops.push({ x: m.x, y: m.y - .35, txt: '☾ +' + PL.toFixed(1), t: 0, c: '#8e98e6' });
         if (!S.quiet) { S.flashes.push({ x: px, y: py, t: 0, k: 'agp', c: ['120,200,255', '190,170,255', '230,238,255'][i], d: .45 }); sfx.agp(i); }
       }
@@ -7794,17 +7852,17 @@ function fStep(S) {
       }
       m.cs.set(q, b);
     }
-    for (const q of S.stls) {   // Stellarella: the star-clip in the middle multiplies by 3.0 + 0.1 per previous upgrade (up to 6.0); once per marble per piece, and only one Stellarella per marble
-      if (m.stl || m.used.has(q)) continue;
+    for (const q of S.stls) {   // Stellarella: the star-clip in the middle multiplies by 3.0 + 0.1 per previous upgrade (up to 6.0); once per marble per piece
+      if (m.used.has(q)) continue;
       const sl = toLoc(q, m.x, m.y, 3);
       if (Math.abs(sl[0] - 1.5) < .34 && Math.abs(sl[1] - 1.5) < .5) {
         const ups = m.ups | 0, f = Math.min(6, +(3 + .1 * ups).toFixed(1)), lv = ups <= 15 ? 1 : ups <= 29 ? 2 : 3;
-        m.used.add(q); m.stl = 1; S.stl.set(q, { t: S.t, lv, f }); mulE(m, f, S);
+        m.used.add(q); S.stl.set(q, { t: S.t, lv, f }); mulE(m, f, S);
         S.pops.push({ x: m.x, y: m.y - .3, txt: '✦ ×' + f.toFixed(1), t: 0, c: lv === 3 ? '#c4790a' : lv === 2 ? '#1a8fb8' : '#2a6fd8', big: 1 });
         if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'stl', d: STL_LV[lv].d, lv, m, r: q.r & 3, q: { x: q.x, y: q.y } }); sfx.stellarella(lv); }
       }
     }
-    for (const q of S.axms) {   // Axium Fracture: at the fork, twin lazers split the marble (Hikari +1000, Tairitsu ×5); a marble still split by another one is destroyed
+    for (const q of S.axms) {   // Axium Fracture: at the fork, twin lazers split the marble (Hikari +2500, Tairitsu ×10); a marble still split by another one is destroyed
       if (m.used.has(q)) continue;
       const lp = axL(q, m.x, m.y); if (Math.abs(lp[0] - 1.5) > .34 || lp[1] < 1.4 || lp[1] > 1.62) continue;
       m.used.add(q); S.ax.set(q, { t: S.t });
@@ -7814,8 +7872,8 @@ function fStep(S) {
         mm.du = P; mm.dside = sd; mm.r = M.r * .8 * (mm.sm ? .5 : 1); mm.rg = 0;
         const pp = axB(q, 1.5 + vx * .1, 1.5), vv = axV(q, vx * 1.2, 1.7); mm.x = pp[0]; mm.y = pp[1]; mm.vx = vv[0]; mm.vy = vv[1];
       }
-      const gl = addE(Lm, 1000, S); mulE(Rm, 5, S);
-      S.pops.push({ x: Lm.x, y: Lm.y - .5, txt: '+' + fmtR(gl), t: 0, c: '#d6559a', big: 1 }, { x: Rm.x, y: Rm.y - .5, txt: '×5', t: 0, c: '#1488b4', big: 1 });
+      const gl = addE(Lm, 2500, S); mulE(Rm, 10, S);
+      S.pops.push({ x: Lm.x, y: Lm.y - .5, txt: '+' + fmtR(gl), t: 0, c: '#d6559a', big: 1 }, { x: Rm.x, y: Rm.y - .5, txt: '×10', t: 0, c: '#1488b4', big: 1 });
       if (!S.quiet) { S.flashes.push({ x: (Lm.x + Rm.x) / 2, y: (Lm.y + Rm.y) / 2, t: 0, k: 'axf', q: { x: q.x, y: q.y, r: q.r }, d: 1 }); sfx.axium(); }
       break;
     }
@@ -7842,7 +7900,7 @@ function fStep(S) {
       const dx = m.x - q.x - .5, dy = m.y - q.y - .5; if (dx * dx + dy * dy > .09) continue;
       const o = pr[0] === q ? pr[1] : pr[0], n1 = rotV(q.r, 0, 1), n2 = rotV(o.r, 0, 1), an = Math.atan2(n2[1], n2[0]) - Math.atan2(-n1[1], -n1[0]), co = Math.cos(an), si = Math.sin(an);
       let vx = m.vx * co - m.vy * si, vy = m.vx * si + m.vy * co; const al = vx * n2[0] + vy * n2[1]; if (al < 2.4) { vx += (2.4 - al) * n2[0]; vy += (2.4 - al) * n2[1]; }
-      if (!S.quiet) { const k = q.t === 'pso' ? 'pb' : q.t === 'pcr' ? 'pg' : q.t === 'phk' ? 'pk' : 'po'; S.flashes.push({ x: q.x + .5, y: q.y + .5, t: 0, k, d: .4 }, { x: o.x + .5, y: o.y + .5, t: 0, k, d: .4 }); sfx.fport(); }
+      if (!S.quiet) { const k = q.t === 'pso' ? 'pb' : q.t === 'pcr' ? 'pg' : q.t === 'phk' ? 'pk' : q.t === 'pdj' ? 'pd' : 'po'; S.flashes.push({ x: q.x + .5, y: q.y + .5, t: 0, k, d: .4 }, { x: o.x + .5, y: o.y + .5, t: 0, k, d: .4 }); sfx.fport(); }
       m.x = o.x + .5 + n2[0] * .22; m.y = o.y + .5 + n2[1] * .22; m.vx = vx; m.vy = vy; m.pq = o; m.pcd = .25; break;
     }
     for (const q of S.hvgs) {   // Heaven's Gate: in through the top arm, touch the rose and be shot out of the left, bottom or right, by the moment of touching
@@ -7859,10 +7917,12 @@ function fStep(S) {
       if (m.fe) { m.fe = 0; m.fp = 0; S.pops.push({ x: m.x, y: m.y - .6, txt: 'extinguished', t: 0, c: '#3a8fe0' }); if (!S.quiet) S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'ex', d: .7 }); }
       const sf = q.ev ? 2.5 : 2.1; m.used.add(q); mulE(m, sf, S); m.fr = 3; S.pops.push({ x: m.x, y: m.y - .3, txt: '×' + sf, t: 0, c: '#4f8fe0', big: 1 }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'ic', d: .5 }); sfx.freeze(); }
     }
-    for (const q of S.idls) {   // Idol's Reprise: the first one a marble drops into is its stage; at most one, once; the microphone at the bottom pays +2000 as it rolls out
+    for (const q of S.idls) {   // Idol's Reprise: each one once per marble, one stage at a time; the microphone at the bottom pays +2000 as it rolls out
       const inb = m.x >= q.x && m.x <= q.x + 4 && m.y >= q.y - .6 && m.y <= q.y + 3;
+      if (m.used.has(q)) continue;
       if (inb && !m.irq) m.irq = q;
-      if (m.irq !== q || m.ird) continue;
+      if (m.irq !== q) continue;
+      if (!inb && m.y <= q.y + 3) { m.irq = null; continue; }
       const st = m.cs.get(q) | 0;
       if (!(st & 256) && Math.abs(m.x - q.x - 2) < .55 && m.y >= q.y + 2.62 && m.y <= q.y + 3.2) {
         m.cs.set(q, st | 256); const en = addE(m, 2000, S); S.irf.set(q, S.t); { const rr = S.irr.get(q); if (rr) rr.push([S.t, 1]); }
@@ -7874,10 +7934,10 @@ function fStep(S) {
         if (en) S.pops.push({ x: m.x, y: m.y - .3, txt: '+' + en, t: 0, c: '#e8185a' });
         if (!S.quiet) { S.flashes.push({ x: q.x + 2, y: q.y + 1.0, t: 0, k: 'irk', d: .9 }); sfx.irHeart(); }
       }
-      if (m.y > q.y + 3) m.ird = 1;
+      if (m.y > q.y + 3) { m.used.add(q); m.irq = null; }   // through the stage: the next Idol's Reprise can take it
     }
-    for (const q of S.swks) {   // Shutterwalk: a marble reaching the photo zone in the middle of the runway is caught by the flash (at most 2 Shutterwalks per marble)
-      if (m.used.has(q) || m.swn >= 2) continue;
+    for (const q of S.swks) {   // Shutterwalk: a marble reaching the photo zone in the middle of the runway is caught by the flash (at most 4 Shutterwalks per marble)
+      if (m.used.has(q) || m.swn >= 4) continue;
       if (Math.abs(m.x - q.x - 1.5) > .15 || Math.abs(m.y - q.y - 1.5) > .4) continue;
       const sp = Math.hypot(m.vx, m.vy); m.used.add(q); m.swn++; m.sw = { q, t: 0, vx: m.vx, vy: m.vy, s: sp, paid: 0 }; if (!S.quiet) sfx.swAim(); break;
     }
@@ -7927,7 +7987,7 @@ function fStep(S) {
       const d = BELT[q.r & 3], dx = m.x - q.x - 1, dy = m.y - q.y - 1, al = dx * d[0] + dy * d[1], pp = Math.abs(-dx * d[1] + dy * d[0]);
       if (al < .8 || al > 5 || pp > .45) continue;
       if (m.fr > 0) { m.fr = 0; S.pops.push({ x: m.x, y: m.y - .3, txt: 'melted', t: 0, c: '#e0802a' }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'ml', d: .4 }); sfx.fup(); } }
-      if (m.used.has(q) || m.zn) continue;
+      if (m.used.has(q)) continue;
       m.used.add(q); m.zn = S.t + .001; mulE(m, S.zmul, S);
       S.pops.push({ x: m.x, y: m.y - .4, txt: '×' + S.zmul.toFixed(2), t: 0, c: '#ff4fa8', big: 1, rb: 1 });
       if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'zn', d: 1 }); sfx.zenith(); }
@@ -7994,12 +8054,12 @@ function fStep(S) {
     }
     for (const b of S.bsts) {   // a Booster pushes whatever is inside it along the arrow, and the first one a marble meets multiplies its energy
       const dx = m.x - b.x - .5, dy = m.y - b.y - .5;
-      if (Math.abs(dx) < .5 && Math.abs(dy) < .5) { const d = BELT[b.r & 3]; m.vx += d[0] * 2 * SIMDT; m.vy += d[1] * 2 * SIMDT; }
-      if (!m.used.has(b) && (m.bc | 0) < 3 && Math.abs(dx) < .3 && Math.abs(dy) < .3) { const bm = 1.08 + (M.upg - 1.05); m.used.add(b); m.bc = (m.bc | 0) + 1; mulE(m, bm, S); S.pops.push({ x: m.x, y: m.y, txt: '×' + bm.toFixed(2), t: 0, c: '#c23fa6' }); if (!S.quiet) sfx.fup(); }
+      if (Math.abs(dx) < .5 && Math.abs(dy) < .5) { const d = BELT[b.r & 3]; m.vx += d[0] * 2.8 * SIMDT; m.vy += d[1] * 2.8 * SIMDT; }
+      if (!m.used.has(b) && (m.bc | 0) < 5 && Math.abs(dx) < .3 && Math.abs(dy) < .3) { const bm = 1.08 + (M.upg - 1.05); m.used.add(b); m.bc = (m.bc | 0) + 1; mulE(m, bm, S); S.pops.push({ x: m.x, y: m.y, txt: '×' + bm.toFixed(2), t: 0, c: '#c23fa6' }); if (!S.quiet) sfx.fup(); }
     }
     for (const u of S.cups) {   // a C-Upgrader pays out only once the marble has been through the top arm, the spine and the bottom arm
       if (m.used.has(u)) continue;
-      const lp = rotP([m.x - u.x, m.y - u.y], (4 - u.r) & 3, 2), lx = lp[0], ly = lp[1];
+      const lp = rotP([m.x - u.x, m.y - u.y], (4 - u.r) & 3, 2), lx = u.r & 4 ? 2 - lp[0] : lp[0], ly = lp[1];
       if (lx < 0 || lx > 2 || ly < 0 || ly > 2) continue;
       let b = m.cs.get(u) | 0;
       if (lx > 1.05 && ly < 1) b |= 1; else if (lx < .8 && ly > .35 && ly < 1.65) b |= 2; else if (lx > 1.05 && ly > 1) b |= 4;
@@ -8154,6 +8214,7 @@ function fHistGo(back) {
 }
 function fEdit() { fsim = null; fres = null; fLayVer++; fHistPush(); fPanel(); }
 function fPlace(x, y) {
+  if (fTool.indexOf('pre:') === 0) { prePlace(+fTool.slice(4), x, y); return; }
   const t = fTool, o = fAtT(t, x, y);
   if (o && o.t === t) { fSel = o; if (fRotTry(o)) { fEdit(); sfx.place(); } else fPanel(); return; }
   if (t === 'evc') {   // a Casket merges with a compatible piece under it, or sits alone on free tiles
@@ -8171,8 +8232,9 @@ function fPlace(x, y) {
   else {
     if (fStock(t) <= 0) { toast('Out of ' + PNAME[t] + 's: buy more at the shop'); fTool = 'move'; fPanel(); return; }
     const dm = pdim(t, fRot & rotMask(t)); x = Math.min(x, GW - dm[0]); y = Math.min(y, GH - dm[1]);   // big pieces snap inside the board
-    if (!fFits(t, x, y, null, fRot & rotMask(t))) { toast('Not enough room for that piece here'); return; }
-    fLay.push({ t, x, y, r: fRot & rotMask(t) }); fSel = fLay[fLay.length - 1]; if (fStock(t) <= 0) fTool = 'move';
+    const r = t === 'pdl' ? pdlRot(fRot) : fRot & rotMask(t); if (t === 'pdl' && r !== (fRot & 3)) toast('Only ' + SACMAX + ' bottles can be on Sacrifice: placed as Indulgent');
+    if (!fFits(t, x, y, null, r)) { toast(t === 'swk' && swBlocked(x, y) ? 'Shutterwalks can\'t sit side by side: leave a tile between their tunnels' : 'Not enough room for that piece here'); return; }
+    fLay.push({ t, x, y, r }); fSel = fLay[fLay.length - 1]; if (fStock(t) <= 0) fTool = 'move';
   }
   fEdit(); sfx.place();
 }
@@ -8204,17 +8266,120 @@ function fMenuPick(t, cx, cy) {
   if (!hit) { toast('The ' + (PNAME[t] || (PIECES[t] && PIECES[t].n) || t) + ' can\'t fit there'); return; }
   const oT = fTool, oR = fRot; fTool = t; fRot = hit[0]; fPlace(hit[1], hit[2]); fRot = oR; if (fTool === t) fTool = oT; hbPick(t); fPanel();
 }
+/* ----- factory presets: a saved group of pieces that can be placed again in one go ----- */
+function preClean(P) {   // a preset from a save file, or null if it is not a sound one
+  if (!P || !Array.isArray(P.l)) return null;
+  const l = []; let w = 0, h = 0;
+  for (const a of P.l) { if (!Array.isArray(a)) continue; const t = a[0]; if (!(t === 'in' || t === 'out' || t === 'al1' || PIECES[t])) continue; const dx = a[1] | 0, dy = a[2] | 0, r = (a[3] | 0) & rotMask(t), d = pdim(t, r); if (dx < 0 || dy < 0 || dx > 200 || dy > 200) continue; l.push([t, dx, dy, r, a[4] ? 1 : 0]); w = Math.max(w, dx + d[0]); h = Math.max(h, dy + d[1]); }
+  return l.length ? { w, h, l } : null;
+}
+function preSave(i, list) {
+  const x0 = Math.min(...list.map(q => q.x)), y0 = Math.min(...list.map(q => q.y));
+  fPre[i] = preClean({ l: list.map(q => [q.t, q.x - x0, q.y - y0, q.r, q.ev ? 1 : 0]) });
+  sfx.ui(); save(); fPanel(); toast('Saved ' + list.length + ' pieces to preset ' + (i + 1) + ' · press ' + (settings.mode === 'mobile' ? 'Presets' : 'Q') + ' to use it');
+}
+const preParts = q => q.t === 'al1' ? ['alz', 'al0'] : q.t === 'evc' ? ['evc'] : q.ev ? [q.t, 'evc'] : [q.t];   // what a placed piece takes from stock
+function preShort(P) {   // what is missing from stock to place a preset, as text ('' when nothing is)
+  const need = {}; for (const [t, , , , ev] of P.l) if (t !== 'in' && t !== 'out') for (const k of preParts({ t, ev })) need[k] = (need[k] || 0) + 1;
+  return Object.keys(need).filter(k => fStock(k) < need[k]).map(k => (need[k] - Math.max(0, fStock(k))) + ' × ' + PNAME[k]).join(', ');
+}
+function preAt(P, cx, cy) {   // the pieces a preset would put down, centred on a tile and kept inside the board
+  const x0 = Math.max(0, Math.min(GW - P.w, cx - Math.floor((P.w - 1) / 2))), y0 = Math.max(0, Math.min(GH - P.h, cy - Math.floor((P.h - 1) / 2)));
+  return P.l.map(([t, dx, dy, r, ev]) => ev ? { t, x: x0 + dx, y: y0 + dy, r, ev: 1 } : { t, x: x0 + dx, y: y0 + dy, r });
+}
+function preBlock(q, lay) {   // can q go down among these pieces?
+  const d = pdim(q.t, q.r), o = q.ev && EVA[q.t] ? 1 : 0;
+  if (q.x < 0 || q.y < 0 || q.x + d[0] > GW || q.y + d[1] > GH) return 'That preset does not fit in the Factory';
+  for (let j = o; j < d[1] - o; j++) for (let i = o; i < d[0] - o; i++) if (lay.some(p => isOv(p.t) === isOv(q.t) && fCovers(p, q.x + i, q.y + j))) return 'Not enough room for the preset there';
+  if (q.t === 'swk' && lay.some(p => p.t === 'swk' && swBeside(p, q))) return 'Shutterwalks can\'t sit side by side';
+  return '';
+}
+function preTry(P, cx, cy) {   // { list, keep } if the preset can go here, else { why }
+  if (P.w > GW || P.h > GH) return { why: 'That preset is bigger than your Factory' };
+  const list = preAt(P, cx, cy), moved = list.filter(q => q.t === 'in' || q.t === 'out').map(q => q.t), keep = fLay.filter(q => moved.indexOf(q.t) < 0), lay = keep.slice();   // the Input and Processor move rather than multiply
+  for (const q of list) { const why = preBlock(q, lay); if (why) return { why, list }; lay.push(q); }
+  return { list, keep };
+}
+function prePlace(i, cx, cy) {
+  const P = fPre[i]; if (!P) return;
+  const short = preShort(P); if (short) { toast('Not enough pieces: you need ' + short + ' more'); return; }
+  const R = preTry(P, cx, cy); if (R.why) { toast(R.why); return; }
+  let sac = R.keep.reduce((n, q) => n + (q.t === 'pdl' && (q.r & 3) === 3 ? 1 : 0), 0), swapped = 0;
+  for (const q of R.list) if (q.t === 'pdl' && (q.r & 3) === 3) { if (sac >= SACMAX) { q.r = 0; swapped++; } else sac++; }
+  fLay = R.keep.concat(R.list); fSel = null; fMulti = []; fEdit(); sfx.place();
+  if (swapped) toast('Only ' + SACMAX + ' bottles can be on Sacrifice: ' + swapped + ' placed as Indulgent');
+}
+const preCache = new WeakMap();
+function prePaint(cv, P) {   // a still picture of a preset: the real pieces up to 10 × 10, coloured squares for anything larger
+  let pic = preCache.get(P);
+  if (!pic) {
+    pic = document.createElement('canvas'); pic.width = pic.height = 96; const c = pic.getContext('2d'), s = 92 / Math.max(P.w, P.h), ox = (96 - P.w * s) / 2, oy = (96 - P.h * s) / 2, big = P.w > 10 || P.h > 10;
+    const order = P.l.slice().sort((a, b) => (isOv(a[0]) ? 1 : 0) - (isOv(b[0]) ? 1 : 0)), keepSpin = spinT, keepLz = lzLen;
+    for (const [t, dx, dy, r, ev] of order) {
+      const d = pdim(t, r), x = ox + dx * s, y = oy + dy * s;
+      if (big) { const col = PCOL[t] || (t === 'in' ? ['#bfe3c6', '#4f9f6a'] : t === 'out' ? ['#d7c9ee', '#7a5fb8'] : ['#c9c3d8', '#8d86a3']); const k = isOv(t) ? .25 : 0; c.fillStyle = METAL[t] ? METAL[t].lo : col[1]; c.fillRect(x + d[0] * s * k, y + d[1] * s * k, Math.max(1, d[0] * s * (1 - 2 * k) - .5), Math.max(1, d[1] * s * (1 - 2 * k) - .5)); }
+      else { spinT = .02; lzLen = 1; drawQ = { t, x: dx, y: dy, r, ev }; drawPiece(c, t, r, x, y, s, 1); drawQ = null; }
+    }
+    spinT = keepSpin; lzLen = keepLz; preCache.set(P, pic);
+  }
+  const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(pic, 0, 0, cv.width, cv.height);
+}
+function preDrawGhost(c, s) {   // where the chosen preset would land under the pointer
+  const P = fPre[+fTool.slice(4)]; if (!P || !fHover) return;
+  const R = preShort(P) ? { why: 1, list: P.w <= GW && P.h <= GH ? preAt(P, fHover[0], fHover[1]) : null } : preTry(P, fHover[0], fHover[1]); if (!R.list) return;
+  const many = R.list.length > 60;
+  for (const q of R.list) { if (many) { const d = pdim(q.t, q.r); c.fillStyle = R.why ? 'rgba(224,110,110,.4)' : 'rgba(140,120,200,.4)'; c.fillRect(q.x * s + 1, q.y * s + 1, d[0] * s - 2, d[1] * s - 2); } else { drawQ = q; drawPiece(c, q.t, q.r, q.x * s, q.y * s, s, .45); drawQ = null; } }
+  const x0 = Math.min(...R.list.map(q => q.x)), y0 = Math.min(...R.list.map(q => q.y)); c.strokeStyle = R.why ? '#d96a6a' : '#6cc58a'; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x0 * s + 1, y0 * s + 1, P.w * s - 2, P.h * s - 2); c.setLineDash([]);
+}
+function preToggle() {
+  fPreMode = !fPreMode; if (!fPreMode && fTool.indexOf('pre:') === 0) fTool = 'move'; fDrawer = false; fMenuClose(); fPanel(); sfx.ui();
+}
+function preSelect(i) {
+  if (!fPre[i]) { toast('Preset ' + (i + 1) + ' is empty: select 2 or more pieces, then ' + (settings.mode === 'mobile' ? 'tap' : 'click') + ' this slot to save them'); return; }
+  fTool = 'pre:' + i; fSel = null; fMulti = []; fMenuClose(); fPanel(); sfx.ui();
+}
+// with 2 or more pieces selected, a preset slot can also save them. Mouse: an empty slot asks to save, a filled one is picked up on left-click and asks to overwrite on right-click. Touch: a filled slot offers both
+let lastPtr = 'mouse';
+document.addEventListener('pointerdown', e => { lastPtr = e.pointerType; }, true);
+const preSelection = () => fTool === 'move' ? fMulti.filter(q => fLay.indexOf(q) >= 0) : [];
+const preTouch = () => lastPtr === 'touch' || settings.mode === 'mobile';
+function preClick(i) {
+  if (preSelection().length < 2) { preSelect(i); return; }
+  if (!fPre[i]) preAsk(i, 'save'); else if (preTouch()) preAsk(i, 'both'); else preSelect(i);
+}
+function preAsk(i, how) {   // how: 'save' (empty slot), 'over' (replace it) or 'both' (use it, or replace it)
+  hidePieceInfo();
+  const list = preSelection(); if (list.length < 2) return;
+  const el = document.createElement('div'); el.className = 'pinfo preask'; let armed = false;
+  const n = list.length + ' selected pieces';
+  const draw = () => {
+    el.innerHTML = '<b>Preset ' + (i + 1) + '</b><p>' + (how === 'save' ? 'Save the ' + n + ' to this slot?' : how === 'over' ? 'Overwrite this preset (' + fPre[i].l.length + ' pieces) with the ' + n + '?' : 'Holds ' + fPre[i].l.length + ' pieces. You have ' + list.length + ' selected.') + '</p><div class="pab">' +
+      (how === 'both' ? '<button data-pa="use">Use this preset</button><button data-pa="save"' + (armed ? ' class="warn"' : '') + '>' + (armed ? 'Tap again to overwrite' : 'Save selection over it') + '</button>'
+        : '<button data-pa="save"' + (how === 'over' ? ' class="warn"' : '') + '>' + (how === 'over' ? 'Overwrite' : 'Save') + '</button><button data-pa="no">Cancel</button>') + '</div>';
+  };
+  el.addEventListener('click', e => {
+    e.stopPropagation(); const b = e.target.closest('[data-pa]'); if (!b) return;
+    if (b.dataset.pa === 'use') { hidePieceInfo(); preSelect(i); return; }
+    if (b.dataset.pa === 'no') { hidePieceInfo(); sfx.ui(); return; }
+    if (how === 'both' && !armed) { armed = true; draw(); sfx.ui(); return; }
+    hidePieceInfo(); preSave(i, list);
+  });
+  draw(); document.body.appendChild(el); pinfoEl = el;
+  const a = document.querySelector('#fhot [data-ftool="pre:' + i + '"]'), r = el.getBoundingClientRect(), s = a ? a.getBoundingClientRect() : { left: innerWidth / 2, width: 0, top: innerHeight - 100 };
+  el.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, s.left + s.width / 2 - r.width / 2)) + 'px'; el.style.top = Math.max(8, s.top - r.height - 10) + 'px';
+}
 function fRemoveMulti() { const g = fMulti; fMulti = []; fLay = fLay.filter(q => !g.includes(q)); fSel = null; fEdit(); sfx.place(); }
-const fFitsGroup = (g, dx, dy) => { for (const q of g) { const d = pdim(q.t, q.r), nx = q.x + dx, ny = q.y + dy; if (nx < 0 || ny < 0 || nx + d[0] > GW || ny + d[1] > GH) return false; for (let j = 0; j < d[1]; j++) for (let i = 0; i < d[0]; i++) { const o = fAtT(q.t, nx + i, ny + j); if (o && !g.includes(o)) return false; } } return true; };
+const fFitsGroup = (g, dx, dy) => { for (const q of g) { if (q.t === 'swk' && fLay.some(o => o.t === 'swk' && !g.includes(o) && swBeside(o, { x: q.x + dx, y: q.y + dy }))) return false; const d = pdim(q.t, q.r), nx = q.x + dx, ny = q.y + dy; if (nx < 0 || ny < 0 || nx + d[0] > GW || ny + d[1] > GH) return false; for (let j = 0; j < d[1]; j++) for (let i = 0; i < d[0]; i++) { const o = fAtT(q.t, nx + i, ny + j); if (o && !g.includes(o)) return false; } } return true; };
 function fRemove(q) { const i = fLay.indexOf(q); if (i < 0) return; fLay.splice(i, 1); if (fSel === q) fSel = null; fMulti = fMulti.filter(o => o !== q); fEdit(); sfx.place(); }
 function fRotTry(q) {   // the next rotation of a piece in place. a piece whose footprint changes (the Shotgun) may need to shift a square to stay on the board and clear of others
-  const nr = (q.r + 1) & rotMask(q.t);
+  let nr = (q.r + 1) & rotMask(q.t);
+  if (q.t === 'pdl' && nr === 3 && sacN(q) >= SACMAX) { nr = 0; toast('Only ' + SACMAX + ' bottles can be on Sacrifice'); }
   for (const [dx, dy] of [[0, 0], [-1, 0], [0, -1], [-1, -1], [1, 0], [0, 1]]) { if (fFits(q.t, q.x + dx, q.y + dy, q, nr)) { q.r = nr; q.x += dx; q.y += dy; if (q.t === 'pdl') fEdPop(q.x + .5, q.y + .1, PDL_MODES[nr & 3].n, 'rgb(' + PDL_MODES[nr & 3].g + ')'); return true; } }
   toast('No room to rotate that piece here'); return false;
 }
 let fEdPops = [];   // quick fading words over the board in the editor, like the ones a marble gets in a run
 const fEdPop = (x, y, txt, col) => { fEdPops.push({ x, y, txt, c: col, t0: performance.now() }); if (fEdPops.length > 6) fEdPops.shift(); };
-function fRotate() { if (fMulti.length && fTool === 'move') { toast('Select a single piece to rotate it'); return; } if (fSel && fLay.indexOf(fSel) >= 0) { if (fRotTry(fSel)) { fEdit(); sfx.place(); } } else { fRot = (fRot + 1) & rotMask(fTool); if (fTool === 'pdl') { const h = fHover || [GW / 2 - .5, GH / 2]; fEdPop(h[0] + .5, h[1] + .1, PDL_MODES[fRot & 3].n, 'rgb(' + PDL_MODES[fRot & 3].g + ')'); } fPanel(); sfx.ui(); } }
+function fRotate() { if (fTool.indexOf('pre:') === 0) { toast('Presets are placed as they were saved'); return; } if (fMulti.length && fTool === 'move') { toast('Select a single piece to rotate it'); return; } if (fSel && fLay.indexOf(fSel) >= 0) { if (fRotTry(fSel)) { fEdit(); sfx.place(); } } else { fRot = (fRot + 1) & rotMask(fTool); if (fTool === 'pdl') { fRot = pdlRot(fRot); const h = fHover || [GW / 2 - .5, GH / 2]; fEdPop(h[0] + .5, h[1] + .1, PDL_MODES[fRot & 3].n, 'rgb(' + PDL_MODES[fRot & 3].g + ')'); } fPanel(); sfx.ui(); } }
 function facKey(e) {
   if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyZ' || e.code === 'KeyY')) { fHistGo(e.code === 'KeyZ' && !e.shiftKey); return true; }
   if (e.code === 'KeyR') { if (!e.repeat && !(fsim && !fsim.done)) fRotate(); return true; }
@@ -8243,7 +8408,7 @@ function pieceInfo(t, ev) {
     spr: 'Upgrade: +2 energy when a marble first lands on its top face, once per marble.',
     evc: 'No upgrade on its own: marbles pass straight through. Placed on an Azurifier (tunnel 20% wider, ×4.0), an Astral Module (two Stellar stacks), a Stasis (×2.5) or an Aether\'s Gaze (planets +1.0, star ×7.0) it merges, and that piece becomes Evanescent. On an Aleph-Z, Aleph-0 or Aleph-1 it frees the 12 outer squares for any other piece. Right-click the merged piece to see its new numbers.',
     upg: 'Upgrade: ×' + M.upg.toFixed(2) + ' energy to each marble that passes through, once per marble.',
-    bst: 'Upgrade: ×' + (1.08 + (M.upg - 1.05)).toFixed(2) + ' energy to each Booster a marble passes through (up to 3 different Boosters per marble), plus a push along the arrow.',
+    bst: 'Upgrade: ×' + (1.08 + (M.upg - 1.05)).toFixed(2) + ' energy to each Booster a marble passes through (up to 5 different Boosters per marble), plus a push along the arrow. Later Boosters give no energy but still push.',
     ifl: 'Upgrade: +5 energy to a floating marble, which also lands it at once. Once per marble per Inverse Floater.',
     big: 'Upgrade: ×' + (1.5 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that rolls through the tunnel, once per marble per BIG-RADER. Any number of different BIG-RADERs can upgrade a marble.',
     spin: 'Upgrade: +15 energy the first time a marble enters its circle, once per marble per Spinner-M. The spinning blades also knock marbles about.',
@@ -8255,12 +8420,13 @@ function pieceInfo(t, ev) {
     mbl: 'Upgrade: ×' + (2.1 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that is carried through the bowl and out of the chute, once per marble per Mar-Blender. A marble can be upgraded by at most 3 different Mar-Blenders.',
     azf: 'Upgrade: ×' + (2 + (M.upg - 1.05)).toFixed(2) + ' energy when a marble reaches the glowing core in the middle of the tunnel, plus a blue flash and a blue aura. A marble can be Azurified by at most 3 different Azurifiers: later ones let it pass.',
     sta: 'Upgrade: ×2.1 energy to a marble that reaches the ice core, once per marble per Stasis. The marble is Frozen for 3 s: it falls, rolls and moves at half speed. Crossing any Lazer beam melts the Frozen effect at once. A marble can use any number of Stasis pieces.',
-    dvg: 'Upgrade: ×3.666 energy. When a marble reaches the middle of the tunnel iron spikes close on it and hold it still (0.5 s in all), then it is freed, Anguished for 3 s. While Anguished, anything that would multiply its energy (even a second Devil\'s Gate) wipes its energy to 0, but the Processor takes it as normal. Adding energy is fine. Once per marble per Devil\'s Gate, and at most 2 per marble.',
-    stl: 'Upgrade: a marble that reaches the star-clip in the middle is multiplied by 3.0 + 0.1 for every upgrade it got before (energy added, energy multiplied, buffs like Enflamed), at most ×6.0. Stellar and Perfumed stacks are not counted, but they multiply the result. Once per marble per Stellarella, and a marble can use only one.',
+    dvg: 'Upgrade: ×3.666 energy. When a marble reaches the middle of the tunnel iron spikes close on it and hold it still (0.5 s in all), then it is freed, Anguished for 3 s. The next upgrade an Anguished marble gets, multiplier or added energy, is halved (×2.2 becomes ×1.1, +20 becomes +10), and that ends the Anguish; a multiplier under ×2 therefore lowers its energy. The Processor takes it as normal. Once per marble per Devil\'s Gate, and at most 2 per marble.',
+    stl: 'Upgrade: a marble that reaches the star-clip in the middle is multiplied by 3.0 + 0.1 for every upgrade it got before (energy added, energy multiplied, buffs like Enflamed), at most ×6.0. Stellar and Perfumed stacks are not counted, but they multiply the result. Once per marble per Stellarella, and a marble can use any number of different ones.',
     hvg: 'Upgrade: ×2.8 energy to a marble that drops in through the top arm and touches the rose, once per marble per Heaven\'s Gate (up to 2 of them per marble). It is then shot out of the left, the bottom or the right, whichever of the three arrows is lit at the moment it touches the rose.',
     rsp: 'Upgrade: the first hit on its top face hurls a marble off at 3× the Springer\'s bounce and gives +10 energy, once per marble per Richter Springer. A second hit from the same marble is a normal Springer bounce with +0 energy. Any other hit is a plain plank.',
     pso: 'Teleports: a marble that rolls into one Portal-SO comes out of the other, keeping its speed and turning to leave through the other\'s mouth. Gives no energy. Needs both portals placed (2 at most).',
     phk: 'Teleports: exactly like the Portal-SO but its own pink pair. Gives no energy. Needs both portals placed (2 at most).',
+    pdj: 'Teleports: exactly like the Portal-SO but its own crimson pair. Gives no energy. Needs both portals placed (2 at most).',
     pcr: 'Teleports: exactly like the Portal-SO but its own green pair. Gives no energy. Needs both portals placed (2 at most).',
     psp: 'Teleports: exactly like the Portal-SO but its own orange pair. Gives no energy. Needs both portals placed (2 at most).',
     chb: 'Upgrade: corrupts a marble that drops in from the top (it glitches and its energy readout shows garbage) until it comes out of the hole at the bottom, where it gets a random multiplier: ×0 10%, ×1.5 10%, ×2 20%, ×3 40%, ×4 10%, ×6 10%. Once per marble per Chromobowl, and a marble can use at most 3 Chromobowls. A marble that leaves any other way is restored, with no multiplier. It only turns upright or upside down.',
@@ -8268,18 +8434,18 @@ function pieceInfo(t, ev) {
     gmb: 'Upgrade: a marble that tumbles through the roulette bowl and out of the chute gains a lucky-dip amount of energy: any whole number from -50 to +150, all equally likely (it can\'t go below 0). The result comes from the simulation clock, so the same run always gives the same numbers. Once per marble per Gambler\'s Fallacy, and a marble can pass at most 2.',
     cnd: 'Upgrade: a marble that falls through the shaft is Enflamed: +200 energy at once, then +2 energy for every 0.1 s it burns. Within 5 s it has to reach a Stasis core, cross a Refining Lazer beam or meet a Cleansing perfume (any of them puts the fire out) or it burns up and is lost. A marble that is already burning is not lit again, a marble can be lit by at most 2 Cinderizers, and never by the same one twice. It does not turn.',
     ast: 'Upgrade: a marble that crosses the star-gate halfway round the bend gains one Stellar stack. The next upgrade it gets from any piece, whether it adds energy or multiplies it, is worth twice as much (three times with 2 stacks, and so on), and uses the stacks up: one stack and a BIG-RADER turn ×1.50 into ×3.00. It gives no energy itself, but the star-gate gives the marble a slight speed boost. Once per marble per Astral Module, with no limit on how many different modules or stacks.',
-    zen: 'Upgrade: a marble that crosses the beam (1 wide, 4 squares past the piece) is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, ×2.67 with two, ×3.00 with three, closing in on ×4. Once per marble per Zenith, and a marble can use only one Zenith. The beam melts Frozen marbles. Rotate it to aim the beam.',
+    zen: 'Upgrade: a marble that crosses the beam (1 wide, 4 squares past the piece) is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, ×2.67 with two, ×3.00 with three, closing in on ×4. Once per marble per Zenith, and a marble can use any number of different Zeniths. The beam melts Frozen marbles. Rotate it to aim the beam.',
     dcb: 'Upgrade: +45 energy to a marble that drops in from the top of the bowl and falls out through the hole at the bottom, once per marble per Decibowl. A marble can use any number of different Decibowls. It only turns upright or upside down.',
-    pdl: 'Perfume: no body, sits over any piece. Indulgent pulls (as hard as an Aleph-0), Repulsive pushes, Cleansing removes Enflamed, Frozen and Anguished (not Stellar or Perfumed), Sacrifice gives the first marble to touch it Perfumed (the next upgrade is worth 3.8 times, stacking with Stellar). Every marble that passes through an aroma range, or touches the Sacrifice bottle, also gets a plain +38 energy (Stellar and Perfumed stacks are not used up by it, and the same bottle never pays a marble twice). Each range works once per marble. Max 5.',
+    pdl: 'Perfume: no body, sits over any piece. Indulgent pulls (as hard as an Aleph-0), Repulsive pushes, Cleansing removes Enflamed, Frozen and Anguished (not Stellar or Perfumed), Sacrifice gives the first marble to touch it Perfumed (the next upgrade is worth 3.8 times, stacking with Stellar). Every marble that passes through an aroma range, or touches the Sacrifice bottle, also gets a plain +38 energy (Stellar and Perfumed stacks are not used up by it, and the same bottle never pays a marble twice). Each range works once per marble. Any number of bottles, but only five on Sacrifice.',
     dev: 'Upgrade: ×4.333 energy to a marble that cuts the thread across the middle of the diagonal tunnel, with a red slash. Once per marble per Deviation, and a marble can only use one Deviation. The slanted mouths make it hard to line up.',
     al0: 'Upgrade: pulls marbles inside its circle towards the singularity twice as hard as an Aleph-Z. A marble that leaves the circle gains +5 energy for barely entering, growing exponentially to +500 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-0. A marble can be paid by at most 3 Aleph-Zs, Aleph-0s and Aleph-1s in all. Placed over an Aleph-Z (or the other way round) it merges into an Aleph-1.',
     al1: 'Upgrade: pulls marbles 2.5 times as hard as an Aleph-Z. A marble that leaves the circle gains +30 energy for barely entering, growing exponentially to +3000 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-1. A marble can be paid by at most 3 Aleph-Zs, Aleph-0s and Aleph-1s in all. Remove it to get the Aleph-Z and the Aleph-0 back.',
     alz: 'Upgrade: pulls marbles inside its circle towards the singularity. A marble that leaves the circle gains +1 energy for barely entering, growing exponentially to +100 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-Z, and at most 3 Aleph-Zs can pay a marble.',
-    axm: 'Upgrade: where the tunnel forks, twin lazers split the marble in two. The Hikari (left) marble gains +1000 energy; the Tairitsu (right) marble is multiplied by ×5. Both are Duality for 6 s and 20% smaller. When it ends the marble with more energy survives (ties go to the right one) and the other glides into it and is destroyed. If either marble is destroyed or reaches the Processor, so is the other. Once per marble per Axium Fracture; a marble that is still split is destroyed by a second one. It can only be flipped or turned half a turn, which swaps which marble leaves which exit.',
+    axm: 'Upgrade: where the tunnel forks, twin lazers split the marble in two. The Hikari (left) marble gains +2500 energy; the Tairitsu (right) marble is multiplied by ×10. Both are Duality for 6 s and 20% smaller. When it ends the marble with more energy survives (ties go to the right one) and the other glides into it and is destroyed. If either marble is destroyed or reaches the Processor, so is the other. Once per marble per Axium Fracture; a marble that is still split is destroyed by a second one. It can only be flipped or turned half a turn, which swaps which marble leaves which exit.',
     crb: 'Upgrade: no body, sits over any piece (but not a Parfum de Lily). The first marble to touch it is Reposed for 5 s and gains +750 energy; the bloom is spent for the run. A Reposed marble that crosses another marble rolls: 5% destroyed, 95% +250 energy (both Reposed: both roll, +350). A Reposed marble reaching the Processor has one last 5% chance of being destroyed instead. A marble can only be Reposed once at a time.',
     ag: 'Upgrade: no body, marbles pass straight through. A marble that crosses the four-pointed star is multiplied by ×5.0, plus ×0.5 for every planet it crossed on this piece (before or after the star, up to ×6.5). No planet counts unless the star is crossed. Once per marble per Aether\'s Gaze. Parfum de Lily and Crimson Bloom can be placed over it.',
-    idl: "Upgrade: marbles drop in anywhere along the open top of the stage and roll down towards the exit in the bottom middle. The eight band instruments along the wings (crash cymbal, snare, keytar, xylophone, hi-hat, tom-tom, heart guitar, tambourine) bounce the marble back and the first hit on each gives +127 energy and every bounce after that +5. The heart in the middle of the stage gives +127 as the marble crosses it, and the microphone at the bottom gives +2000 as the marble rolls out. Once per marble, and a marble can pass through only one Idol's Reprise. It only stands upright: it cannot be turned.",
-    swk: 'Upgrade: a marble that reaches the photo zone in the middle of the runway freezes for 0.3 s while every light and camera flashes, then rolls on at the speed it was snapped at. It is multiplied by ×3.0 to ×7.0, more the faster it is going: about ×4 for a marble rolling along by itself, over ×5 straight out of a Shotgun Upgrader, ×7 at the very top speed. Once per marble per Shutterwalk, and a marble can pass at most 2. It only lies flat: it cannot be turned.',
+    idl: "Upgrade: marbles drop in anywhere along the open top of the stage and roll down towards the exit in the bottom middle. The eight band instruments along the wings (crash cymbal, snare, keytar, xylophone, hi-hat, tom-tom, heart guitar, tambourine) bounce the marble back and the first hit on each gives +127 energy and every bounce after that +5. The heart in the middle of the stage gives +127 as the marble crosses it, and the microphone at the bottom gives +2000 as the marble rolls out. Once per marble per stage, and a marble can pass any number of different ones. It only stands upright: it cannot be turned.",
+    swk: 'Upgrade: a marble that reaches the photo zone in the middle of the runway freezes for 0.3 s while every light and camera flashes, then rolls on at the speed it was snapped at. It is multiplied by ×5.0 to ×10.0, more the faster it is going: about ×6 for a marble rolling along by itself, about ×8 straight out of a Shotgun Upgrader, ×10 at the very top speed. Once per marble per Shutterwalk, and a marble can pass at most 4. Two Shutterwalks cannot sit side by side: leave a tile between their tunnels (above, below or nearby is fine). It only lies flat: it cannot be turned.',
     smz: 'Upgrade: a marble that flies into the portal (across the empty half square in front of it) is squeezed through in 0.3 s and shot out of the nozzle ×4.0 energy, 50% smaller and Small for 5 s. A marble can use at most 3 different S.M.A.L.Z.s and never the same one twice, or it is destroyed. A marble that is already Small is upgraded ×4.0 as well and its Small time grows by 5 s (3 s left becomes 8 s). It can be turned to face any direction.',
     cmb: 'Upgrade: holds a marble still for 1 s and gives it +5 energy five times (+25), once per marble per Cambolizer. Marbles that arrive while it is busy pass through.',
     sgn: 'Upgrade: ×' + (1.15 + (M.upg - 1.05)).toFixed(2) + ' energy and a very fast shot out of the barrel, once per marble per Shotgun Upgrader. A marble can be shot by at most 3 different Shotguns.' };
@@ -8287,18 +8453,25 @@ function pieceInfo(t, ev) {
 }
 let pinfoEl = null;
 function hidePieceInfo() { if (pinfoEl) { pinfoEl.remove(); pinfoEl = null; } }
-function showPieceInfo(t, x, y, ev) {
+function showPieceInfo(t, x, y, ev, group) {
   hidePieceInfo();
   const q = pieceInfo(t, ev); if (!q.n) return;
   const el = document.createElement('div'); el.className = 'pinfo';
   el.innerHTML = '<b>' + q.n + '</b><p>' + q.d + '</p><div class="pe' + (q.up ? ' up' : '') + '">' + q.e + '</div>';
+  if (group && group.length > 1) {
+    const list = group.slice(); let armed = -1;
+    const box = document.createElement('div'); box.className = 'prebox';
+    const draw = () => { box.innerHTML = '<small>Save ' + list.length + ' selected pieces to preset</small><div>' + fPre.map((P, i) => '<button data-psave="' + i + '"' + (armed === i ? ' class="warn"' : '') + '>' + (armed === i ? 'Replace?' : i + 1 + (P ? ' •' : '')) + '</button>').join('') + '</div>'; };
+    box.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-psave]'); if (!b) return; const i = +b.dataset.psave; if (fPre[i] && armed !== i) { armed = i; draw(); sfx.ui(); return; } hidePieceInfo(); preSave(i, list); });
+    draw(); el.appendChild(box);
+  }
   document.body.appendChild(el); pinfoEl = el;
   const r = el.getBoundingClientRect();
   el.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 12)) + 'px'; el.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y + 12)) + 'px';
 }
 document.addEventListener('pointerdown', e => { if (pinfoEl && !e.target.closest('.pinfo')) hidePieceInfo(); }, true);
 document.addEventListener('keydown', () => hidePieceInfo(), true);
-document.addEventListener('contextmenu', e => { const b = e.target.closest && e.target.closest('.ftool[data-ftool]'); if (b && inFac) { e.preventDefault(); const k = b.dataset.ftool; if (k !== 'move' && k !== 'erase') showPieceInfo(k, e.clientX, e.clientY); } });
+document.addEventListener('contextmenu', e => { const b = e.target.closest && e.target.closest('.ftool[data-ftool]'); if (b && inFac) { e.preventDefault(); const k = b.dataset.ftool; if (k.indexOf('pre:') === 0) { const i = +k.slice(4); if (!b.disabled && preSelection().length >= 2) preAsk(i, !fPre[i] ? 'save' : preTouch() ? 'both' : 'over'); } else if (k !== 'move' && k !== 'erase') showPieceInfo(k, e.clientX, e.clientY); } });
 let fClearArm = false, fClearT = 0;
 function facClick(d) {   // a click on anything but "Clear all" disarms it
   const was = fClearArm;
@@ -8308,7 +8481,9 @@ function facClick(d) {   // a click on anything but "Clear all" disarms it
   return r;
 }
 function facClick0(d) {
-  if (d.ftool) { fTool = d.ftool; fRot &= rotMask(fTool); fMulti = []; if (fTool !== 'move') fSel = null; if (fTool !== 'move' && fTool !== 'erase') { hbPick(fTool); fDrawer = false; } fMenuClose(); fPanel(); sfx.ui(); return true; }
+  if (d.fpre !== undefined) { preToggle(); return true; }
+  if (d.ftool && d.ftool.indexOf('pre:') === 0) { preClick(+d.ftool.slice(4)); return true; }
+  if (d.ftool) { if (d.ftool !== 'move' && d.ftool !== 'erase') fPreMode = false; fTool = d.ftool; fRot &= rotMask(fTool); fMulti = []; if (fTool !== 'move') fSel = null; if (fTool !== 'move' && fTool !== 'erase') { hbPick(fTool); fDrawer = false; } fMenuClose(); fPanel(); sfx.ui(); return true; }
   if (d.fbuild !== undefined) { setBuild(!fbuild); return true; }
   if (d.fdrawer !== undefined) { fDrawer = !fDrawer; fPanel(); sfx.ui(); return true; }
   if (d.fmin !== undefined) { fMin = !fMin; fPanel(); sfx.ui(); return true; }
@@ -8425,8 +8600,9 @@ function fDraw(c, s, V) {
     else if (!fDrag && fTool === 'evc' && fStock('evc') > 0 && fEvTarget(fHover[0], fHover[1])) { const o = fEvTarget(fHover[0], fHover[1]); drawQ = Object.assign({}, o, { ev: 1 }); drawPiece(c, o.t, o.r, o.x * s, o.y * s, s, .75); drawQ = null; }
     else if (fDrag && fMergeTarget(fDrag.q.t, fHover[0], fHover[1])) { const o = fMergeTarget(fDrag.q.t, fHover[0], fHover[1]); drawPiece(c, 'al1', 0, o.x * s, o.y * s, s, .6); }
     else if (fDrag) { const ax = fHover[0] - (fDrag.from[0] - fDrag.q.x), ay = fHover[1] - (fDrag.from[1] - fDrag.q.y); if (fFits(fDrag.q.t, ax, ay, fDrag.q)) drawPiece(c, fDrag.q.t, fDrag.q.r, ax * s, ay * s, s, .6); }
+    else if (fTool.indexOf('pre:') === 0) preDrawGhost(c, s);
     else if (fMergeTarget(fTool, fHover[0], fHover[1]) && fStock(fTool) > 0) { const o = fMergeTarget(fTool, fHover[0], fHover[1]); drawPiece(c, 'al1', 0, o.x * s, o.y * s, s, .6); }
-    else if (fTool !== 'move' && fTool !== 'erase' && !fAtT(fTool, fHover[0], fHover[1])) { const fr = fRot & rotMask(fTool), dm = pdim(fTool, fr), ax = Math.min(fHover[0], GW - dm[0]), ay = Math.min(fHover[1], GH - dm[1]); if (fFits(fTool, ax, ay, null, fr)) { if (fTool === 'pdl') drawQ = { t: 'pdl', r: fr, x: ax, y: ay }; drawPiece(c, fTool, fRot & rotMask(fTool), ax * s, ay * s, s, .45); drawQ = null; } }
+    else if (fTool !== 'move' && fTool !== 'erase' && !fAtT(fTool, fHover[0], fHover[1])) { const fr = fTool === 'pdl' ? pdlRot(fRot) : fRot & rotMask(fTool), dm = pdim(fTool, fr), ax = Math.min(fHover[0], GW - dm[0]), ay = Math.min(fHover[1], GH - dm[1]); if (fFits(fTool, ax, ay, null, fr)) { if (fTool === 'pdl') drawQ = { t: 'pdl', r: fr, x: ax, y: ay }; drawPiece(c, fTool, fr, ax * s, ay * s, s, .45); drawQ = null; } }
     else if (fTool === 'erase' && fAtP(fHover[0], fHover[1])) { c.fillStyle = 'rgba(244,160,160,.4)'; c.fillRect(fHover[0] * s, fHover[1] * s, s, s); }
   }
   if (fCellSel) { c.fillStyle = 'rgba(240,106,175,.22)'; c.fillRect(fCellSel[0] * s, fCellSel[1] * s, s, s); c.strokeStyle = '#e0509a'; c.lineWidth = 2; c.setLineDash([5, 3]); c.strokeRect(fCellSel[0] * s + 1, fCellSel[1] * s + 1, s - 2, s - 2); c.setLineDash([]); }
@@ -8661,7 +8837,7 @@ function fDraw(c, s, V) {
         for (let a = 0; a < 10; a++) { const an = a * .6283 + .3, r0 = s * (.15 + .9 * ez) * big, r1 = r0 + s * .22 * k * big; c.beginPath(); c.moveTo(fx0 + Math.cos(an) * r0, fy0 + Math.sin(an) * r0); c.lineTo(fx0 + Math.cos(an) * r1, fy0 + Math.sin(an) * r1); c.stroke(); }
         continue;
       }
-      const pal = ({ dc: ['250,255,220', '190,240,40', '120,180,0', '225,255,120'], pb: ['225,236,255', '110,160,255', '40,80,230', '170,200,255'], pg: ['230,255,235', '90,230,140', '20,150,70', '160,255,190'], pk: ['255,240,248', '255,150,205', '210,70,140', '255,200,230'], po: ['255,244,225', '255,170,70', '220,100,0', '255,210,130'], rs: ['255,245,220', '255,170,60', '220,100,0', '255,210,130'], hv: ['255,240,246', '255,120,160', '200,30,80', '255,190,210'], ic: ['245,252,255', '160,210,255', '90,150,240', '210,235,255'], ml: ['255,245,220', '255,190,90', '230,120,20', '255,220,150'], dv: ['255,235,235', '255,50,70', '150,0,30', '255,160,170'], cg: ['230,255,240', '34,224,122', '0,120,60', '150,255,200'], ck: ['255,253,228', '255,226,110', '40,70,170', '255,246,170'] })[f.k] || ['235,250,255', '90,190,255', '40,110,255', '160,225,255'];
+      const pal = ({ dc: ['250,255,220', '190,240,40', '120,180,0', '225,255,120'], pb: ['225,236,255', '110,160,255', '40,80,230', '170,200,255'], pg: ['230,255,235', '90,230,140', '20,150,70', '160,255,190'], pk: ['255,240,248', '255,150,205', '210,70,140', '255,200,230'], pd: ['255,232,236', '255,70,105', '160,10,45', '255,170,185'], po: ['255,244,225', '255,170,70', '220,100,0', '255,210,130'], rs: ['255,245,220', '255,170,60', '220,100,0', '255,210,130'], hv: ['255,240,246', '255,120,160', '200,30,80', '255,190,210'], ic: ['245,252,255', '160,210,255', '90,150,240', '210,235,255'], ml: ['255,245,220', '255,190,90', '230,120,20', '255,220,150'], dv: ['255,235,235', '255,50,70', '150,0,30', '255,160,170'], cg: ['230,255,240', '34,224,122', '0,120,60', '150,255,200'], ck: ['255,253,228', '255,226,110', '40,70,170', '255,246,170'] })[f.k] || ['235,250,255', '90,190,255', '40,110,255', '160,225,255'];
       const bg = c.createRadialGradient(fx0, fy0, 0, fx0, fy0, s * (.4 + 1.3 * ez)); bg.addColorStop(0, 'rgba(' + pal[0] + ',' + .85 * k + ')'); bg.addColorStop(.35, 'rgba(' + pal[1] + ',' + .5 * k + ')'); bg.addColorStop(1, 'rgba(' + pal[2] + ',0)');
       c.fillStyle = bg; c.beginPath(); c.arc(fx0, fy0, s * (.4 + 1.3 * ez), 0, 7); c.fill();
       c.strokeStyle = 'rgba(' + pal[3] + ',' + k + ')'; c.lineWidth = Math.max(1.5, s * .05 * k); c.beginPath(); c.arc(fx0, fy0, s * (.2 + 1.1 * ez), 0, 7); c.stroke();
@@ -8783,10 +8959,12 @@ function facHot() {
   dr.innerHTML = fDrawer ? '<div class="ftools">' + facOwned().map(t => tool(t)).join('') + '</div>' + (fOwnedAny() ? '' : '<p class="fhint">You have no factory pieces yet. Buy Ramps, Platforms and more at the shop by the door.</p>') : '';
   dr.classList.toggle('on', fDrawer); dr.scrollTop = keep;
   const slot = (k, ic, label, key) => '<button class="ftool' + (fTool === k ? ' on' : '') + '" data-ftool="' + k + '"' + (run ? ' disabled' : '') + ' title="' + label + '"><b class="ti">' + ic + '</b><i class="hk">' + key + '</i><span>' + label + '</span></button>';
-  $('#fhot').innerHTML = slot('move', SELICON, 'Select+', 1) + slot('erase', '✕', 'Erase', 2) + hbar.map((t, i) => tool(t, i + 3)).join('') + '<button class="fmore" data-fdrawer title="All pieces">' + (fDrawer ? '▼' : '▲') + '<span>All</span></button>';
+  $('#fhot').innerHTML = slot('move', SELICON, 'Select+', 1) + slot('erase', '✕', 'Erase', 2) + (fPreMode ? fPre.map((P, i) => '<button class="ftool fpre' + (fTool === 'pre:' + i ? ' on' : '') + (P ? (preShort(P) ? ' short' : '') : ' empty') + '" data-ftool="pre:' + i + '"' + (run ? ' disabled' : '') + ' title="' + (P ? 'Preset ' + (i + 1) + ': ' + P.l.length + ' pieces' : 'Preset ' + (i + 1) + ' (empty)') + '">' + (P ? '<canvas data-pre="' + i + '" width="72" height="72"></canvas><span class="own">' + P.l.length + '</span>' : '<b class="ti">＋</b>') + '<i class="hk">' + (i + 3) + '</i><span>Preset ' + (i + 1) + '</span></button>').join('') : hbar.map((t, i) => tool(t, i + 3)).join('')) + '<button class="fmore" data-fdrawer title="All pieces">' + (fDrawer ? '▼' : '▲') + '<span>All</span></button>';
+  if (fPreMode) document.querySelectorAll('canvas[data-pre]').forEach(cv => { const P = fPre[+cv.dataset.pre]; if (P) prePaint(cv, P); });
   const hb = (d, ic, label, n) => '<button class="fact" data-' + d + (run || !n ? ' disabled' : '') + ' title="' + label + '">' + ic + '<span>' + label + '</span></button>';
   $('#fundo').innerHTML = hb('fundo', '↶', 'Undo', fUndo.length) + hb('fredo', '↷', 'Redo', fRedo.length);
   $('#facts').innerHTML = '<button class="fact' + (fHelp ? ' on' : '') + '" data-fhelp>❔<span>Controls</span></button>' +
+    '<button class="fact' + (fPreMode ? ' on' : '') + '" data-fpre' + (run ? ' disabled' : '') + ' title="Factory presets (Q)">▦<span>Presets</span></button>' +
     (fMulti.length && !run ? '<button class="fact" data-fdelsel>✕<span>Remove ' + fMulti.length + '</span></button>' : '') +
     '<button class="fact' + (fClearArm ? ' warn' : '') + '" data-fclear' + (run ? ' disabled' : '') + '>🗑<span>' + (fClearArm ? 'Sure?' : 'Clear all') + '</span></button>' +
     '<button class="fact exit" data-fbuild>🚶<span>Explore</span></button>';
@@ -8794,8 +8972,8 @@ function facHot() {
 }
 function facHelpDraw() {   // the controls guide: plain text in the bottom right corner
   const el = $('#fhelp'), mob = settings.mode === 'mobile';
-  const build = mob ? [['Tap a tile', 'place the picked piece'], ['Drag a piece', 'move it (Select+)'], ['Drag empty space', 'move the camera'], ['Double tap, then drag', 'Select+: select several'], ['Tap a selected piece', 'rotate, flip or change fragrance'], ['Hold an empty tile', 'piece menu (Select+)'], ['Hold a piece', 'see what it does'], ['Two fingers', 'move and zoom the camera'], ['+ / −', 'zoom'], ['▲ All', 'every piece you own'], ['↶ ↷', 'undo · redo (10 steps)']]
-    : [['Click', 'place, or use the tool'], ['Drag a piece', 'move it'], ['Drag empty space', 'move the camera'], ['Shift + drag', 'select several'], ['Click a selected piece', 'rotate, flip or change fragrance'], ['R', 'rotate'], ['Delete', 'remove selected'], ['Ctrl+Z · Ctrl+Y', 'undo · redo'], ['Right-click a piece', 'see what it does'], ['Right-drag / WASD', 'move the camera'], ['Scroll', 'zoom'], ['1 · 2 · 3–7', 'Select+ · Erase · pieces'], ['Esc', 'back'], ['F', 'explore']];
+  const build = mob ? [['Tap a tile', 'place the picked piece'], ['Drag a piece', 'move it (Select+)'], ['Drag empty space', 'move the camera'], ['Double tap, then drag', 'Select+: select several'], ['Tap a selected piece', 'rotate, flip or change fragrance'], ['Hold an empty tile', 'piece menu (Select+)'], ['Hold a piece', 'see what it does'], ['Two fingers', 'move and zoom the camera'], ['+ / −', 'zoom'], ['▲ All', 'every piece you own'], ['▦ Presets', 'show your 5 saved layouts'], ['Hold a selected piece', 'save the selection as a preset'], ['↶ ↷', 'undo · redo (10 steps)']]
+    : [['Click', 'place, or use the tool'], ['Drag a piece', 'move it'], ['Drag empty space', 'move the camera'], ['Shift + drag', 'select several'], ['Shift + click', 'add or remove one'], ['E', 'all pieces'], ['Q', 'factory presets'], ['Right-click a selection', 'save it as a preset'], ['Click a selected piece', 'rotate, flip or change fragrance'], ['R', 'rotate'], ['Delete', 'remove selected'], ['Ctrl+Z · Ctrl+Y', 'undo · redo'], ['Right-click a piece', 'see what it does'], ['Right-drag / WASD', 'move the camera'], ['Scroll', 'zoom'], ['1 · 2 · 3–7', 'Select+ · Erase · pieces or presets'], ['Esc', 'back'], ['F', 'explore']];
   const walk = mob ? [['Hold screen edges', 'walk'], ['Hold FLY', 'rise'], ['Hold a piece', 'see what it does'], ['Shop / Exit button', 'use it']]
     : [['A / D', 'walk'], ['W / Space', 'fly'], ['S', 'drop faster'], ['E', 'shop / leave'], ['Right-click a piece', 'see what it does'], ['F', 'build mode']];
   const list = (t, a) => '<h4>' + t + '</h4>' + a.map(r => '<div><b>' + r[0] + '</b> ' + r[1] + '</div>').join('');
@@ -8837,8 +9015,14 @@ function facDown(e) {
   const desk = e.pointerType === 'mouse' && settings.mode !== 'mobile', pan = o => { fPan = Object.assign({ x: e.clientX, y: e.clientY, cx: facCam.x, cy: facCam.y, btn: 0, moved: false, slop: e.pointerType === 'touch' ? 10 : 5 }, o); };
   const hold = fn => { if (fLP) clearTimeout(fLP.t); fLP = { x: e.clientX, y: e.clientY, t: setTimeout(() => { fLP = null; fBox = null; fDrag = null; fPan = null; fPanel(); fn(); if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) {} }, 480) }; };
   if (fTool === 'erase') { if (q) fRemove(q); else pan(); return; }
+  if (fTool.indexOf('pre:') === 0) { const [u, v] = roomAt(e.clientX, e.clientY); fHover = c; pan({ place: c, locked: !c && u >= 0 && u < FW && v >= 0 && v < FH }); return; }
   if (fTool === 'move') {
-    if (q && fMulti.includes(q)) { fDrag = { q, from: c, group: fMulti.slice() }; return; }   // grab the whole selection
+    if (q && e.shiftKey && e.pointerType !== 'touch') {   // Shift+click: add the piece to the selection, or take it out
+      const set = fMulti.length ? fMulti.slice() : fSel && fLay.indexOf(fSel) >= 0 ? [fSel] : [], at = set.indexOf(q);
+      if (at >= 0) set.splice(at, 1); else set.push(q);
+      fSel = set.length === 1 ? set[0] : null; fMulti = set.length > 1 ? set : []; fPanel(); sfx.ui(); return;
+    }
+    if (q && fMulti.includes(q)) { fDrag = { q, from: c, group: fMulti.slice() }; if (mob) { const g = fMulti.slice(); hold(() => showPieceInfo(q.t, e.clientX, e.clientY, q.ev, g)); } return; }   // grab the whole selection
     if (q) { fMulti = []; fDrag = { q, from: c, was: fSel === q }; fSel = q; fPanel(); if (mob) hold(() => showPieceInfo(q.t, e.clientX, e.clientY, q.ev)); return; }
     if (desk && !e.shiftKey) { pan({ desel: true }); return; }
     if (!desk) {   // touch: a plain drag moves the camera; a second tap within 0.4 s of the last one starts a selection box when dragged
@@ -8886,7 +9070,7 @@ function facUp(e, cancelled) {
       else if (P.locked) toast('That part of the Factory is locked: expand it at the shop');
       else if (P.desel) { fSel = null; fMulti = []; if (P.tap) fTap = { t: performance.now(), x: e.clientX, y: e.clientY }; fPanel(); }
     }
-    if (!cancelled && !P.moved && P.btn === 2) { const c = facCell(e.clientX, e.clientY), q = c && fAtP(c[0], c[1]); if (q) showPieceInfo(q.t, e.clientX, e.clientY, q.ev); else hidePieceInfo(); }
+    if (!cancelled && !P.moved && P.btn === 2) { const c = facCell(e.clientX, e.clientY), q = c && fAtP(c[0], c[1]); if (q) showPieceInfo(q.t, e.clientX, e.clientY, q.ev, fbuild && !facBusy() && fMulti.includes(q) ? fMulti : null); else hidePieceInfo(); }
     return;
   }
   if (e.pointerType === 'touch') fHover = null;
@@ -8918,10 +9102,12 @@ function facKeyDown(e) {   // returns true when the key is used up here
   if (c === 'KeyF') { if (!e.repeat) setBuild(!fbuild); return true; }
   if (c === 'KeyT' || c === 'KeyC' || c === 'KeyI') return true;
   if (!fbuild) { if (c === 'KeyS' || c === 'ArrowDown') { fk.down = 1; e.preventDefault(); return true; } return c === 'Digit1' || c === 'Digit2'; }
-  if (c === 'KeyE') return true;
+  if (c === 'KeyE') { if (!e.repeat && !facBusy()) { fDrawer = !fDrawer; fMenuClose(); fPanel(); sfx.ui(); } return true; }
+  if (c === 'KeyQ') { if (!e.repeat && !facBusy()) preToggle(); return true; }
   if (facKey(e)) { e.preventDefault(); return true; }
   if (c === 'Escape') { if (document.getElementById('fmenu')) fMenuClose(); else if (fDrawer) { fDrawer = false; fPanel(); } else if (fSel || fMulti.length || fTool !== 'move') { fSel = null; fMulti = []; fTool = 'move'; fPanel(); } else setBuild(false); return true; }
   if (c === 'Digit1' || c === 'Digit2') { if (!facBusy()) { fTool = c === 'Digit1' ? 'move' : 'erase'; if (fTool === 'erase') fSel = null; fMulti = []; fPanel(); sfx.ui(); } return true; }
+  if (/^Digit[3-7]$/.test(c) && fPreMode) { if (!facBusy()) preClick(+c[5] - 3); return true; }
   if (/^Digit[3-7]$/.test(c)) { const t = hbar[+c[5] - 3]; if (t && !facBusy() && (t === 'in' || t === 'out' || fStock(t) > 0)) { hbUse[t] = hbSeq++; fTool = t; fRot &= rotMask(t); fSel = null; fMulti = []; fPanel(); sfx.ui(); } return true; }
   const d = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' }[c];
   if (d) { fk[d] = 1; e.preventDefault(); return true; }
