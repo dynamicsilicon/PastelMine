@@ -671,6 +671,44 @@ body.fbuild #toast{bottom:212px}
 body.fbuild .fchip{left:12px;transform:none;top:116px}}
 body.fx-med *,body.fx-low *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.an-med .sweep,body.an-med .pulse,body.an-med .gipshine,body.an-low .sweep,body.an-low .pulse,body.an-low .tw,body.an-low .gipshine,body.an-low .gipglow,body.an-low #prompt{animation:none!important}
+.plim{display:block;margin-top:5px}
+#bgfx{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden}
+#bgfx>*{position:absolute}
+#bgfx .bgdim{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(60,36,6,.72),rgba(3,2,5,.94));animation:bgdim 15.4s ease both}
+@keyframes bgdim{0%{opacity:0}6%,60%{opacity:1}100%{opacity:0}}
+#bgfx .bgpour{inset:0;animation:bgpour 3.2s cubic-bezier(.6,0,.35,1) both}
+@keyframes bgpour{0%{transform:translateY(112%)}38%,52%{transform:translateY(0)}100%{transform:translateY(-125%)}}
+#bgfx .bgpour div{position:absolute;inset:-8% -4%;background:linear-gradient(115deg,#020203 20%,#2a2530 38%,#050406 46%,#6a4a10 54%,#060507 62%,#000);border-radius:46% 54% 40% 60%/7% 6% 8% 7%;box-shadow:0 0 0 .6vmin #f2b52a,0 0 0 1.1vmin #6a4306,0 0 7vmin 2vmin rgba(255,190,50,.75)}
+#bgfx .bgbm{top:-10%;width:18vw;height:130%;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,220,120,.6),rgba(255,190,40,0) 82%);transform-origin:50% 0;opacity:0;animation:bgbm 9s ease-in-out both}
+@keyframes bgbm{0%{opacity:0;transform:rotate(-24deg)}12%{opacity:.9}35%{transform:rotate(20deg)}60%{transform:rotate(-14deg)}85%{opacity:.8}100%{opacity:0;transform:rotate(12deg)}}
+#bgfx .bgau{left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;width:max-content;max-width:96vw;opacity:0;animation:bgau 5s 1.7s ease both}
+@keyframes bgau{0%{opacity:0;scale:.6}8%,90%{opacity:1;scale:1}100%{opacity:0;scale:1.5}}
+#bgfx .bgau small{display:block;color:#d9b15a;font-weight:800;letter-spacing:.3em;font-size:13px}
+#bgfx .bgbid{display:block;font-size:min(12vw,96px);font-weight:900;line-height:1.1;color:#ffe9a8;text-shadow:0 0 18px #f2a818,0 3px 0 #6a4306;font-variant-numeric:tabular-nums}
+#bgfx .bgbid.hit{animation:bghit .24s ease-out}@keyframes bghit{0%{transform:scale(1.28);color:#fff}100%{transform:scale(1)}}
+#bgfx .bgau i{display:block;color:#fff3cc;font-style:normal;font-weight:900;letter-spacing:.42em;font-size:15px}
+#bgfx .bgsold{position:absolute;left:50%;top:50%;font-style:normal;font-weight:900;font-size:min(13vw,88px);color:#ff5a3c;border:6px solid #ff5a3c;border-radius:14px;padding:0 22px;background:rgba(8,4,4,.85);opacity:0;transform:translate(-50%,-50%) rotate(-12deg);animation:bgsold .8s 4.3s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes bgsold{0%{opacity:0;scale:3.4}45%,100%{opacity:1;scale:1}}
+#bgfx .bgfl{inset:0;background:radial-gradient(circle at 50% 45%,#fff,#ffd45e 30%,rgba(255,170,20,0) 75%);opacity:0;animation:bgfl 1.4s 6.4s ease-out both}
+@keyframes bgfl{0%{opacity:0}6%{opacity:1}100%{opacity:0}}
+#bgfx .bgrg{left:50%;top:45%;width:24vmin;height:24vmin;margin:-12vmin;border:6px solid #ffd45e;border-radius:38% 62% 52% 48%/55% 42% 58% 45%;box-shadow:0 0 22px #f2a818,inset 0 0 22px #f2a818;opacity:0;animation:bgrg 1.6s ease-out both}
+@keyframes bgrg{0%{opacity:1;transform:scale(.2) rotate(0)}100%{opacity:0;transform:scale(8) rotate(70deg)}}
+#bgfx .bgvn{inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px #ffb41f)}
+#bgfx .bgvn path{fill:none;stroke:#ffd45e;stroke-width:.55px;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:bgvn 4.2s ease-out forwards}
+@keyframes bgvn{0%{opacity:1;stroke-dashoffset:100}16%{stroke-dashoffset:0}60%{opacity:.8;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+#bgfx .bgrain{inset:0}
+#bgfx .bgrain u{position:absolute;top:-10%;text-decoration:none;opacity:0;animation:bgfall linear 1 both}
+#bgfx .bgrain svg{width:100%;height:100%;display:block}
+#bgfx .bgrain .nug{background:linear-gradient(135deg,#5a5462,#0b0a0e 45%,#000 70%,#f2b52a);clip-path:polygon(36% 4%,64% 0,75% 14%,95% 22%,100% 50%,90% 60%,96% 80%,76% 94%,54% 90%,34% 98%,10% 86%,6% 66%,0 50%,8% 24%,24% 20%)}
+#bgfx .bgrain .fl{background:radial-gradient(circle at 35% 35%,#fff,#ffd45e 45%,#b87a10);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes bgfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(125vh) rotate(540deg)}}
+#bgfx .bgbn{left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:92vw;text-align:center;background:rgba(8,6,10,.94);border-radius:18px;padding:18px 44px;box-shadow:0 0 0 3px #f2b52a,0 0 0 7px #120d05,0 0 0 9px #b87a10,0 0 60px 14px rgba(255,180,30,.55);opacity:0;animation:bgbn 8.4s 6.9s ease both}
+@keyframes bgbn{0%{opacity:0;scale:.3}7%{opacity:1;scale:1.12}11%,90%{opacity:1;scale:1}100%{opacity:0;scale:1.06}}
+#bgfx .bgbn small{display:block;font-size:12px;letter-spacing:.3em;color:#f6d88a;font-weight:800}
+#bgfx .bgbn .oic{display:grid;place-items:center;margin:4px 0;filter:drop-shadow(0 0 12px #ffc63a) drop-shadow(0 0 28px #f2a818)}
+#bgfx .bgbn b{display:block;font-size:min(13vw,64px);line-height:1.15;font-weight:900;background:linear-gradient(100deg,#8a5a0a,#ffd45e 25%,#fff8dc 38%,#f2a818 52%,#ffd45e 70%,#fff8dc 82%,#b87a10);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bgshine 2.2s linear infinite}
+@keyframes bgshine{from{background-position:220% 0}to{background-position:0 0}}
+#bgfx .bgbn i{display:block;font-size:12px;color:#ffeec2;font-style:normal;font-weight:700}
 </style>
 </head>
 <body>
@@ -713,7 +751,7 @@ body.an-med .sweep,body.an-med .pulse,body.an-med .gipshine,body.an-low .sweep,b
 
 /* ---------- constants ---------- */
 const XO = 100, W = 240 + XO * 2, H = 8100, SURF = 32, SHOPX = 120 + XO, ENX = 108 + XO, FACX = 132 + XO, ELX = 114 + XO;   // XO: blocks added on each side. terrain is generated from x - XO, so the original 240 columns are unchanged
-const T = { AIR:0, GRASS:1, DIRT:2, STONE:3, COAL:4, COPPER:5, IRON:6, GOLD:7, GEM:8, BED:9, SAPPHIRE:10, EMERALD:11, OPAL:12, AMETHYST:13, JADE:14, TOPAZ:15, DIAMOND:16, MOONSTONE:17, GARNET:18, CHEST:19, IOLITE:20, KUNZITE:21, CHEST2:22, CHEST3:23, CHEST4:24, ANDALUSITE:25, DIOPSIDE:26, RHODOLITE:27, CAMBOLITE:28, AZURITE:29, CHEST5:30, ACHROITE:31, CHRYSOBERYL:32, BLACKZIRCONIA:33, DIASPORE:34, ALEXANDRITE:35, RICHTERITE:36, SODALITE:37, SPHALERITE:38, ADULARIA:39, BLOODDIAMOND:40, CHROMTOURMALINE:41, CLINOZOISITE:42, HAUYNE:43, PAINITE:44, AMMOLITE:45, CHANGLITE:46, SHOREONIA:47, CHISALINE:48, DENIALITE:49, LILYSTONE:50, STELLARITE:51, HIKARIA:52, TAIRITSUNIA:53, DANJINITE:54, XIALITE:55, AEROLITE:56, FEMTONIUM:57, LUCILLIA:58, KANAMORIA:59, EPHEMERIUM:60, QINGXIAONIA:61, MIQQLITE:62, AUGUSTIA:63, IUNONIA:64, GORDIANE:65 };
+const T = { AIR:0, GRASS:1, DIRT:2, STONE:3, COAL:4, COPPER:5, IRON:6, GOLD:7, GEM:8, BED:9, SAPPHIRE:10, EMERALD:11, OPAL:12, AMETHYST:13, JADE:14, TOPAZ:15, DIAMOND:16, MOONSTONE:17, GARNET:18, CHEST:19, IOLITE:20, KUNZITE:21, CHEST2:22, CHEST3:23, CHEST4:24, ANDALUSITE:25, DIOPSIDE:26, RHODOLITE:27, CAMBOLITE:28, AZURITE:29, CHEST5:30, ACHROITE:31, CHRYSOBERYL:32, BLACKZIRCONIA:33, DIASPORE:34, ALEXANDRITE:35, RICHTERITE:36, SODALITE:37, SPHALERITE:38, ADULARIA:39, BLOODDIAMOND:40, CHROMTOURMALINE:41, CLINOZOISITE:42, HAUYNE:43, PAINITE:44, AMMOLITE:45, CHANGLITE:46, SHOREONIA:47, CHISALINE:48, DENIALITE:49, LILYSTONE:50, STELLARITE:51, HIKARIA:52, TAIRITSUNIA:53, DANJINITE:54, XIALITE:55, AEROLITE:56, FEMTONIUM:57, LUCILLIA:58, KANAMORIA:59, EPHEMERIUM:60, QINGXIAONIA:61, MIQQLITE:62, AUGUSTIA:63, IUNONIA:64, GORDIANE:65, BLACKGOLD:70 };
 const INFO = [
   null,
   { n:'Grass',   c:'#bfe3c6', h:.3 },
@@ -816,7 +854,8 @@ INFO[66] = { n:'Titania', c:SC, o:'#2d4863', lt:'#86a9cc', dk:'#08111d', s:'wave
 INFO[67] = { n:'Kumoria', c:SC, o:'#9ca2ad', lt:'#eef0f4', dk:'#4a4f59', s:'golden', tier:2, h:92, glow:'#cfd3da', eg:'#c3c8d0', big:1.55, grad:['#eef0f4', '#a2a8b3', '#4a4f59'], gs:.5, line:'#d7dce6', nw:'km', rd:1, sh:1, blk:['#2f3238', '#555a63'], bx:'km', bd:'rgba(205,208,215,.96)', far:'#43474f' };
 INFO[68] = { n:'Muninite', c:SC, o:'#7b22e6', lt:'#c98bff', dk:'#2f0d6b', s:'oct8', tier:2, h:96, glow:'#b04cff', eg:'#9a3cff', big:1.55, grad:['#c98bff', '#7b22e6', '#2f0d6b'], gs:.5, line:'#e6d0ff', nw:'mn', rd:1, sh:2, blk:['#16052e', '#3a0f78'], bx:'mn', bd:'rgba(205,215,235,.98)', far:'#2a0b58' };
 INFO[69] = { n:'Serendipia', c:SC, o:'#2fe06a', lt:'#e4ffcf', dk:'#0a5a2a', s:'clover', tier:2, h:100, glow:'#3dff7a', eg:'#2ee86a', big:1.55, grad:['#eaffd8', '#4fe86e', '#0b8a3c'], gs:.5, line:'#d8ffd0', nw:'sd', rd:1, sh:2, blk:['#2f8b42', '#075324'], bx:'sd', bd:'rgba(90,255,140,.98)', far:'#0a3a1c' };
-const ORES = [4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69];
+INFO[70] = { n:'Black Gold', c:SC, o:'#15131a', lt:'#ffe9a8', dk:'#000000', s:'nugget', tier:2, h:106, glow:'#ffc63a', eg:'#f5b81f', big:1.38, grad:['#4a4652', '#15131a', '#020203'], gs:.5, line:'#f2c14e', nw:'bg', rd:1, sh:2, blk:['#140d0b', '#2a150f'], bx:'bg', bd:'rgba(255,200,70,.98)', far:'#1a0f0a' };
+const ORES = [4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70];
 const isOre = t => ORES.indexOf(t) >= 0;
 const COST_PICK = [50, 160, 400, 1000, 2400, 4800, 10000, 22000, 44000, 88000, 176000, 352000, 704000, 1400000, 2200000, 3600000, 5700000, 9200000, 15000000, 23000000, 38000000, 60000000, 96000000, 150000000, 250000000, 390000000, 630000000, 1000000000, 1600000000, 2600000000].map(d => d * 100);   // cents, Lv2 to Lv31 (dig speed ×7.0 at the top). all upgrade prices are double what they used to be
 const PICK_GP = [0, 0, 0, 1500, 3000, 6000, 12000, 24000, 48000, 96000, 192000, 384000, 768000, 1536000, 2500000, 3900000, 6300000, 10000000, 16000000, 26000000, 41000000, 66000000, 110000000, 170000000, 270000000, 430000000, 690000000, 1100000000, 1800000000, 2800000000];                        // Gem Power on top of the money, from Lv5 onward
@@ -829,13 +868,13 @@ const COST_LAMP = [60, 200, 600, 1600].map(d => d * 100);
 const PRICE = { 2: 2, 3: 5, 4: 200, 5: 500, 6: 1000, 7: 2500, 8: 3000,
   10: 5000, 11: 8000, 12: 12500, 13: 15000, 14: 20000, 15: 30000, 16: 50000, 17: 75000, 18: 112500, 20: 187500, 21: 250000,
   25: 300000, 26: 430000, 27: 630000, 28: 920000, 29: 1350000, 31: 1850000, 32: 2500000, 33: 3350000, 34: 4500000,
-  35: 6000000, 36: 8000000, 37: 10800000, 38: 14500000, 39: 17500000, 40: 20000000, 41: 24000000, 42: 27500000, 43: 31500000, 44: 42500000, 45: 62500000, 46: 85000000, 47: 115000000, 48: 155000000, 49: 210000000, 50: 280000000, 51: 400000000, 52: 520000000, 53: 700000000, 54: 950000000, 55: 1300000000, 56: 1750000000, 57: 2300000000, 58: 3100000000, 59: 4500000000, 60: 6200000000, 61: 8500000000, 62: 11500000000, 63: 15500000000, 64: 21000000000, 65: 30000000000, 66: 40000000000, 67: 54000000000, 68: 72000000000, 69: 95000000000 };   // sell price per block, in cents
+  35: 6000000, 36: 8000000, 37: 10800000, 38: 14500000, 39: 17500000, 40: 20000000, 41: 24000000, 42: 27500000, 43: 31500000, 44: 42500000, 45: 62500000, 46: 85000000, 47: 115000000, 48: 155000000, 49: 210000000, 50: 280000000, 51: 400000000, 52: 520000000, 53: 700000000, 54: 950000000, 55: 1300000000, 56: 1750000000, 57: 2300000000, 58: 3100000000, 59: 4500000000, 60: 6200000000, 61: 8500000000, 62: 11500000000, 63: 15500000000, 64: 21000000000, 65: 30000000000, 66: 40000000000, 67: 50000000000, 68: 63000000000, 69: 79500000000, 70: 100000000000 };   // sell price per block, in cents
 const money = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const REACH = 5;
 // everything gets tougher with depth: 1.5x from 500 m, 2x from 1000 m, 2.75x from 1500 m, 3.5x from 2000 m
-const TIER_D = [0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000];   // where each toughness layer starts
-const stoneTier = d => d >= 7000 ? 11 : d >= 6000 ? 10 : d >= 5000 ? 9 : d >= 4000 ? 8 : d >= 3500 ? 7 : d >= 3000 ? 6 : d >= 2500 ? 5 : d >= 2000 ? 4 : d >= 1500 ? 3 : d >= 1000 ? 2 : d >= 500 ? 1 : 0;
-const STONE_MUL = [1, 1.5, 2, 2.75, 3.5, 4.5, 6, 8, 10, 12.5, 15, 17.5], STONE_COLS = ['#cdd1e6', '#bfc2de', '#aeb1d3', '#9fa3c9', '#9094bd', '#8085ad', '#6f749d', '#5b608c', '#434872', '#363a62', '#363a62', '#222542'];
+const TIER_D = [0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8000];   // where each toughness layer starts
+const stoneTier = d => d >= 8000 ? 12 : d >= 7000 ? 11 : d >= 6000 ? 10 : d >= 5000 ? 9 : d >= 4000 ? 8 : d >= 3500 ? 7 : d >= 3000 ? 6 : d >= 2500 ? 5 : d >= 2000 ? 4 : d >= 1500 ? 3 : d >= 1000 ? 2 : d >= 500 ? 1 : 0;
+const STONE_MUL = [1, 1.5, 2, 2.75, 3.5, 4.5, 6, 8, 10, 12.5, 15, 17.5, 20], STONE_COLS = ['#cdd1e6', '#bfc2de', '#aeb1d3', '#9fa3c9', '#9094bd', '#8085ad', '#6f749d', '#5b608c', '#434872', '#363a62', '#363a62', '#222542', '#17131f'];
 const dmg = new Map();   // blocks cracked by a Blast: key -> how much of the block is already mined (0..1). Not saved: only whether a block is mined is.
 const dmgKey = (x, y) => x * 65536 + y, dmgStage = f => Math.min(3, Math.max(1, Math.floor(f * 4)));
 const hardAt = (x, y, t) => INFO[t].h * STONE_MUL[stoneTier(y - (surf[x] || SURF))];   // everything below a threshold is tougher, ore included
@@ -862,7 +901,7 @@ const BUILDINGS = [
   { id: 'reset', x: 126 + XO, hw: 1, label: 'Reset mine',  sign: 'RESET',   roof: '#ffc98a', body: '#fdf0e0', door: '#bfe3c6' },
   { id: 'fact', x: FACX,  label: 'Enter factory',  sign: 'FACTORY', roof: '#f4b6d6', body: '#fbe6ef', door: '#d7c9ee' }
 ];
-const ELD = [1000, 2000, 3000, 4000, 5000, 6000, 7000];   // the elevator stops underground, in metres below the surface
+const ELD = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000];   // the elevator stops underground, in metres below the surface
 const MELEV = ELD.map((d, i) => ({ id: 'elev', x: ELX, depth: d, lvl: i + 1, label: 'Take the elevator', sign: 'ELEVATOR' }));
 const ALLB = BUILDINGS.concat(MELEV), gyOf = b => surf[b.x] + (b.depth || 0);   // gyOf: the row of a building's ground (the top of its foundation)
 const locked = (x, y) => { for (const b of ALLB) { const g = gyOf(b); if (x >= b.x - (b.hw || 2) && x <= b.x + (b.hw || 2) && y >= g && y <= g + 2) return true; } return false; };
@@ -951,9 +990,9 @@ const NEW_ORES = [   // [id, first depth, peak chance per block]. every ore past
   [31, 1195, .0010], [32, 1260, .0009], [33, 1325, .0008], [34, 1390, .0007],
   [35, 1455, .0006], [36, 1520, .0005], [37, 1585, .0004], [38, 1650, .0003], [39, 1715, .0003], [40, 1780, .0003]
 ].map(o => [o[0], Math.round(o[1] * 1.3 * (o[0] >= 18 && o[0] !== 19 && o[0] !== 22 && o[0] !== 23 && o[0] !== 24 ? 1.4 : 1)), o[2]])   // Garnet and rarer start another 1.4x deeper
-  .concat([[41, 3390, .0003], [42, 3540, .00028], [43, 3690, .00026], [44, 3845, .00026], [45, 4000, .0004], [46, 4182, .0003], [47, 4364, .00028], [48, 4547, .00026], [49, 4729, .0002], [50, 4911, .00018], [51, 5000, .00016], [52, 5141, .00014], [53, 5270, .00013], [54, 5360, .00012], [55, 5480, .00011], [56, 5600, .0001], [57, 5750, .0001], [58, 5897, .00009], [59, 6000, .0003], [60, 6167, .00028], [61, 6333, .00026], [62, 6500, .00024], [63, 6667, .00022], [64, 6833, .0002], [65, 7000, .00018], [66, 7175, .00016], [67, 7365, .00014], [68, 7565, .00012], [69, 7777, .00011]]);   // the last eight are placed by their real depth: Ammolite is the first ore below 4000 m, then Changlite, Shoreonia and Chisaline
+  .concat([[41, 3390, .0003], [42, 3540, .00028], [43, 3690, .00026], [44, 3845, .00026], [45, 4000, .0004], [46, 4182, .0003], [47, 4364, .00028], [48, 4547, .00026], [49, 4729, .0002], [50, 4911, .00018], [51, 5000, .00016], [52, 5141, .00014], [53, 5270, .00013], [54, 5360, .00012], [55, 5480, .00011], [56, 5600, .0001], [57, 5750, .0001], [58, 5897, .00009], [59, 6000, .0003], [60, 6167, .00028], [61, 6333, .00026], [62, 6500, .00024], [63, 6667, .00022], [64, 6833, .0002], [65, 7000, .00018], [66, 7175, .00016], [67, 7365, .00014], [68, 7565, .00012], [69, 7777, .00011], [70, 8000, .0001]]);   // the last eight are placed by their real depth: Ammolite is the first ore below 4000 m, then Changlite, Shoreonia and Chisaline
 // ores grow in veins. average blocks per vein: big for the common ores, down to 1-2 for the rarest
-const VEIN = { 4: 7, 5: 6, 6: 5, 7: 4, 8: 3.5, 10: 3, 11: 3, 12: 2.5, 13: 2.5, 14: 2, 15: 2, 16: 2, 17: 1.6, 18: 1.6, 20: 1.5, 21: 1.5, 25: 1.3, 26: 1.3, 27: 1.2, 28: 1.2, 29: 1.1, 31: 1.1, 32: 1.1, 33: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1, 41: 1, 42: 1, 43: 1, 44: 1, 45: 1, 46: 1, 47: 1, 48: 1, 49: 1, 50: 1, 51: 1, 52: 1, 53: 1, 54: 1, 55: 1, 56: 1, 57: 1, 58: 1, 59: 1, 60: 1, 61: 1, 62: 1, 63: 1, 64: 1, 65: 1, 66: 1, 67: 1, 68: 1, 69: 1 };
+const VEIN = { 4: 7, 5: 6, 6: 5, 7: 4, 8: 3.5, 10: 3, 11: 3, 12: 2.5, 13: 2.5, 14: 2, 15: 2, 16: 2, 17: 1.6, 18: 1.6, 20: 1.5, 21: 1.5, 25: 1.3, 26: 1.3, 27: 1.2, 28: 1.2, 29: 1.1, 31: 1.1, 32: 1.1, 33: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1, 40: 1, 41: 1, 42: 1, 43: 1, 44: 1, 45: 1, 46: 1, 47: 1, 48: 1, 49: 1, 50: 1, 51: 1, 52: 1, 53: 1, 54: 1, 55: 1, 56: 1, 57: 1, 58: 1, 59: 1, 60: 1, 61: 1, 62: 1, 63: 1, 64: 1, 65: 1, 66: 1, 67: 1, 68: 1, 69: 1, 70: 1 };
 // [id, first depth, blocks of ore per block of rock] for the older ores. deeper ones are laid over shallower ones
 const OLD_ORES = [[4, 5, .09], [5, 14, .062], [6, 35, .04], [7, 70, .018], [8, 110, .008]];
 const DEPTH_FIX = { 12: 439, 13: 579, 14: 719, 15: 860, 16: 1000, 17: 1120 };   // Opal to Moonstone re-paced: even ~140 m steps from Emerald (299 m), Diamond at exactly 1000 m, Moonstone next, then Garnet at 1247 m
@@ -1276,6 +1315,7 @@ function mine(x, y, noBlast, insta) {
     else if (t === 51) stellarBurst(x, y, 24, .8);
     else if (t === 59) kanaBurst(x, y, 40, .9);
     else if (t === 65) gordBurst(x, y, 44, .9);
+    else if (t === 70) goldBurst(x, y, 48, .9);
     radarPing(t, x, y);
   }
   inv[give] = (inv[give] || 0) + n;
@@ -1337,7 +1377,7 @@ function kanaFirst(x, y) {   // the first Kanamoria, the first ore below 6000 m:
   const el = document.createElement('div'); el.id = 'knfx'; el.innerHTML = '<div class="kncl"></div><div class="kncr"></div><div class="knbm kb1"></div><div class="knbm kb2"></div><div class="knbm kb3"></div><div class="knrain">' + st + '</div><div class="knbn"><small>NEW ORE DISCOVERED</small><b>Kanamoria</b><i>the first ore below 6000 m \u00b7 the idol takes the stage</i></div>'; bigFirst(el, 59, '#ff8ab8', '#fff0f6');
   document.body.appendChild(el); setTimeout(() => el.remove(), 7400); for (let k = 0; k < 3; k++) setTimeout(() => kanaBurst(x, y, 60, 1.4), 1000 + k * 300);
 }
-const FIRST_MS = { 45: 5200, 51: 5600, 59: 7400, 65: 11200 };   // how long each ore's first-find show runs (every other ore: 3 s)
+const FIRST_MS = { 45: 5200, 51: 5600, 59: 7400, 65: 11200, 70: 15500 };   // how long each ore's first-find show runs (every other ore: 3 s)
 function simpleFirst(t, x, y) {   // Medium / Low effects: the banner (Medium adds one flash and a few sparks)
   const I = INFO[t], ok = v => v && /^(#|rgb|hsl)/.test(v), c = ok(I.glow) ? I.glow : ok(I.o) ? I.o : '#ffd23a';
   if (!eLo()) chips(x, y, t, 30);
@@ -1347,7 +1387,7 @@ function simpleFirst(t, x, y) {   // Medium / Low effects: the banner (Medium ad
   el.innerHTML = (eLo() ? '' : '<div class="ofl"></div>') + '<div class="obn">' + iconSVG(t, 44, true) + '<div><small>NEW ORE DISCOVERED</small><b>' + I.n + '</b></div></div>';
   document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
 }
-function firstShow(t, x, y) { if (!eHi()) return simpleFirst(t, x, y); if (t === 45) ammoFirst(x, y); else if (t === 51) stellarFirst(x, y); else if (t === 59) kanaFirst(x, y); else if (t === 65) gordFirst(x, y); else oreFirst(t, x, y); }
+function firstShow(t, x, y) { if (!eHi()) return simpleFirst(t, x, y); if (t === 45) ammoFirst(x, y); else if (t === 51) stellarFirst(x, y); else if (t === 59) kanaFirst(x, y); else if (t === 65) gordFirst(x, y); else if (t === 70) goldFirst(x, y); else oreFirst(t, x, y); }
 let gprev = null;
 function gemPreview(id) {   // the Gemcyclopedia's Preview button: leave the book, play the ore's first-find show on the main screen, and come back to the same spot when it ends or the player clicks anywhere
   if (gprev) return;
@@ -1368,6 +1408,28 @@ function gemPreviewEnd() {
   setTimeout(() => { st.ev.forEach(n => window.removeEventListener(n, st.h, true)); if (gprev === st) gprev = null; }, 450);   // the click that ended it is swallowed, not turned into a dig
   if (st.comp) gemFocus = st.id;
   gemModal(); if (!st.comp) $('#mbox').scrollTop = st.sc;
+}
+function goldBurst(x, y, n, pw) { if (eLo()) return; n = fxN(n);   // gold and black shards fly out of a mined Black Gold, with a few bright coins thrown high
+  const cs = ['#fff6cc', '#ffd45e', '#f2a818', '#15131a', '#ffe9a8', '#000000'];
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = (1.5 + Math.random() * 7.5) * pw; parts.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, life: .8 + Math.random() * .9, c: cs[i % 6] }); }
+  for (let i = 0; i < 6; i++) parts.push({ x: x + .5 + (i - 2.5) * .13, y: y + .5, vx: (i - 2.5) * .8, vy: -6 - Math.random() * 3, life: 1.3, c: '#ffd45e' });
+}
+function goldFirst(x, y) {   // the first Black Gold, the first ore below 8000 m and the biggest show in the game: black gold floods the screen, an Old Eden auction bids it up to fifty million, the gavel falls, gold veins split the screen and bottle caps and nuggets rain
+  goldBurst(x, y, 260, 2.1); for (let k = 0; k < 8; k++) setTimeout(() => goldBurst(x, y, 60, 1.3), 150 + k * 300);
+  sfx.blackGold(); toast('New ore discovered: Black Gold!');
+  const shake = (a, d) => { try { cv.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + (-a) + 'px,' + (a * .5) + 'px)' }, { transform: 'translate(' + a + 'px,' + (-a * .6) + 'px)' }, { transform: 'translate(' + (-a * .6) + 'px,' + (-a * .4) + 'px)' }, { transform: 'translate(0,0)' }], { duration: d }); } catch (e) {} };
+  document.querySelectorAll('#bgfx').forEach(e => e.remove());
+  const el = document.createElement('div'); el.id = 'bgfx';
+  const vein = (k) => { let a = k * .628 + .2, px = 50, py = 50, d = 'M50 50'; for (let q = 0; q < 7; q++) { const t = a + ((k * 7 + q * 5) % 9 - 4) * .13; px += Math.cos(t) * 11; py += Math.sin(t) * 11; d += ' L' + px.toFixed(1) + ' ' + py.toFixed(1); } return '<path d="' + d + '" pathLength="100" style="animation-delay:' + (6.5 + (k % 3) * .08).toFixed(2) + 's"/>'; };
+  const cap = '<svg viewBox="-12 -12 24 24"><polygon points="' + Array.from({ length: 28 }, (v, q) => { const a = q * Math.PI / 14, d = q % 2 ? 9.6 : 11.4; return (Math.cos(a) * d).toFixed(1) + ',' + (Math.sin(a) * d).toFixed(1); }).join(' ') + '" fill="#f2b52a" stroke="#7a4d08" stroke-width="1"/><circle r="6.5" fill="#15131a" stroke="#ffe9a8" stroke-width="1"/><path d="M-4.5-3Q-4 1-1 .4M4.5-3Q4 1 1 .4M-1.4 0L-.7 4H.7L1.4 0Z" fill="none" stroke="#ffdf85" stroke-width="1.2"/></svg>';
+  let rain = ''; for (let k = 0; k < 90; k++) { const kind = k % 3, sz = 12 + (k % 5) * 6; rain += '<u class="' + (kind === 0 ? 'cap' : kind === 1 ? 'nug' : 'fl') + '" style="left:' + ((k * 37 + 11) % 101) + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:' + (6.6 + (k % 17) * .33).toFixed(2) + 's;animation-duration:' + (2.4 + (k % 6) * .4).toFixed(1) + 's">' + (kind === 0 ? cap : '') + '</u>'; }
+  const beams = [0, 1, 2, 3, 4].map(k => '<div class="bgbm" style="left:' + (k * 24 - 6) + '%;animation-delay:' + (1.4 + k * .17).toFixed(2) + 's"></div>').join('');
+  const rings = [0, .18, .36, .9, 1.08].map(d => '<div class="bgrg" style="animation-delay:' + (6.5 + d).toFixed(2) + 's"></div>').join('');
+  el.innerHTML = '<div class="bgdim"></div>' + beams + '<div class="bgpour"><div></div></div><div class="bgau"><small>OLD EDEN AUCTION \u00b7 LOT 1</small><b class="bgbid">1,000</b><i>BLACK GOLD</i><em class="bgsold">SOLD!</em></div><div class="bgfl"></div>' + rings + '<svg class="bgvn" viewBox="0 0 100 100" preserveAspectRatio="none">' + Array.from({ length: 10 }, (v, k) => vein(k)).join('') + '</svg><div class="bgrain">' + rain + '</div><div class="bgbn"><small>NEW ORE DISCOVERED</small><div class="oic">' + iconSVG(70, 96, true) + '</div><b>Black Gold</b><i>the first ore below 8000 m \u00b7 one outcast\u2019s scrap is a Goldrunner\u2019s fortune</i></div>';
+  document.body.appendChild(el); setTimeout(() => el.remove(), 15500);
+  const bid = el.querySelector('.bgbid'), BIDS = [1000, 8000, 40000, 150000, 600000, 2000000, 5500000, 12000000, 21000000, 33000000, 42000000, 50000000];   // the bidding quickens, then hangs before the last one
+  BIDS.forEach((v, k) => setTimeout(() => { if (!el.isConnected) return; bid.textContent = v.toLocaleString('en-US'); bid.classList.remove('hit'); void bid.offsetWidth; bid.classList.add('hit'); snd('coins', { v: .3, r: .9 + k * .07, lp: 6000, key: 'bgb' + k }); }, k === 11 ? 5600 : 2000 + k * 270));
+  [6400, 9200, 12000].forEach((ms, n) => setTimeout(() => { if (!el.isConnected) return; shake(n ? 8 : 18, 520); goldBurst(x, y, n ? 80 : 200, n ? 1.5 : 2.4); }, ms));
 }
 function gordBurst(x, y, n, pw) { if (eLo()) return; n = fxN(n);   // white, black, royal-red and gold sparks fly out of a mined Gordiane, with a few gold lash streaks
   const cs = ['#ffffff', '#1a1a22', '#d4102e', '#f0c040', '#b8b8c4', '#ff3a5c'];
@@ -1884,6 +1946,7 @@ const GEMTXT = {
   67: 'A slightly stretched oval, as long as the golden ratio, that shades from light grey to dark grey. A little cloud is trapped inside it, and one bright crack of lightning runs from the cloud to the edge. Every few seconds the cloud lights up from inside and the whole stone flashes, with sparks flying. Its block is the same grey but half as bright and full of cloud, with forked lightning where other blocks have cracks.',
   68: 'A deep, vibrant purple octagon that glows and sparkles, whose rim fades to a cool grey. Rings of light sink toward its heart, where a silver-rimmed raven\'s eye watches, and a silver magnifying glass hunts across the facets, for Munin, the Detective of Silver Palace, a raven-twin whose Gravitas pulls on everything. Dark raven feathers drift down past it. Its block is royal purple with feathers pressed into it and liquid silver running in the cracks.',
   69: 'A bright, glossy green gem in the smooth shape of a four-leaf clover, its leaves and notches rounded off so there are no sharp points. It shades from pale lime in the middle to deep emerald at the edges, with a mirror-smooth shine, a glint that sweeps across it, and a faint glow along its edge. Its block is the same green about 40% darker, with bright green light glowing out of the cracks.',
+  70: 'A nugget of glossy black gold, the money of the New Federation, with a clear wet sheen and veins and flecks of true gold caught inside. The rock round it is banded like the red canyons of Sierra Buffalo, with old war scrap buried in it: one outcast\'s junk, a Goldrunner\'s fortune. At the Old Eden auction, the last Blake Bloom went for fifty million of it.',
   62: 'A feather-shaped gem fading from white through lavender to deep magenta, with a shining quill-line, fine barbs and a glare that sweeps across it. Small feathers drift up around it and sparkles twinkle. Its block fades from white to hot pink, with soft feathery barbs and cracks that glow purple.',
   58: 'A dark six-sided gem as soft and deep as purple velvet, fading to near-black, with a brighter violet rim of light around its edge. A golden ring and star orbit every one of them. Its block is a dark, glossy purple with cracks that glow like molten gold.',
   56: 'A bean-shaped gem shading from fresh green to deep teal, wrapped in a couple of slow wisps of turquoise fog that circle around it, with a clear shine and a twinkle. Its block is a misty sea-green with drifting fog.',
@@ -2126,7 +2189,7 @@ async function importText(t) {
   } catch (e) { toast('That doesn’t look like a valid backup'); }
 }
 /* ---------- item icons: rarer ore = flashier icon ---------- */
-const FXLV = { 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5, 36: 5, 37: 5, 38: 5, 39: 5, 40: 5, 41: 5, 42: 5, 43: 5, 44: 5, 45: 5, 46: 5, 47: 5, 48: 5, 49: 5, 50: 5, 51: 5, 52: 5, 53: 5, 54: 5, 55: 5, 56: 5, 57: 5, 58: 5, 59: 5, 60: 5, 61: 5, 62: 5, 63: 5, 64: 5, 65: 5, 66: 5, 67: 5, 68: 5, 69: 5, 20: 4, 21: 4, 2: 0, 3: 0, 4: 0, 5: 1, 6: 1, 7: 2, 8: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4, 17: 4, 18: 4 };
+const FXLV = { 25: 5, 26: 5, 27: 5, 28: 5, 29: 5, 31: 5, 32: 5, 33: 5, 34: 5, 35: 5, 36: 5, 37: 5, 38: 5, 39: 5, 40: 5, 41: 5, 42: 5, 43: 5, 44: 5, 45: 5, 46: 5, 47: 5, 48: 5, 49: 5, 50: 5, 51: 5, 52: 5, 53: 5, 54: 5, 55: 5, 56: 5, 57: 5, 58: 5, 59: 5, 60: 5, 61: 5, 62: 5, 63: 5, 64: 5, 65: 5, 66: 5, 67: 5, 68: 5, 69: 5, 70: 5, 20: 4, 21: 4, 2: 0, 3: 0, 4: 0, 5: 1, 6: 1, 7: 2, 8: 2, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 4, 17: 4, 18: 4 };
 const SPARK = 'M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z';
 const SPK = [[31, 9, 1], [8, 13, .75], [33, 31, .85], [9, 31, .6], [20, 2, .7], [4, 24, .6]];
 const LG = (id, a, b, c) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset=".55" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient>';
@@ -2197,6 +2260,7 @@ const ICONS = {
   67: { h: '#a9c4ff', clip: 'M5 20 A15 9.3 -22 1 0 35 20 A15 9.3 -22 1 0 5 20Z', g: LG('g67', '#f1f3f7', '#a2a8b3', '#4a4f59'), b: '<g transform="rotate(-22 20 20)"><ellipse cx="20" cy="20" rx="16" ry="9.9" fill="url(#g67)" stroke="#d7dce6" stroke-width="1.4"/></g><g fill="#fff" stroke="#aab2c0" stroke-width=".4"><circle cx="15" cy="19" r="3.6"/><circle cx="19.5" cy="16.5" r="4.4"/><circle cx="24.5" cy="18" r="3.8"/><circle cx="19" cy="20.5" r="3.8"/></g><path d="M19 19 L22 22.5 L19.5 24 L24 29 L22 30.5" fill="none" stroke="#a9c4ff" stroke-width="2.6" opacity=".5" stroke-linejoin="round"/><path d="M19 19 L22 22.5 L19.5 24 L24 29 L22 30.5" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><g fill="#fff"><path transform="translate(32 6) scale(.6)" d="' + SPARK + '"/><path transform="translate(5 33) scale(.45)" d="' + SPARK + '"/></g>' },
   68: { h: '#b04cff', clip: 'M25.82 5.96 L34.04 14.18 L34.04 25.82 L25.82 34.04 L14.18 34.04 L5.96 25.82 L5.96 14.18 L14.18 5.96Z', g: LG('g68', '#c98bff', '#7b22e6', '#2f0d6b'), b: '<path d="M25.82 5.96 L34.04 14.18 L34.04 25.82 L25.82 34.04 L14.18 34.04 L5.96 25.82 L5.96 14.18 L14.18 5.96Z" fill="url(#g68)" stroke="#e6d0ff" stroke-width="1.4" stroke-linejoin="round"/><path d="M23.06 12.61 L27.39 16.94 L27.39 23.06 L23.06 27.39 L16.94 27.39 L12.61 23.06 L12.61 16.94 L16.94 12.61Z" fill="none" stroke="#e6d0ff" stroke-width=".7" opacity=".7"/><circle cx="20" cy="20" r="4.2" fill="#0b0220" stroke="#e6eaf2" stroke-width="1.5"/><circle cx="18.6" cy="18.7" r="1" fill="#fff"/><circle cx="20" cy="20" r="9" fill="none" stroke="#ffffff" stroke-width=".5" opacity=".5" stroke-dasharray="2 2"/><g stroke="#4b525c" stroke-width=".5"><circle cx="32.5" cy="13" r="2.8" fill="#d9dee7"/><circle cx="9" cy="27" r="2.2" fill="#d9dee7"/><circle cx="29" cy="32.5" r="1.9" fill="#d9dee7"/></g><g fill="#fff"><circle cx="31.6" cy="12" r=".8"/><path transform="translate(7 7) scale(.6)" d="' + SPARK + '"/><path transform="translate(34 34) scale(.45)" d="' + SPARK + '"/></g>' },
   69: { h: '#3dff7a', clip: 'M35.85 20.00 L35.67 21.37 L35.10 22.66 L34.08 23.77 L32.63 24.60 L30.84 25.05 L28.93 25.15 L27.20 25.04 L25.90 24.95 L25.17 25.17 L24.95 25.90 L25.04 27.20 L25.15 28.93 L25.05 30.84 L24.60 32.63 L23.77 34.08 L22.66 35.10 L21.37 35.67 L20.00 35.85 L18.63 35.67 L17.34 35.10 L16.23 34.08 L15.40 32.63 L14.95 30.84 L14.85 28.93 L14.96 27.20 L15.05 25.90 L14.83 25.17 L14.10 24.95 L12.80 25.04 L11.07 25.15 L9.16 25.05 L7.37 24.60 L5.92 23.77 L4.90 22.66 L4.33 21.37 L4.15 20.00 L4.33 18.63 L4.90 17.34 L5.92 16.23 L7.37 15.40 L9.16 14.95 L11.07 14.85 L12.80 14.96 L14.10 15.05 L14.83 14.83 L15.05 14.10 L14.96 12.80 L14.85 11.07 L14.95 9.16 L15.40 7.37 L16.23 5.92 L17.34 4.90 L18.63 4.33 L20.00 4.15 L21.37 4.33 L22.66 4.90 L23.77 5.92 L24.60 7.37 L25.05 9.16 L25.15 11.07 L25.04 12.80 L24.95 14.10 L25.17 14.83 L25.90 15.05 L27.20 14.96 L28.93 14.85 L30.84 14.95 L32.63 15.40 L34.08 16.23 L35.10 17.34 L35.67 18.63 L35.85 20.00Z', g: LG('g69', '#eaffd8', '#4fe86e', '#0b8a3c'), b: '<path d="M35.85 20.00 L35.67 21.37 L35.10 22.66 L34.08 23.77 L32.63 24.60 L30.84 25.05 L28.93 25.15 L27.20 25.04 L25.90 24.95 L25.17 25.17 L24.95 25.90 L25.04 27.20 L25.15 28.93 L25.05 30.84 L24.60 32.63 L23.77 34.08 L22.66 35.10 L21.37 35.67 L20.00 35.85 L18.63 35.67 L17.34 35.10 L16.23 34.08 L15.40 32.63 L14.95 30.84 L14.85 28.93 L14.96 27.20 L15.05 25.90 L14.83 25.17 L14.10 24.95 L12.80 25.04 L11.07 25.15 L9.16 25.05 L7.37 24.60 L5.92 23.77 L4.90 22.66 L4.33 21.37 L4.15 20.00 L4.33 18.63 L4.90 17.34 L5.92 16.23 L7.37 15.40 L9.16 14.95 L11.07 14.85 L12.80 14.96 L14.10 15.05 L14.83 14.83 L15.05 14.10 L14.96 12.80 L14.85 11.07 L14.95 9.16 L15.40 7.37 L16.23 5.92 L17.34 4.90 L18.63 4.33 L20.00 4.15 L21.37 4.33 L22.66 4.90 L23.77 5.92 L24.60 7.37 L25.05 9.16 L25.15 11.07 L25.04 12.80 L24.95 14.10 L25.17 14.83 L25.90 15.05 L27.20 14.96 L28.93 14.85 L30.84 14.95 L32.63 15.40 L34.08 16.23 L35.10 17.34 L35.67 18.63 L35.85 20.00Z" fill="url(#g69)" stroke="#d8ffd0" stroke-width="1.4" stroke-linejoin="round"/><g fill="none" stroke="#e6ffdc" stroke-width=".9" stroke-linecap="round" opacity=".8"><path d="M20 20 L20 6.5 M20 20 L33.5 20 M20 20 L20 33.5 M20 20 L6.5 20"/></g><ellipse cx="14" cy="13" rx="4.5" ry="2.4" fill="#fff" opacity=".55" transform="rotate(-40 14 13)"/><g fill="#fff"><path transform="translate(30 6) scale(.6)" d="' + SPARK + '"/><path transform="translate(5 32) scale(.5)" d="' + SPARK + '"/><path transform="translate(33 33) scale(.4)" d="' + SPARK + '"/></g>' },
+  70: { h: '#ffc63a', clip: 'M15.2 5.6 L17.7 4.3 L23.1 3.6 L25.5 4.6 L27.5 7.1 L29.8 8.9 L33.8 10.5 L35.5 12.5 L36.6 18.0 L36.0 20.7 L34.8 22.3 L34.3 25.0 L35.3 28.4 L34.6 30.7 L30.2 33.8 L27.5 34.4 L23.1 33.6 L20.3 34.0 L16.5 35.7 L13.8 35.6 L8.5 32.9 L7.0 30.8 L6.4 26.9 L5.3 24.2 L3.4 21.0 L3.1 18.3 L5.1 13.0 L7.0 11.2 L9.6 10.6 L12.0 9.1Z', g: LG('g70', '#55505e', '#15131a', '#020203'), b: '<path d="M15.2 5.6 L17.7 4.3 L23.1 3.6 L25.5 4.6 L27.5 7.1 L29.8 8.9 L33.8 10.5 L35.5 12.5 L36.6 18.0 L36.0 20.7 L34.8 22.3 L34.3 25.0 L35.3 28.4 L34.6 30.7 L30.2 33.8 L27.5 34.4 L23.1 33.6 L20.3 34.0 L16.5 35.7 L13.8 35.6 L8.5 32.9 L7.0 30.8 L6.4 26.9 L5.3 24.2 L3.4 21.0 L3.1 18.3 L5.1 13.0 L7.0 11.2 L9.6 10.6 L12.0 9.1Z" fill="url(#g70)" stroke="#f2c14e" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.2 4.5 L24.6 3.4 L22.7 13.2 L13.2 14.6Z" fill="#fff" opacity=".2"/><g fill="none" stroke="#e8a92c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 23.8 L10.2 21.6 L12.4 26.2 L18 26.8 L20.3 31.6 L24 34"/><path d="M22.7 4 L24 9.7 L29 11.8 L28 16.7 L35.8 18.4"/><path d="M8 11 L11.5 15 L10.2 18.6"/></g><path d="M7 15 Q9 7 17 6.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/><g fill="#ffd45e"><circle cx="30" cy="27" r="1.3"/><circle cx="12" cy="31" r="1"/><circle cx="31.5" cy="23" r=".7"/><circle cx="14" cy="8.5" r=".7"/></g><g fill="#fff"><path transform="translate(33 7) scale(.65)" d="' + SPARK + '"/><path transform="translate(5 33) scale(.5)" d="' + SPARK + '"/><path transform="translate(34 33) scale(.4)" d="' + SPARK + '"/></g>' },
   62: { h: '#d682ff', clip: 'M11.4 34.1 C10.3 27.0 6.7 19.6 10.8 14.4 L13.1 16.4 C13.1 10.6 19.2 6.6 28.9 5.5 C32.5 15.4 30.4 25.1 24.6 28.0 L23.0 25.7 C20.6 31.3 15.5 32.0 11.4 34.1Z', g: LG('g62', '#ffffff', '#d8b6ff', '#f03cc0'), b: '<path d="M11.4 34.1 C10.3 27.0 6.7 19.6 10.8 14.4 L13.1 16.4 C13.1 10.6 19.2 6.6 28.9 5.5 C32.5 15.4 30.4 25.1 24.6 28.0 L23.0 25.7 C20.6 31.3 15.5 32.0 11.4 34.1Z" fill="url(#g62)" stroke="#f0c8ff" stroke-width="1.3" stroke-linejoin="round"/><path d="M25.7 10.6 L23.5 2.8 M25.7 10.6 L33.7 9.1 M23.4 14.4 L19.5 5.5 M23.4 14.4 L33.1 13.9 M21.1 18.1 L15.5 8.2 M21.1 18.1 L32.5 18.6 M18.9 21.9 L14.1 12.5 M18.9 21.9 L29.4 21.9 M16.6 25.6 L13.5 17.3 M16.6 25.6 L25.4 24.6" stroke="#fff" stroke-opacity=".55" stroke-width=".6" fill="none"/><path d="M11.4 34.1 Q20.5 20.3 28.3 6.4" stroke="#fff" stroke-width="1.1" fill="none" opacity=".9" stroke-linecap="round"/><path d="M12 9 Q15 7 19 7" stroke="#fff" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round"/><g fill="#fff"><path transform="translate(31 6) scale(.7)" d="' + SPARK + '"/><path transform="translate(5 30) scale(.5)" d="' + SPARK + '"/></g>' },
   58: { h: '#a060f0', clip: 'M9 5 L31 5 L38 20 L31 35 L9 35 L2 20Z', g: LG('g58', '#8a52c4', '#2c1250', '#05010c'), b: '<path d="M9 5 L31 5 L38 20 L31 35 L9 35 L2 20Z" fill="url(#g58)" stroke="#b88cff" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 20 L9 5 M20 20 L31 5 M20 20 L38 20 M20 20 L31 35 M20 20 L9 35 M20 20 L2 20" stroke="#b88cff" stroke-opacity=".3" stroke-width=".6"/><path d="M9 9 L18 6" stroke="#e0c8ff" stroke-width="1.8" opacity=".6" stroke-linecap="round"/><ellipse cx="20" cy="20" rx="19" ry="6" transform="rotate(-25 20 20)" fill="none" stroke="#ffd84a" stroke-width="1" opacity=".85"/><path transform="translate(33 10) scale(.8)" d="' + SPARK + '" fill="#ffe27a"/><path transform="translate(9 30) scale(.5)" d="' + SPARK + '" fill="#e0c8ff"/>' },
   54: { h: '#ff2a4c', clip: 'M20 3 L35 16 L20 37 L5 16Z', g: LG('g54', '#ffc4d0', '#e8244a', '#5c0620'), b: '<path d="M20 3 L35 16 L20 37 L5 16Z" fill="url(#g54)"/><path d="M5 16 L20 24 L20 37Z" fill="#3a0010" fill-opacity=".35"/><path d="M35 16 L20 24 L20 37Z" fill="#3a0010" fill-opacity=".5"/><path d="M20 3 L5 16 L20 24Z" fill="#fff" fill-opacity=".28"/><path d="M5 16 L35 16 M20 3 L20 24" stroke="#ffd0da" stroke-opacity=".7" stroke-width=".7" fill="none"/><path d="M20 3 L35 16 L20 37 L5 16Z" fill="none" stroke="#ff2a4c" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9 L27 28" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/><path d="M20 2 L22 4.5 L20 7 L18 4.5Z" fill="#3df0a0"/><g fill="#ff6a86"><path transform="translate(31 8) scale(.7)" d="' + SPARK + '"/><path transform="translate(9 28) scale(.5)" d="' + SPARK + '"/></g>' + GLINT(14, 12) },
@@ -3221,6 +3285,15 @@ const sfx = {
     [1, 1.26, 1.5, 1.89, 2.52].forEach((m, i) => snd('ching', { v: .2, r: m, d: .14 + i * .09, key: 'fx' + i })); snd('trumpet', { v: .3, r: 1.35, d: .6, gap: .5, key: 'fxt' });
   },
   lucky() { snd('drop', { v: .45, r: 1.9, d: .12, key: 'lk1' }); snd('drop', { v: .4, r: 2.4, d: .2, key: 'lk2' }); },
+  blackGold() {   // the first Black Gold: a deep swell as it floods in, the auction's coins (timed by the show), the gavel's double strike, then the longest fanfare in the game
+    snd('cyr', { v: .45, r: .55, d: 0, gap: .5, key: 'bk0' }); [0, 1, 2, 3, 4, 5].forEach(i => snd('thump', { v: .5, r: .5 + i * .03, d: .1 + i * .26, gap: .05, key: 'bk1' + i }));
+    [5.6, 6.4].forEach((d, i) => { snd('click2', { v: .9, r: .7, lp: 5000, d: d, key: 'bkg' + i }); snd('door', { v: .5, r: 1.9, d: d, key: 'bkd' + i }); snd('thump', { v: .75, r: .5 + i * .1, d: d, gap: .1, key: 'bkt' + i }); });
+    snd('cym', { v: .5, r: .85, d: 6.4, gap: .5, key: 'bkc0' }); snd('slap', { v: .4, r: .8, d: 6.4, key: 'bks' }); snd('unlock', { v: .65, r: 1.1, d: 6.5, gap: .3, key: 'bku' });
+    [[.9, 6.6], [1.2, 7.1], [1.35, 7.6], [1.8, 8.1], [1.6, 9.2], [2.4, 9.7]].forEach((a, i) => snd('trumpet', { v: .5, r: a[0], d: a[1], gap: .4, key: 'bkf' + i }));
+    for (let i = 0; i < 20; i++) snd('coins', { v: .2, r: .85 + (i % 7) * .09, lp: 5600, d: 6.5 + i * .22, key: 'bkr' + i });
+    [1, 1.26, 1.5, 2, 2.52, 3, 4, 5.04, 6, 8].forEach((m, i) => { snd('ching', { v: .22, r: m * .8, d: 8.2 + i * .09, key: 'bkn' + i }); snd('twk', { v: .17, r: m, d: 11.6 + i * .11, key: 'bkw' + i }); });
+    snd('cym', { v: .4, r: 1.2, d: 12, gap: .5, key: 'bkc1' });
+  },
   discover(t) {   // a short fanfare, with a three-note chime that sits higher for deeper ores
     snd('trumpet', { v: .34, r: 1, j: 0, d: .12, gap: .5, key: 'disc' });
     const b = .9 + Math.min(.9, Math.max(0, ORES.indexOf(t)) * .017); [1, 1.5, 2].forEach((m, i) => snd('ching', { v: .16, r: b * m, d: .02 + i * .07, key: 'dc' + i }));
@@ -3534,6 +3607,7 @@ function shapePath(kind, cx, cy, r, rot) {
     const c = Math.cos(rot), sn = Math.sin(rot), P = (u, v) => [cx + (u * c - v * sn) * r, cy + (u * sn + v * c) * r];
     ctx.moveTo(...P(-1.4, .2)); ctx.bezierCurveTo(...P(-1.5, -.75), ...P(-.5, -.95), ...P(.15, -.5)); ctx.bezierCurveTo(...P(.75, -.2), ...P(1.55, -.7), ...P(1.5, .1)); ctx.bezierCurveTo(...P(1.45, .95), ...P(.6, 1.0), ...P(0, .72)); ctx.bezierCurveTo(...P(-.6, .45), ...P(-1.3, 1.05), ...P(-1.4, .2)); ctx.closePath();
   }
+  else if (kind === 'nugget') { const q = [[-0.354,-1.058],[-0.171,-1.154],[0.231,-1.206],[0.408,-1.133],[0.552,-0.947],[0.722,-0.819],[1.018,-0.701],[1.141,-0.552],[1.219,-0.148],[1.175,0.049],[1.085,0.171],[1.052,0.365],[1.128,0.615],[1.071,0.784],[0.749,1.016],[0.552,1.06],[0.228,1.0],[0.02,1.026],[-0.26,1.154],[-0.458,1.149],[-0.842,0.951],[-0.957,0.791],[-1.003,0.509],[-1.078,0.306],[-1.222,0.074],[-1.242,-0.123],[-1.098,-0.517],[-0.953,-0.647],[-0.767,-0.693],[-0.586,-0.802]]; q.forEach((v, k) => { const px = cx + v[0] * r, py = cy + v[1] * r; if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py); }); ctx.closePath(); }   // a lumpy gold nugget: it keeps its way up
   else if (kind === 'oct8') { for (let k = 0; k < 8; k++) { const a = -1.5708 + k * .7854 + rot, px = cx + Math.cos(a) * r * 1.2, py = cy + Math.sin(a) * r * 1.2; if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.closePath(); }
   else if (kind === 'peach') { ctx.moveTo(cx, cy - r * .7); ctx.bezierCurveTo(cx + r * 1.5, cy - r * 1.3, cx + r * 1.4, cy + r * 1.1, cx, cy + r * 1.1); ctx.bezierCurveTo(cx - r * 1.4, cy + r * 1.1, cx - r * 1.5, cy - r * 1.3, cx, cy - r * .7); ctx.closePath(); }
   else if (kind === 'wave') {   // a breaking wave: a crest that curls over to the right, a hollow under the curl and a rippled lower edge
@@ -3643,6 +3717,18 @@ function nwFeather(x, y, len, rot, a) {   // a raven's feather: a dark vane with
 /* what goes inside the gem (clipped to its shape) */
 function nwIn(I, cx, cy, r, rt, hq, i, j, k) {
   const T = gt;
+  if (I.nw === 'bg') {   // Black Gold: black lacquer facets, gold veins and flecks riddled through, and a clear wet sheen over it all
+    const P = (x, y) => [cx + x * r, cy + y * r], poly = (a, c) => { ctx.fillStyle = c; ctx.beginPath(); a.forEach((v, q) => { const w = P(v[0], v[1]); if (q) ctx.lineTo(w[0], w[1]); else ctx.moveTo(w[0], w[1]); }); ctx.closePath(); ctx.fill(); };
+    poly([[-.28, -1.14], [.34, -1.22], [.2, -.5], [-.5, -.4]], 'rgba(255,255,255,.17)'); poly([[-1.28, -.02], [-1.06, -.62], [-.5, -.4], [-.62, .34]], 'rgba(255,255,255,.08)'); poly([[1.12, -.66], [1.24, -.04], [.6, .12], [.2, -.5]], 'rgba(255,255,255,.05)'); poly([[-.62, .34], [.06, .52], [-.36, 1.2], [-.94, .9]], 'rgba(255,190,60,.1)'); poly([[.6, .12], [1.16, .72], [.66, 1.08], [.06, .52]], 'rgba(0,0,0,.4)');
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    [[[-1.2, .28], [-.72, .12], [-.56, .46], [-.14, .5], [.02, .86], [.3, 1.05]], [[.2, -1.2], [.3, -.76], [.66, -.6], [.6, -.24], [1.2, -.12]], [[-.9, -.66], [-.62, -.36], [-.72, -.1]], [[.5, .5], [.82, .3], [1.1, .46]]].forEach((v, q) => { const B = v.map(w => P(w[0], w[1]));
+      ctx.strokeStyle = 'rgba(190,120,20,.95)'; ctx.lineWidth = Math.max(.8, r * (q < 2 ? .13 : .09)); nwStroke(B); ctx.strokeStyle = 'rgba(255,226,130,.95)'; ctx.lineWidth = Math.max(.4, r * (q < 2 ? .05 : .03)); nwStroke(B); });
+    for (let q = 0; q < 16; q++) { const px = cx + (hq(100 + q) - .5) * r * 2, py = cy + (hq(120 + q) - .5) * r * 2, sz = r * (.035 + .06 * hq(140 + q)), a = hq(160 + q) * 6.28, tw = .5 + .5 * Math.sin(T * 2.4 + q * 1.7);
+      ctx.fillStyle = tw > .75 ? '#fff6cc' : q % 2 ? '#ffd45e' : '#c8891c'; ctx.beginPath(); for (let v = 0; v < 4; v++) { const an = a + v * 1.57, d = sz * (v % 2 ? .65 : 1.3); const x = px + Math.cos(an) * d, y = py + Math.sin(an) * d; if (v) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.closePath(); ctx.fill(); }
+    const hg = ctx.createRadialGradient(cx - r * .45, cy - r * .62, 0, cx - r * .45, cy - r * .62, r * .7); hg.addColorStop(0, 'rgba(255,255,255,.62)'); hg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = hg; ctx.fillRect(cx - r * 1.5, cy - r * 1.5, r * 3, r * 3);
+    const u = ((T * .34 + hq(1)) % 1.7) - .35, gx = cx - r * 1.6 + u * r * 3.4, gg = ctx.createLinearGradient(gx - r * .45, cy - r * .3, gx + r * .45, cy + r * .3); gg.addColorStop(0, 'rgba(255,255,255,0)'); gg.addColorStop(.42, 'rgba(255,245,210,.1)'); gg.addColorStop(.52, 'rgba(255,255,255,.6)'); gg.addColorStop(.62, 'rgba(255,245,210,.1)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gg; ctx.fillRect(cx - r * 1.5, cy - r * 1.5, r * 3, r * 3);
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = Math.max(.6, r * .07); ctx.beginPath(); ctx.moveTo(cx - r * 1.0, cy - r * .45); ctx.quadraticCurveTo(cx - r * .85, cy - r * .98, cx - r * .2, cy - r * .98); ctx.stroke();
+  }
   if (I.nw === 'tn') {   // Titania: dark water with the light on the bottom of a pool moving across it
     const g = ctx.createLinearGradient(cx, cy - r * 1.2, cx, cy + r * 1.0); g.addColorStop(0, 'rgba(120,180,235,.34)'); g.addColorStop(.5, 'rgba(40,80,130,.1)'); g.addColorStop(1, 'rgba(0,0,12,.5)'); ctx.fillStyle = g; ctx.fillRect(cx - r * 1.5, cy - r * 1.3, r * 3, r * 2.4);
     ctx.save(); ctx.lineJoin = 'round';   // fresnel: the rim of the gem is almost black-blue and it clears toward the middle
@@ -3692,6 +3778,12 @@ function nwIn(I, cx, cy, r, rt, hq, i, j, k) {
 /* what is drawn over the gem and spills out past its edge */
 function nwOut(I, cx, cy, r, rt, hq, i, j, k) {
   const T = gt;
+  if (I.nw === 'bg') {   // Black Gold: a gold rim, a breathing gold aura, reflective gleams riding the edge and plenty of sparkles
+    ctx.save(); ctx.lineJoin = 'round'; ctx.shadowColor = 'rgba(255,190,40,.95)'; ctx.shadowBlur = r * (.24 + .12 * Math.sin(T * 2.2)); shapePath(I.s, cx, cy, r, rt); ctx.strokeStyle = 'rgba(255,208,90,.85)'; ctx.lineWidth = Math.max(.7, r * .065); ctx.stroke(); ctx.restore();
+    const E = [[-.28, -1.14], [1.12, -.66], [1.16, .72], [-.36, 1.2], [-1.28, -.02]];
+    for (let q = 0; q < 2; q++) { const u = (T * .55 + q * .5 + hq(2)) % 1, n = Math.floor(hq(3) * 5 + Math.floor(T * .55 + q * .5 + hq(2)) * 2 + q) % 5, al = Math.sin(u * Math.PI); sparkle4(cx + E[n][0] * r, cy + E[n][1] * r, r * (.12 + .28 * al), 'rgba(255,255,255,' + al.toFixed(2) + ')', 'rgba(255,200,60,1)'); }
+    for (let q = 0; q < 7; q++) { const tw = Math.max(0, Math.sin(T * 2.6 + q * 2.3 + hq(20 + q) * 6)), an = hq(30 + q) * 6.28, d = r * (1.2 + .75 * hq(40 + q)); sparkle4(cx + Math.cos(an) * d, cy + Math.sin(an) * d, r * (.05 + .13 * tw), 'rgba(255,240,190,' + tw.toFixed(2) + ')', 'rgba(255,180,30,1)'); }
+  }
   if (I.nw === 'tn') {   // Titania: dark blue bubbles drift up and a faint ring of ripples spreads from the crest
     for (let q = 0; q < 4; q++) { const u = (T * .22 + hq(20 + q)) % 1, px = cx + (hq(24 + q) - .5) * r * 1.9 + Math.sin(T * 1.4 + q * 2) * r * .1, py = cy - r * (.9 + u * 1.6), al = Math.sin(u * Math.PI), br = r * (.07 + .05 * (q % 2));
       ctx.save(); ctx.strokeStyle = 'rgba(150,205,250,' + (.8 * al).toFixed(2) + ')'; ctx.fillStyle = 'rgba(60,110,190,' + (.25 * al).toFixed(2) + ')'; ctx.lineWidth = Math.max(.5, r * .03); ctx.beginPath(); ctx.arc(px, py, br, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,' + (.85 * al).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(px - br * .3, py - br * .3, br * .22, 0, 7); ctx.fill(); ctx.restore(); }
@@ -3716,7 +3808,14 @@ function nwOut(I, cx, cy, r, rt, hq, i, j, k) {
 function nwBlock(I, i, j, sx, sy, sz) {
   const T = gt, h = q => hash(i, j, 1800 + q);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (I.bx === 'tn') {   // Titania: the sea bed: slanting shafts of light from far above, the pool-floor web of caustics, and dark cracks with a cold light in them
+  if (I.bx === 'bg') {   // Black Gold: night rock banded like Sierra Buffalo's red canyons, gold seams with a glint running along them, and war scrap buried where the Goldrunners would find it
+    for (let q = 0; q < 4; q++) { const y0 = sy + sz * (.06 + q * .25); ctx.fillStyle = q % 2 ? 'rgba(150,52,30,.34)' : 'rgba(190,96,44,.18)'; ctx.beginPath(); ctx.moveTo(sx, y0 + sz * .06 * h(q)); ctx.quadraticCurveTo(sx + sz * .5, y0 - sz * .07 + sz * .12 * h(q + 4), sx + sz, y0 + sz * .06 * h(q + 8)); ctx.lineTo(sx + sz, y0 + sz * .11); ctx.quadraticCurveTo(sx + sz * .5, y0 + sz * .05 + sz * .1 * h(q + 4), sx, y0 + sz * .13); ctx.closePath(); ctx.fill(); }
+    for (let k = 0; k < 3; k++) { const P = blkCrack(sx, sz, sy, i, j, k + 90); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = sz * .09; crackStroke(P); ctx.strokeStyle = 'rgba(214,146,30,.9)'; ctx.lineWidth = Math.max(.8, sz * .035); crackStroke(P);
+      const n = P.length - 1, u = (T * .3 + h(20 + k)) % 1, m = Math.min(n - 1, Math.floor(u * n)), f = u * n - m, px = P[m][0] + (P[m + 1][0] - P[m][0]) * f, py = P[m][1] + (P[m + 1][1] - P[m][1]) * f; sparkle4(px, py, sz * .07 * Math.sin(u * Math.PI), 'rgba(255,248,210,.95)', 'rgba(255,180,30,1)'); }
+    ctx.save(); ctx.translate(sx + sz * (.16 + .06 * h(30)), sy + sz * .8); ctx.rotate(T * 0 + h(31) * 6); ctx.strokeStyle = 'rgba(150,120,100,.75)'; ctx.lineWidth = sz * .035; ctx.beginPath(); ctx.arc(0, 0, sz * .085, 0, 7); ctx.stroke(); for (let q = 0; q < 8; q++) { const a = q * .785; ctx.beginPath(); ctx.moveTo(Math.cos(a) * sz * .09, Math.sin(a) * sz * .09); ctx.lineTo(Math.cos(a) * sz * .13, Math.sin(a) * sz * .13); ctx.stroke(); } ctx.restore();   // a rusted gear
+    ctx.save(); ctx.translate(sx + sz * .82, sy + sz * (.17 + .05 * h(32))); ctx.rotate(.5 + h(33)); ctx.fillStyle = 'rgba(176,122,60,.85)'; ctx.fillRect(-sz * .04, -sz * .09, sz * .08, sz * .17); ctx.fillStyle = 'rgba(255,212,110,.9)'; ctx.fillRect(-sz * .05, sz * .07, sz * .1, sz * .025); ctx.beginPath(); ctx.moveTo(-sz * .04, -sz * .09); ctx.quadraticCurveTo(0, -sz * .19, sz * .04, -sz * .09); ctx.fill(); ctx.restore();   // a spent shell
+    for (let q = 0; q < 12; q++) { const tw = .5 + .5 * Math.sin(T * 2 + q * 1.9 + h(40 + q) * 6); ctx.fillStyle = 'rgba(255,206,90,' + (.3 + .65 * tw).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(sx + sz * (.06 + .88 * h(50 + q)), sy + sz * (.06 + .88 * h(64 + q)), sz * (.008 + .014 * h(78 + q)), 0, 7); ctx.fill(); }
+  } else if (I.bx === 'tn') {   // Titania: the sea bed: slanting shafts of light from far above, the pool-floor web of caustics, and dark cracks with a cold light in them
     for (let q = 0; q < 3; q++) { const x0 = sx + sz * (.1 + .35 * q + .05 * Math.sin(T * .3 + q)), g = ctx.createLinearGradient(x0, sy, x0 + sz * .25, sy + sz); g.addColorStop(0, 'rgba(120,180,240,.18)'); g.addColorStop(1, 'rgba(120,180,240,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, sy); ctx.lineTo(x0 + sz * .12, sy); ctx.lineTo(x0 + sz * .4, sy + sz); ctx.lineTo(x0 + sz * .2, sy + sz); ctx.closePath(); ctx.fill(); }
     nwCaustic(sx, sy, sz, sz, T, .17, '110,180,240', 5, h(0) * 9);
     for (let k = 0; k < 2; k++) { const P = blkCrack(sx, sz, sy, i, j, k + 20); ctx.strokeStyle = 'rgba(2,8,24,.55)'; ctx.lineWidth = sz * .07; crackStroke(P); ctx.strokeStyle = 'rgba(90,160,230,.55)'; ctx.lineWidth = Math.max(.7, sz * .02); crackStroke(P); }
@@ -3765,12 +3864,12 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
   const hue = (gt * 45 + hash(i, j, 9) * 90) % 360, gc = (hex, a) => I.rb ? 'hsla(' + hue.toFixed(0) + ',100%,72%,' + a + ')' : I.glow + hex;   // Ammolite's glow slowly changes colour
   if (I.tier === 2) {   // the whole block glows and a shimmer sweeps across it
     const g = ctx.createRadialGradient(sx + sz / 2, sy + sz / 2, 0, sx + sz / 2, sy + sz / 2, sz * .8);
-    if (I.st || I.ta || I.lu || I.kn || I.eph || I.qx || I.mq || I.sl || I.ln || I.gd || I.nw) { const T0 = I.ta || I.lu || I.kn || I.mq || I.sl || I.ln || I.gd || I.nw; g.addColorStop(0, gc(T0 ? '00' : '10', 0)); g.addColorStop(.5, gc(T0 ? '00' : '30', 0)); if (T0) g.addColorStop(.68, gc('00', 0)); g.addColorStop(.8, gc(T0 ? 'c0' : 'b0', 0)); g.addColorStop(1, gc('00', 0)); } else { g.addColorStop(0, gc('b0', I.rb ? .12 : .69)); g.addColorStop(1, gc('00', 0)); }   // Stellarite's glow gathers at the edge of the block
+    if (I.st || I.ta || I.lu || I.kn || I.eph || I.qx || I.mq || I.sl || I.ln || I.gd || I.nw) { const T0 = I.ta || I.lu || I.kn || I.mq || I.sl || I.ln || I.gd || I.nw; g.addColorStop(0, gc(T0 ? '00' : '10', 0)); g.addColorStop(.5, gc(T0 ? '00' : '30', 0)); if (T0) g.addColorStop(.68, gc('00', 0)); g.addColorStop(.8, gc(I.nw === 'bg' ? '40' : T0 ? 'c0' : 'b0', 0)); g.addColorStop(1, gc('00', 0)); } else { g.addColorStop(0, gc('b0', I.rb ? .12 : .69)); g.addColorStop(1, gc('00', 0)); }   // Stellarite's glow gathers at the edge of the block
     ctx.fillStyle = g; ctx.fillRect(sx, sy, sz, sz);
     const sw = ((gt * .35 + hash(i, j, 3) * 2) % 1.8) - .3;
     if (sw >= 0 && sw <= 1) {
       const lg = ctx.createLinearGradient(sx, sy, sx + sz, sy + sz);
-      lg.addColorStop(Math.max(0, sw - .2), 'rgba(255,255,255,0)'); lg.addColorStop(sw, 'rgba(255,255,255,' + (I.blk ? .8 : .5) + ')'); lg.addColorStop(Math.min(1, sw + .2), 'rgba(255,255,255,0)');
+      lg.addColorStop(Math.max(0, sw - .2), 'rgba(255,255,255,0)'); lg.addColorStop(sw, 'rgba(255,255,255,' + (I.nw === 'bg' ? .16 : I.blk ? .8 : .5) + ')'); lg.addColorStop(Math.min(1, sw + .2), 'rgba(255,255,255,0)');
       ctx.fillStyle = lg; ctx.fillRect(sx, sy, sz, sz);
     }
     ctx.save(); if (I.st) { ctx.shadowColor = 'rgba(40,170,255,1)'; ctx.shadowBlur = sz * .05; } ctx.strokeStyle = I.bd || (I.st ? 'rgba(70,185,255,1)' : gc('99', I.rb ? .3 : .6)); ctx.lineWidth = Math.max(1, sz * (I.st ? .055 : .05)); ctx.strokeRect(sx + sz * .05, sy + sz * .05, sz * .9, sz * .9); ctx.restore();
@@ -3791,7 +3890,7 @@ function paintGem(I, i, j, sx, sy, sz, part) {   // part: 0 = everything, 1 = on
     else if (I.pearl) { fill = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r); fill.addColorStop(0, '#ffffff'); fill.addColorStop(.5, I.pearl === 'hot' ? '#ff9ccd' : I.pearl === 'pink' ? '#ffe3f0' : '#d9c6f5'); fill.addColorStop(1, I.pearl === 'hot' ? '#e8338a' : I.pearl === 'pink' ? '#f59cc6' : '#f7b3d6'); }
     else { fill = ctx.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r * 1.3); fill.addColorStop(0, I.lt); fill.addColorStop(.55, I.o); fill.addColorStop(1, I.dk); }
     ctx.save();
-    if (I.tier === 2) { ctx.shadowColor = I.rb ? 'hsl(' + hue.toFixed(0) + ',100%,70%)' : I.eg || I.glow; ctx.shadowBlur = sz * (I.sp ? .8 : I.st ? .8 : I.eg ? .5 : .35); }
+    if (I.tier === 2) { ctx.shadowColor = I.rb ? 'hsl(' + hue.toFixed(0) + ',100%,70%)' : I.eg || I.glow; ctx.shadowBlur = sz * (I.nw === 'bg' ? .09 : I.sp ? .8 : I.st ? .8 : I.eg ? .5 : .35); }
     ctx.fillStyle = fill; ctx.fill();
     ctx.restore();
     if (I.st) { ctx.save(); ctx.strokeStyle = '#ffd25a'; ctx.shadowColor = '#ffc228'; shapePath(I.s, cx, cy, r, hash(i, j, 31 + k) * 3);
@@ -4300,7 +4399,7 @@ function paintTile(t, i, j, sx, sy, sz, fine, part) {
   ctx.fillStyle = tier ? STONE_COLS[tier] : I.c; ctx.fillRect(sx, sy, sz, sz);
   if (!fine) { if (I.o) { ctx.fillStyle = I.far || I.o; ctx.fillRect(sx, sy, sz, sz); } else if (I.chest) { ctx.fillStyle = I.cc; ctx.fillRect(sx + sz * .15, sy + sz * .25, sz * .7, sz * .55); } return; }
   if (I.blk) { const bgd = ctx.createLinearGradient(sx, sy, sx + sz, sy + sz); bgd.addColorStop(0, I.blk[0]); bgd.addColorStop(1, I.blk[1]); ctx.fillStyle = bgd; ctx.fillRect(sx, sy, sz, sz); }   // the whole block is coloured
-  const clipB = I.bx === 'hauyne' || I.bx === 'rcrack' || I.bx === 'ammo' || I.bx === 'flame' || I.bx === 'wave' || I.bx === 'spang' || I.bx === 'dpearl' || I.bx === 'lily' || I.bx === 'stellar' || I.bx === 'hk' || I.bx === 'ta' || I.bx === 'dj' || I.bx === 'xi' || I.bx === 'ae' || I.bx === 'fm' || I.bx === 'lu' || I.bx === 'kn' || I.bx === 'ep' || I.bx === 'qx' || I.bx === 'mq' || I.bx === 'sl' || I.bx === 'ln' || I.bx === 'gd' || I.bx === 'tn' || I.bx === 'km' || I.bx === 'mn' || I.bx === 'sd'; if (clipB) { ctx.save(); ctx.beginPath(); ctx.rect(sx, sy, sz, sz); ctx.clip(); }   // cracks and their glow stay inside the block
+  const clipB = I.bx === 'hauyne' || I.bx === 'rcrack' || I.bx === 'ammo' || I.bx === 'flame' || I.bx === 'wave' || I.bx === 'spang' || I.bx === 'dpearl' || I.bx === 'lily' || I.bx === 'stellar' || I.bx === 'hk' || I.bx === 'ta' || I.bx === 'dj' || I.bx === 'xi' || I.bx === 'ae' || I.bx === 'fm' || I.bx === 'lu' || I.bx === 'kn' || I.bx === 'ep' || I.bx === 'qx' || I.bx === 'mq' || I.bx === 'sl' || I.bx === 'ln' || I.bx === 'gd' || I.bx === 'tn' || I.bx === 'km' || I.bx === 'mn' || I.bx === 'sd' || I.bx === 'bg'; if (clipB) { ctx.save(); ctx.beginPath(); ctx.rect(sx, sy, sz, sz); ctx.clip(); }   // cracks and their glow stay inside the block
   if (I.bx === 'streak') {   // a couple of white streaks across the whole block
     ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineCap = 'round';
     for (let k = 0; k < 3; k++) { ctx.lineWidth = Math.max(1, sz * (.035 + .02 * hash(i, j, 85 + k))); ctx.beginPath(); const y0 = (.1 + .8 * hash(i, j, 80 + k)) * sz, y1 = (.1 + .8 * hash(i, j, 83 + k)) * sz; ctx.moveTo(sx + sz * .05, sy + y0); ctx.quadraticCurveTo(sx + sz * (.35 + .3 * hash(i, j, 88 + k)), sy + (y0 + y1) / 2 + (hash(i, j, 91 + k) - .5) * sz * .5, sx + sz * .95, sy + y1); ctx.stroke(); }
@@ -4452,7 +4551,7 @@ function paintTile(t, i, j, sx, sy, sz, fine, part) {
     { const mx = sx + sz * (.38 + .24 * hash(i, j, 1670)), my = sy + sz * (.4 + .24 * hash(i, j, 1671)), R = sz * .23, bob = Math.sin(gt * 1.4 + hash(i, j, 1672) * 6) * sz * .02;   // a little Moonbow with its arrow nocked
       ctx.save(); ctx.translate(mx, my + bob); ctx.rotate(-.7); ctx.strokeStyle = 'rgba(200,228,255,.9)'; ctx.lineWidth = sz * .04; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, R, 1.9, 4.383); ctx.stroke();
       ctx.lineWidth = Math.max(.6, sz * .009); ctx.beginPath(); ctx.moveTo(Math.cos(1.9) * R, Math.sin(1.9) * R); ctx.lineTo(R * .25, 0); ctx.lineTo(Math.cos(4.383) * R, Math.sin(4.383) * R); ctx.stroke(); moonArrow(ctx, [R * .25, 0], [-R * 1.6, 0], Math.max(.6, sz * .014)); ctx.restore(); }
-  } else if (I.bx === 'tn' || I.bx === 'km' || I.bx === 'mn' || I.bx === 'sd') { nwBlock(I, i, j, sx, sy, sz);
+  } else if (I.bx === 'tn' || I.bx === 'km' || I.bx === 'mn' || I.bx === 'sd' || I.bx === 'bg') { nwBlock(I, i, j, sx, sy, sz);
   } else if (I.bx === 'gd') {   // Gordiane: a black-to-royal-red cape lining: swaying drape folds, a gold braid with buttons, gold-edged cracks and the occasional whip lash
     const b1 = ctx.createRadialGradient(sx + sz * .75, sy + sz * .8, 0, sx + sz * .75, sy + sz * .8, sz * .85); b1.addColorStop(0, 'rgba(0,0,0,0)'); b1.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = b1; ctx.fillRect(sx, sy, sz, sz);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -5001,8 +5100,8 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   spr:   { n: 'Springer', d: 'A plank on a spring. Hit its top face and a marble bounces off and gains +2 energy, once per marble. Any other hit is a plain plank.', usd: 480000, gp: 32000, ore: [6, 6] },
   upg:   { n: 'Upgrader', d: 'A tunnel. Each marble that passes through gets ×1.05 energy, once per marble.',      usd: 120000, gp: 8000, ore: [5, 5] },
   bst:   { n: 'Booster', d: 'A conveyor tunnel. Each Booster a marble rolls through gives it ×1.08 energy and nudges it the way the arrow points. A marble can be boosted by up to 5 different Boosters; any after that give no energy but still push it along.', usd: 192000, gp: 12800, ore: [7, 7] },
-  elz:   { n: 'Energizing Lazer', short: 'Energizing', d: 'A 1×1 emitter that fires a beam through the 3 squares in front of it. The beam can pass through other pieces. A marble crossing a beam for the first time gains +3 energy. A marble can be energized by up to 5 different Energizing Lazers.', usd: 1900000, gp: 125000, ore: [15, 4] },
-  rlz:   { n: 'Refining Lazer', short: 'Refining', d: 'Like the Energizing Lazer, but its beam multiplies a marble\'s energy by ×1.05 the first time the marble crosses it. A marble can be refined by up to 5 different Refining Lazers.', usd: 5400000, gp: 360000, ore: [16, 4] },
+  elz:   { n: 'Energizing Lazer', short: 'Energizing', d: 'A 1×1 emitter that fires a beam through the 3 squares in front of it. The beam can pass through other pieces. A marble crossing a beam for the first time gains +3 energy. A marble can be energized by up to 10 different Energizing Lazers.', usd: 1900000, gp: 125000, ore: [15, 4] },
+  rlz:   { n: 'Refining Lazer', short: 'Refining', d: 'Like the Energizing Lazer, but its beam multiplies a marble\'s energy by ×1.05 the first time the marble crosses it. A marble can be refined by up to 10 different Refining Lazers.', usd: 5400000, gp: 360000, ore: [16, 4] },
   big:   { n: 'THE BIG-RADER', short: 'BIG-RADER', d: 'A huge 3×3 factory machine with a straight 3-long tunnel through its middle row, like three Upgraders in a row. Each marble gets ×1.5 energy from a given BIG-RADER once (it flows through any further times). A marble can use any number of different BIG-RADERs.', usd: 7200000, gp: 480000, ore: [18, 5], ore2: [17, 5] },
   spin:  { n: 'Spinner-M', short: 'Spinner-M', d: 'A 2×2 plus-shaped blade that spins slowly (0.8 turns a second) inside a faint green circle, batting marbles around. The first time a marble enters its circle it gains +15 energy, once per marble per Spinner-M.', usd: 3600000, gp: 240000, ore: [20, 4] },
   cup:   { n: 'C-Upgrader', d: 'A 2×2 curved C tunnel. A marble that rolls round the bend and out the other arm gets ×1.3 energy, once per marble. Works whichever way it faces; it can be flipped as well as turned, which reverses the way its arrows run.', usd: 780000, gp: 52000, ore: [8, 5] },
@@ -5025,7 +5124,7 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   alz:   { n: 'Aleph-Z', short: 'Aleph-Z', d: 'A 4×4 black hole: nothing else fits inside its circle. Marbles that enter the circle are pulled towards the singularity in the middle, harder the closer they get. A marble that leaves the circle gains +1 energy for barely entering, rising exponentially to +100 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-Z, and at most 3 Aleph-Zs can pay a marble.', usd: 36000000, gp: 2160000, ore: [33, 4] },
   dev:   { n: 'Deviation', short: 'Deviation', d: 'A 3×3 pair of red-and-black set squares with a tunnel running purely diagonally from the top left corner to the bottom right (turn it to run top right to bottom left). The slanted mouth is hard to line a marble up with. A crimson Thread of Severed Fate is pinned across the middle of the tunnel: a marble that cuts it is sliced for ×4.333 energy. Once per marble per Deviation, and a marble can use only one Deviation.', usd: 190000000, gp: 11400000, ore: [48, 3] },
   al0:   { n: 'Aleph-0', short: 'Aleph-0', d: 'A 4×4 white hole: an Aleph-Z in the colours of Denia. Marbles inside its circle are pulled towards the singularity twice as hard as by an Aleph-Z. A marble that leaves the circle gains 5 times what an Aleph-Z would pay: +5 energy for barely entering, rising exponentially to +500 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-0. Aleph-Z, Aleph-0 and Aleph-1 together can pay a marble at most 3 times. Place an Aleph-0 over an Aleph-Z (or an Aleph-Z over an Aleph-0) to merge them into an Aleph-1.', usd: 260000000, gp: 15600000, ore: [49, 3] },
-  pdl:   { n: 'Parfum de Lily', short: 'Parfum de Lily', d: 'A 1×1 round perfume bottle with a small white lily and bow, in honour of Lily the perfumer, whose scents weave short, gentle dreams. It has no body, so it sits on top of any other piece (or on an empty square), and it never rotates: instead it cycles through four fragrances. Indulgent (lavender): marbles in its circular 3×3 range are drawn towards it, about as hard as an Aleph-0 pulls. Repulsive (cyan): pushes them away just as hard. Cleansing (pearl): strips Enflamed, Frozen and Anguished, but never Stellar or Perfumed. Sacrifice (rose): no range; the first marble to touch the bottle is Perfumed, and the bottle is spent for that run. Place as many bottles as you like, but only five can be on Sacrifice. A marble gets each bottle\'s range effect only once, and +38 energy from each bottle the first time it enters the range or touches it. No more than five.', usd:330000000, gp:19800000, ore:[50,3] },
+  pdl:   { n: 'Parfum de Lily', short: 'Parfum de Lily', d: 'A 1×1 round perfume bottle with a small white lily and bow, in honour of Lily the perfumer, whose scents weave short, gentle dreams. It has no body, so it sits on top of any other piece (or on an empty square), and it never rotates: instead it cycles through four fragrances. Indulgent (lavender): marbles in its circular 3×3 range are drawn towards it, about as hard as an Aleph-0 pulls. Repulsive (cyan): pushes them away just as hard. Cleansing (pearl): strips Enflamed, Frozen, Anguished, Small, Reposed and Judged, and ends Duality early (the richer marble survives), but never takes Stellar or Perfumed. Sacrifice (rose): no range; the first marble to touch the bottle is Perfumed, and the bottle is spent for that run. Place as many bottles as you like. A marble gets each bottle\'s range effect only once, and +38 energy from each bottle the first time it enters the range or touches it. Only five bottles can be on Sacrifice.', usd:330000000, gp:19800000, ore:[50,3] },
   rsp:   { n: 'Richter Springer', short: 'Richter Spr.', d: 'A flashy orange Springer that hits three times as hard. Hit its top face and a marble is hurled off at 3× the bounce and gains +10 energy, once per marble per Richter Springer. If the same marble hits it again it just gives a normal Springer bounce and +0 energy. A marble can use any number of different Richter Springers.', usd: 9600000, gp: 640000, ore: [36, 2] },
   pso:   { n: 'Portal-SO', short: 'Portal-SO', d: 'A deep blue arch with a swirling portal inside. A marble that rolls into one Portal-SO comes out of the other, keeping its speed, turned to leave through the other portal\'s mouth, like the Portal games. It gives no upgrade. Marbles can use it as often as they like. Only 2 Portal-SOs can be bought and placed.', usd: 14400000, gp: 960000, ore: [37, 3] },
   phk:   { n: 'Portal-HK', short: 'Portal-HK', d: 'Exactly a Portal-SO, but pink: a fourth pair of portals for a run (the two Portal-HKs link to each other, not to the other colours). It gives no upgrade. Only 2 Portal-HKs can be bought and placed.', usd: 36000000, gp: 2400000, ore: [52, 3] },
@@ -5047,6 +5146,11 @@ const PIECES = {   // usd is in cents. gp is Gem Power
   smz:   { n: 'S.M.A.L.Z.', short: 'S.M.A.L.Z.', d: 'The Special Marble Apparatus Lightening Zone: a 3×2 hourglass turned on its side, in Aerolite teal with a Femtonium-yellow portal. The portal on the left is almost two squares tall, but half a square in front of it belongs to the piece and stays empty, so you have to fire a marble across the gap (a Shotgun Upgrader will do). A marble that gets in is squeezed through for 0.3 s and shot out of the one-square nozzle on the right ×4.0 energy, 50% smaller and Small for 5 s; then it pops back to normal size. A marble can pass at most 3 different S.M.A.L.Z.s and never the same one twice (it is destroyed if it tries). A marble that is already Small is squeezed through normally, keeps its size, is upgraded ×4.0 and has 5 s added to the time it has left. It can be turned in all four directions.', usd: 3600000000, gp: 216000000, ore: [56, 4], ore2: [57, 4] }
 };
 for (const t in PIECES) { const P = PIECES[t]; P.ol = [P.ore, P.ore2].filter(Boolean); }   // the ores a piece costs
+// every description ends on how many different pieces of its kind one marble can use (keep in step with the counters in fStep)
+const PLIM = { chr: 1, dev: 1, cul: 1, gmb: 2, cnd: 2, syz: 2, hvg: 2, dvg: 2, sgn: 3, mbl: 3, azf: 3, chb: 3, ffl: 3, smz: 3, cmd: 4, swk: 4, bst: 5, elz: 10, rlz: 10 };
+const limTxt = (t, name) => '<span class="plim"><b><u>' + (/^(pso|psp|pcr|phk|pdj)$/.test(t) ? 'No limit: a marble can use these portals as often as it likes.' : /^al[z01]$/.test(t) ? 'Limit: a marble can be paid by at most 3 Aleph pieces (Aleph-Z, Aleph-0 and Aleph-1 together).' :
+  PLIM[t] ? 'Limit: a marble can use at most ' + PLIM[t] + ' different ' + name + ' piece' + (PLIM[t] > 1 ? 's' : '') + '.' : 'No limit: a marble can use any number of different ' + name + ' pieces.') + '</u></b></span>';
+for (const t in PIECES) PIECES[t].d += limTxt(t, PIECES[t].n);
 const zenMul = n => 4 - 4 / (Math.max(1, n) + 1);   // The Zenith's multiplier is 4 - 4/(x+1)
 const primeAt = n => { let p = 1; for (let k = 2; n > 0; k++) { let ok = true; for (let d = 2; d * d <= k; d++) if (k % d === 0) { ok = false; break; } if (ok) { p = k; n--; } } return p; };   // 1, 2, 3, 5, 7, 11, 13...
 const SCALES = { zen: primeAt, stl: n => Math.pow(2, n), idl: n => Math.pow(2, n) };   // pieces whose price grows with each one you own: money, Gem Power and ore alike
@@ -5072,7 +5176,7 @@ METAL.rampf = METAL.cramp = METAL.cramf = METAL.ramp;
 const PCOL = { cul: ['#a8f6ff', '#0f9f9a'], evc: ['#f1e9ff', '#a98ee8'], idl: ['#ff8fb8', '#c3103a'], swk: ['#2a1048', '#f6c945'], ag: ['#0b1650', '#c9d0e4'], smz: ['#2fe0b0', '#ffa31a'], axm: ['#fff0f8', '#0f2a3a'], crb: ['#ff8aa6', '#b0143c'], pdl: ['#e6d8ff', '#6a3fc0'], dev: ['#ff3b52', '#14030a'], al0: ['#ffd9ee', '#7fc8ff'], al1: ['#1a1030', '#c8a0ff'], cnd: ['#ffb066', '#c4431a'], ast: ['#2a7fd8', '#0b2b78'], sjd: ['#ff8fd0', '#7a2aa0'], syz: ['#ffc41a', '#0f1b52'], cmd: ['#d4102e', '#17141c'], stl: ['#0a1e6e', '#ffd25a'], gmb: ['#c4132e', '#f0c040'], zen: ['#1a1030', '#ff7ac8'], chr: ['#fff0a8', '#1c3a8a'], chb: ['#0f3a24', '#22e07a'], sta: ['#eaf5ff', '#8fb4e8'], dvg: ['#c4132e', '#3d0610'], hvg: ['#ffe3ee', '#d4527c'], rsp: ['#ff9a3c', '#b5540a'], pso: ['#2f55d6', '#14267c'], psp: ['#ff9a3c', '#a8500a'], pcr: ['#22c06a', '#0a5a30'], phk: ['#ffc8e6', '#e0509a'], pdj: ['#e0284c', '#6a0820'], dcb: ['#f4f7ff', '#8fa2d8'], alz: ['#1a1030', '#7a4ae8'], azf: ['#3d82c4', '#14307a'], mbl: ['#2fae68', '#0e4a2a'], cmb: ['#dffbff', '#2a9ac8'], sgn: ['#ffd33d', '#a86f00'], ffl: ['#ffe9f3', '#f2a3cd'], ramp: ['#cbb9ec', '#8f78c4'], cramp: ['#cbb9ec', '#8f78c4'], cramf: ['#c4b0ee', '#8f78c4'], bst: ['#f6a6e4', '#c23fa6'], elz: ['#ffe28a', '#d99a00'], big: ['#d9576c', '#7d0e1f'], spin: ['#8fdcc8', '#3f9a84'], rlz: ['#a6ecf2', '#1b9aae'], ifl: ['#6f8cf0', '#2c47b8'], rampf: ['#c4b0ee', '#8f78c4'], plat: ['#a9dcb8', '#6fb487'], spr: ['#a8cdf5', '#5f9ae0'], upg: ['#f7b4cc', '#dd7ea4'], cup: ['#c9b0f2', '#8c5fd0'], flt: ['#fff1f7', '#e58bbd'], in: ['#e3e7ef', '#8b93a6'], out: ['#e3e7ef', '#8b93a6'] };
 const PNAME = { cul: 'Cultivator', evc: 'Evanescence Casket', idl: "Idol's Reprise", swk: 'Shutterwalk', ag: "Aether's Gaze", smz: 'S.M.A.L.Z.', axm: 'Axium Fracture', crb: 'Crimson Bloom', in: 'Input', out: 'Processor', ramp: 'Ramp', rampf: 'Platform-Compatible Ramp', cramp: 'Curvy Ramp', cramf: 'Platform-Compatible Curvy Ramp', bst: 'Booster', ifl: 'Inverse Floater', elz: 'Energizing Lazer', big: 'THE BIG-RADER', stl: 'Stellarella', spin: 'Spinner-M', rlz: 'Refining Lazer', plat: 'Platform', spr: 'Springer', upg: 'Upgrader', cup: 'C-Upgrader', flt: 'Floater', ffl: 'Free-Floater', sgn: 'Shotgun Upgrader', mbl: 'Mar-Blender', cmb: 'Cambolizer', azf: 'Azurifier', dcb: 'Decibowl', chb: 'Chromobowl', chr: 'Chronostasis', gmb: "Gambler's Fallacy", zen: 'The Zenith', cnd: 'Cinderizer', ast: 'Astral Module', sjd: 'Star Judgement', syz: 'Syzygyst', cmd: 'Commander', dev: 'Deviation', al0: 'Aleph-0', al1: 'Aleph-1', alz: 'Aleph-Z', pdl: 'Parfum de Lily', hvg: "Heaven's Gate", sta: 'Stasis', dvg: "Devil's Gate", rsp: 'Richter Springer', pso: 'Portal-SO', psp: 'Portal-SP', pcr: 'Portal-CR', phk: 'Portal-HK', pdj: 'Portal-DJ' };
 // how many of each ore it costs to switch a rate on (rarer ore = fewer, but worth far more)
-const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2, 41: 2, 42: 2, 43: 2, 44: 2, 45: 2, 46: 2, 47: 2, 48: 2, 49: 2, 50: 2, 51: 2, 52: 2, 53: 2, 54: 2, 55: 2, 56: 2, 57: 2, 58: 2, 59: 2, 60: 2, 61: 2, 62: 2, 63: 2, 64: 2, 65: 2, 66: 2, 67: 2, 68: 2, 69: 2 };
+const FQ = { 4: 40, 5: 30, 6: 24, 7: 18, 8: 14, 10: 11, 11: 9, 12: 8, 13: 7, 14: 6, 15: 5, 16: 4, 17: 4, 18: 3, 20: 3, 21: 2, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 31: 2, 32: 2, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2, 40: 2, 41: 2, 42: 2, 43: 2, 44: 2, 45: 2, 46: 2, 47: 2, 48: 2, 49: 2, 50: 2, 51: 2, 52: 2, 53: 2, 54: 2, 55: 2, 56: 2, 57: 2, 58: 2, 59: 2, 60: 2, 61: 2, 62: 2, 63: 2, 64: 2, 65: 2, 66: 2, 67: 2, 68: 2, 69: 2, 70: 2 };
 // what each ore does for the marbles. k: start (+energy), gain (x per metre), conv (x at the Processor), upg (+Upgrader multiplier), speed (+% roll speed), size (bigger marbles + gain), marbles (+count)
 const PERK = {
   4:  { k: 'start',   v: 2,   n: 'Kindling' },  5:  { k: 'upg',    v: .02, n: 'Wired' },
@@ -5106,7 +5210,7 @@ const PERK = {
   60: { k: 'speed', v: .4, n: 'Pulsar' }, 61: { k: 'conv', v: 15, n: 'Resonance' }, 62: { k: 'start', v: 210, n: 'Flutter' },
   63: { k: 'gain', v: 1.35, n: 'Daybreak' }, 64: { k: 'speed', v: .55, n: 'Tidal' },
   65: { k: 'gord', v: 1, n: 'Command' },
-  66: { k: 'upg', v: .26, n: 'Abyssal' }, 67: { k: 'start', v: 270, n: 'Stormcharge' }, 68: { k: 'conv', v: 19, n: 'Deduction' }, 69: { k: 'gain', v: 2.2, n: 'Fortune' }
+  66: { k: 'upg', v: .26, n: 'Abyssal' }, 67: { k: 'start', v: 270, n: 'Stormcharge' }, 68: { k: 'conv', v: 19, n: 'Deduction' }, 69: { k: 'gain', v: 2.2, n: 'Fortune' }, 70: { k: 'conv', v: 24, n: 'Bullion' }
 };
 function perkTxt(id) {
   const P = PERK[id]; if (!P) return '';
@@ -5132,7 +5236,14 @@ function modsTxt(M) {
   return a.join(' · ');
 }
 const fmtGP = v => Math.floor(v).toLocaleString('en-US');
-const fmtR = v => (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString('en-US');
+const ABBR = [[1e63, 'Vg'], [1e60, 'Nd'], [1e57, 'Od'], [1e54, 'St'], [1e51, 'Sd'], [1e48, 'Qi'], [1e45, 'Qa'], [1e42, 'Td'], [1e39, 'Dd'], [1e36, 'Ud'], [1e33, 'Dc'], [1e30, 'Nn'], [1e27, 'Of'], [1e24, 'Sp'], [1e21, 'Sx'], [1e18, 'Qn'], [1e15, 'Qd'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M']];
+const fmtAb = v => {   // a million or more, shortened: 1.03M, 445.34Qd. null below that, so the caller keeps its own format
+  if (!(v >= 999995) || !isFinite(v)) return null;
+  if (v >= 1e66) return v.toExponential(2).replace('e+', '×10^');
+  const [k, u] = ABBR.find(a => v >= a[0] * .999995); return Math.round(v / k * 100) / 100 + u;
+};
+const fmtBig = v => fmtAb(v) || v;
+const fmtR = v => fmtAb(v) || (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString('en-US');
 function gpIcon(s) {
   const u = 'gpg' + (gpIcon.n = (gpIcon.n || 0) + 1);
   return ('<svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="' + s + '" height="' + s + '"><defs><linearGradient id="gpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe1f2"/><stop offset=".45" stop-color="#ff7cc6"/><stop offset="1" stop-color="#c2208a"/></linearGradient></defs>' +
@@ -5150,6 +5261,7 @@ const ALZ_R = 2, ALZ_RS = .22, ALZ_K = 3.2;
 const ALEPH = { alz: { K: ALZ_K, mul: 1, col: '#7a4ae8' }, al0: { K: ALZ_K * 2, mul: 5, col: '#ff6fb4' }, al1: { K: ALZ_K * 2.5, mul: 30, col: '#a56bff' } };   // pull and pay of Aleph-Z, Aleph-0 (twice the pull, five times the pay) and Aleph-1 (2.5 times the pull, thirty times the pay)
 const DEV_D = .55 * Math.SQRT2;   // the Deviation's tunnel is 1.1 wide: its walls sit this far (along an axis) off the diagonal
 const VPIECES = { al1: { n: 'Aleph-1', short: 'Aleph-1', d: 'A 4×4 binary of a black hole and a white hole, made by placing an Aleph-0 over an Aleph-Z. Marbles inside its circle are pulled towards the singularity 2.5 times as hard as by an Aleph-Z. A marble that leaves the circle gains 30 times what an Aleph-Z would pay: +30 energy for barely entering, rising exponentially to +3000 for just missing the singularity. A marble that touches it is destroyed. Once per marble per Aleph-1; Aleph-Z, Aleph-0 and Aleph-1 together can pay a marble at most 3 times. Take it off the board to get the Aleph-Z and the Aleph-0 back.' } };   // the Aleph-Z's zone radius and its singularity's radius
+VPIECES.al1.d += limTxt('al1');
 const AST = (() => {   // the Astral Module's tunnel: in through the top of the top-left square, round a bend, out of the right side of the bottom-right square (sloping down a touch, like the Chronostasis). Its mouths are exactly Upgrader-wide
   const dl = .1396, rho = 1, cx = 1.5, w = (.5 - BAR) * Math.cos(dl), y0 = 1.5 - rho * Math.cos(dl) - (2 - (cx - rho * Math.sin(dl))) * Math.tan(dl), N = 14;
   const wall = s => {   // the polyline of a wall s away from the middle of the tunnel (s > 0: the outside of the bend, s < 0: the inside)
@@ -6796,7 +6908,7 @@ function cmdStep(S, m, ts) {
   const C = m.cm, q = C.q, dt = SIMDT * ts, loop = CMD.s1 - CMD.s0;
   C.t += dt;
   if (C.wait > 0) { C.wait -= dt; m.vx = m.vy = 0; return; }   // the lash is drawn back
-  if (!C.shot) C.v = C.s < CMD.s0 ? C.v + (3.6 - C.v) * Math.min(1, dt * 8) : 3.6 + 9.4 * Math.pow(Math.min(1, (C.s - CMD.s0) / loop), 1.3);
+  if (!C.shot) C.v = C.s < CMD.s0 ? C.v + (6.2 - C.v) * Math.min(1, dt * 14) : 6.2 + 9.3 * Math.pow(Math.min(1, (C.s - CMD.s0) / loop), 1.3);
   const ps = C.s; C.s = Math.min(CMD.L, C.s + C.v * dt);
   if (!C.quiet && ps < CMD.s0 && C.s >= CMD.s0 && !S.quiet) sfx.cmdWind();
   if (!S.quiet && C.s > CMD.s0 && C.s < CMD.s1) { const n = ((C.s - CMD.s0) / loop * 4) | 0; if (n !== C.n) { C.n = n; sfx.cmdLap(n); } }
@@ -7989,15 +8101,15 @@ function fCollide(m, poly) {
   if (vn < 0 && tok && nx * poly.fx + ny * poly.fy > .7) {   // first time on a Springer's top face: boing, +2 energy (a Richter Springer's first hit is 3x as hard and gives +10)
     m.used.add(tok); const strong = rich && tok === poly.sp, out = Math.max(-vn, 3.4) * (strong ? 3 : 1), en0 = strong ? 10 : rich ? 0 : 2;
     m.vx += (out - vn) * nx; m.vy += (out - vn) * ny; const en = fCur ? addE(m, en0, fCur) : (m.e += en0, en0); if (strong) { m.sgv = out; m.sgt = .6; }
-    if (fCur) { if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + en, t: 0, c: strong ? '#e07a10' : '#4f8fe0', big: strong }); if (!fCur.quiet) { sfx.fspring(); if (strong) { fCur.flashes.push({ x: m.x, y: m.y, t: 0, k: 'rs', d: .45 }); sfx.fbump(8); } } }
+    if (fCur) { if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + fmtBig(en), t: 0, c: strong ? '#e07a10' : '#4f8fe0', big: strong }); if (!fCur.quiet) { sfx.fspring(); if (strong) { fCur.flashes.push({ x: m.x, y: m.y, t: 0, k: 'rs', d: .45 }); sfx.fbump(8); } } }
     return -vn;
   }
   if (vn < 0 && poly.ir && fCur && m.irq === poly.ir.q) {   // Idol's Reprise: a bouncer of the band. Always kicks the marble back out; the first hit on each is worth +50
     const q = poly.ir.q, i = poly.ir.i, bf = i === 0 || i === 4 ? 1.5 : 1.3, out = (Math.max(-vn * .55, 1.7) + .3) * bf; m.vx += (out - vn) * nx; m.vy += (out - vn) * ny;   // the two top cymbals bounce 50% harder, the rest 30%
     m.vx = (i < 4 ? 1 : -1) * Math.min(5 * bf, Math.max(Math.abs(m.vx), 2.4 * bf)); if (m.vy < 0) m.vy *= .2;   // always kicked across to the other side of the stage, never back out over the top
     const st = m.cs.get(q) | 0, bit = 1 << i, h = fCur.irh.get(q); if (h) h[i] = fCur.t; { const rr = fCur.irr.get(q); if (rr) { rr.push([fCur.t, 0]); if (rr.length > 14) rr.shift(); } }
-    if (!(st & bit)) { m.cs.set(q, st | bit); const en = addE(m, 127 * fCur.M.idol, fCur); if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + en, t: 0, c: '#e8185a' }); }
-    else { const en = addE(m, 5 * fCur.M.idol, fCur); if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + en, t: 0, c: '#e8185a' }); }   // every bounce after the first on the same band piece is still worth +5
+    if (!(st & bit)) { m.cs.set(q, st | bit); const en = addE(m, 127 * fCur.M.idol, fCur); if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + fmtBig(en), t: 0, c: '#e8185a' }); }
+    else { const en = addE(m, 5 * fCur.M.idol, fCur); if (en) fCur.pops.push({ x: m.x, y: m.y - .3, txt: '+' + fmtBig(en), t: 0, c: '#e8185a' }); }   // every bounce after the first on the same band piece is still worth +5
     if (!fCur.quiet) { fCur.flashes.push({ x: q.x + IDL_PTS[i][0] + nx * -IDL_R, y: q.y + IDL_PTS[i][1] + ny * -IDL_R, t: 0, k: 'irn', d: .5, sd: i < 4 ? 1 : -1 }); sfx.irHit(i); }
     return -vn;
   }
@@ -8034,7 +8146,7 @@ function axResolve(S, P) {   // Duality ends: the marble with more energy surviv
 }
 function reposedCross(S, a, b) {   // a Reposed marble crosses another marble: 5% it is destroyed, 95% it gains energy (+350 if both are Reposed, +250 if only one is)
   const both = a.rp && b.rp, gain = both ? 350 : 250, who = both ? [a, b] : [a.rp ? a : b];
-  for (const m of who) { if (Math.random() < .05) { S.pops.push({ x: m.x, y: m.y - .5, txt: 'shattered!', t: 0, c: '#b0143c', big: 1 }); killMarble(S, m, 'rbx'); if (!S.quiet) sfx.rbx(); } else { judgeLift(m, S); m.e += angHalf(m, gain, S, '+'); S.pops.push({ x: m.x, y: m.y - .4, txt: '+' + gain, t: 0, c: '#e0284c', big: both }); } }
+  for (const m of who) { if (Math.random() < .05) { S.pops.push({ x: m.x, y: m.y - .5, txt: 'shattered!', t: 0, c: '#b0143c', big: 1 }); killMarble(S, m, 'rbx'); if (!S.quiet) sfx.rbx(); } else { judgeLift(m, S); m.e += angHalf(m, gain, S, '+'); S.pops.push({ x: m.x, y: m.y - .4, txt: '+' + fmtBig(gain), t: 0, c: '#e0284c', big: both }); } }
   if (!S.quiet) { S.flashes.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, t: 0, k: both ? 'rbd' : 'rbf', d: both ? .75 : .42 }); if (both) sfx.rbd(); else sfx.rbf(); }
 }
 const stellarUse = (m, S) => {   // Stellar: the next upgrade a marble gets is worth (stacks + 1) times as much; Perfumed adds 3.8 for each stack. All of it is used up
@@ -8139,8 +8251,12 @@ function fStep(S) {
       if (d2 >= PDL_R * PDL_R) { if (st > 0) m.pf.set(q, -1); continue; }   // left the range: this bottle is done with it
       if (st === -1) continue;
       if (st === undefined) { m.pf.set(q, S.t); judgeLift(m, S); m.e += angHalf(m, 38, S, '+'); S.pops.push({ x: m.x, y: m.y - .3, txt: '+38', t: 0, c: '#c0398a' }); } else if (md !== 2 && S.t - st > 2.2) { m.pf.set(q, -1); continue; }   // a marble held in the haze for over two seconds is let go, so it can never be trapped
-      if (md === 2) {   // Cleansing: strips Enflamed, Frozen and Anguished; never Stellar or Perfumed
+      if (md === 2) {   // Cleansing: strips Enflamed, Frozen, Anguished, Small, Duality, Reposed and Judged; never Stellar or Perfumed
         let ch = 0; if (m.fe) { m.fe = 0; m.fp = 0; ch = 1; } if (m.fr > 0) { m.fr = 0; ch = 1; } if (m.ang > 0) { m.ang = 0; ch = 1; }
+        if (m.sm && S.t - m.sm < (m.smd || 5)) { m.sm = S.t - (m.smd || 5) - 1; ch = 1; }   // Small: run out its timer, so it pops back to size next step
+        if (m.rp) { m.rp = 0; ch = 1; }
+        if (m.jg) { m.jg = 0; ch = 1; }
+        if (m.du && !m.du.res) { const o = m.du.L === m ? m.du.R : m.du.L; if (o.st === 'live') { axResolve(S, m.du); ch = 1; } }   // Duality ends early: the richer marble survives
         if (ch) { S.pops.push({ x: m.x, y: m.y - .45, txt: 'cleansed', t: 0, c: '#7f93d6' }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'pdc', d: .6 }); sfx.clean(); } }
       } else if (d2 > 1e-9) { const d = Math.sqrt(d2), a = PDL_K / (d2 + .05) * (md === 1 ? -1 : 1); m.vx += ax / d * a * SIMDT; m.vy += ay / d * a * SIMDT; }
     }
@@ -8297,12 +8413,12 @@ function fStep(S) {
       const st = m.cs.get(q) | 0;
       if (!(st & 256) && Math.abs(m.x - q.x - 2) < .55 && m.y >= q.y + 2.62 && m.y <= q.y + 3.2) {
         m.cs.set(q, st | 256); const en = addE(m, 2000 * S.M.idol, S); S.irf.set(q, S.t); { const rr = S.irr.get(q); if (rr) rr.push([S.t, 1]); }
-        if (en) S.pops.push({ x: m.x, y: m.y - .4, txt: '+' + en, t: 0, c: '#e8185a', big: 1 });
+        if (en) S.pops.push({ x: m.x, y: m.y - .4, txt: '+' + fmtBig(en), t: 0, c: '#e8185a', big: 1 });
         if (!S.quiet) { S.flashes.push({ x: q.x + 2, y: q.y + 2.62, t: 0, k: 'irm', d: 2.0 }); sfx.irMic(); }
       }
       if (!(st & 512) && Math.hypot(m.x - q.x - 2, m.y - q.y - 1.0) < .4) {   // the middle heart of the stage screen: +127, once per marble
         m.cs.set(q, (m.cs.get(q) | 0) | 512); const en = addE(m, 127 * S.M.idol, S);
-        if (en) S.pops.push({ x: m.x, y: m.y - .3, txt: '+' + en, t: 0, c: '#e8185a' });
+        if (en) S.pops.push({ x: m.x, y: m.y - .3, txt: '+' + fmtBig(en), t: 0, c: '#e8185a' });
         if (!S.quiet) { S.flashes.push({ x: q.x + 2, y: q.y + 1.0, t: 0, k: 'irk', d: .9 }); sfx.irHeart(); }
       }
       if (m.y > q.y + 3) { m.used.add(q); m.irq = null; }   // through the stage: the next Idol's Reprise can take it
@@ -8350,7 +8466,7 @@ function fStep(S) {
         n = Math.imul(n ^ n >>> 15, 2246822507); n = Math.imul(n ^ n >>> 13, 3266489909); n = (n ^ n >>> 16) >>> 0;
         const g = Math.floor(n / 4294967296 * 201) - 50;   // every whole number from -50 to 150 is equally likely
         m.used.add(q); m.gf++; if (g > 0) addE(m, g, S); else { judgeLift(m, S); m.e = Math.max(0, m.e + g); }
-        S.pops.push({ x: m.x, y: m.y - .3, txt: (g > 0 ? '+' : '') + g, t: 0, c: g > 0 ? '#1f9a58' : g < 0 ? '#c4132e' : '#8a8a8a', big: 1 });
+        S.pops.push({ x: m.x, y: m.y - .3, txt: (g > 0 ? '+' : '') + fmtBig(g), t: 0, c: g > 0 ? '#1f9a58' : g < 0 ? '#c4132e' : '#8a8a8a', big: 1 });
         if (!S.quiet) { S.flashes.push({ x: q.x + 1.5, y: q.y + 2.8, t: 0, k: 'gm', d: .5 }); sfx.fup(); }
       }
     }
@@ -8453,12 +8569,12 @@ function fStep(S) {
       if ((m.az | 0) >= 3 || m.used.has(q)) continue;
       if (Math.hypot(m.x - q.x - 1, m.y - q.y - 1) < .3) { const am = (q.ev ? 4 : 2) + (M.upg - 1.05); m.az = (m.az | 0) + 1; m.used.add(q); mulE(m, am, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '×' + am.toFixed(2), t: 0, c: '#1e5fe0' }); if (!S.quiet) { S.flashes.push({ x: q.x + 1, y: q.y + 1, t: 0 }); sfx.fup(); } }
     }
-    for (const q of S.lzs) {   // a beam reaches 3 squares out from its emitter, through anything in the way. each marble is changed once per emitter, by at most 5 of each kind
+    for (const q of S.lzs) {   // a beam reaches 3 squares out from its emitter, through anything in the way. each marble is changed once per emitter, by at most 10 of each kind
       const d = BELT[q.r & 3], dx = m.x - q.x - .5, dy = m.y - q.y - .5, al = dx * d[0] + dy * d[1], pp = Math.abs(-dx * d[1] + dy * d[0]);
       if (m.fr > 0 && al > .45 && al < 3.5 && pp < .3) { m.fr = 0; S.pops.push({ x: m.x, y: m.y - .3, txt: 'melted', t: 0, c: '#e0802a' }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'ml', d: .4 }); sfx.fup(); } }
       if (q.t === 'rlz' && m.fe && al > .45 && al < 3.5 && pp < .3) { m.fe = 0; m.fp = 0; S.pops.push({ x: m.x, y: m.y - .3, txt: 'extinguished', t: 0, c: '#d9702a' }); if (!S.quiet) { S.flashes.push({ x: m.x, y: m.y, t: 0, k: 'ml', d: .4 }); sfx.fup(); } }
       if (al > .45 && al < 3.5 && pp < .3 && !m.used.has(q)) {
-        const k = q.t === 'elz' ? 'ze' : 'zr'; m[k] = m[k] | 0; if (m[k] >= 5) continue;
+        const k = q.t === 'elz' ? 'ze' : 'zr'; m[k] = m[k] | 0; if (m[k] >= 10) continue;
         m.used.add(q); m[k]++;
         if (q.t === 'elz') { addE(m, 3, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '+3', t: 0, c: '#d99a00' }); } else { mulE(m, 1.05, S); S.pops.push({ x: m.x, y: m.y - .3, txt: '×1.05', t: 0, c: '#1b9aae' }); }
         if (!S.quiet) sfx.fup();
@@ -8557,12 +8673,8 @@ function energyFor(y) {
 }
 function fmtEn(v) {
   if (!isFinite(v)) return 'out of reach';
-  if (v >= 1e66) return v.toExponential(3).replace('e+', ' × 10^');
-  if (v >= 1e15) { const K = [[1e63, 'Vg'], [1e60, 'Nd'], [1e57, 'Od'], [1e54, 'St'], [1e51, 'Sd'], [1e48, 'Qi'], [1e45, 'Qa'], [1e42, 'Td'], [1e39, 'Dd'], [1e36, 'Ud'], [1e33, 'Dc'], [1e30, 'Nn'], [1e27, 'Of'], [1e24, 'Sp'], [1e21, 'Sx'], [1e18, 'Qn'], [1e15, 'Qd']]; for (const [k, u] of K) if (v >= k) return (Math.round(v / k * 100) / 100).toString() + ' ' + u; }
   if (v < 100) return (Math.round(v * 100) / 100).toLocaleString('en-US');
-  const full = Math.ceil(v).toLocaleString('en-US'), U = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M']];
-  for (const [k, u] of U) if (v >= k) return full + ' (≈ ' + (v / k).toFixed(2).replace(/\.?0+$/, '') + ' ' + u + ')';
-  return full;
+  return fmtAb(v) || Math.ceil(v).toLocaleString('en-US');
 }
 function openEstimator() {
   if (document.getElementById('fest')) return;
@@ -8814,7 +8926,7 @@ function evInfo(t, M) {
 function pieceInfo(t, ev) {
   const M = fMods(fOre), P = PIECES[t] || VPIECES[t], I = PINFO[t];
   if (ev && EVA[t]) { const B = pieceInfo(t, false); return { n: B.n + ' (Evanescent)', d: B.d + ' An Evanescence Casket has sunk into it: the 12 outer squares of its 4×4 are free for any other piece, even an Upgrader with a Parfum de Lily on top. Only the centre 2×2 stays blocked.', e: B.e, up: B.up }; }
-  if (ev && EVT[t]) { const E = evInfo(t, M); return { n: P.n + ' (Evanescent)', d: E.d, e: E.e, up: true }; }
+  if (ev && EVT[t]) { const E = evInfo(t, M); return { n: P.n + ' (Evanescent)', d: E.d + limTxt(t, P.n), e: E.e, up: true }; }
   const eff = { ramp: 'No upgrade: it only guides the marble.', rampf: 'No upgrade: it only guides the marble.', cramp: 'No upgrade: it only guides the marble.', cramf: 'No upgrade: it only guides the marble.', plat: 'No upgrade: it only guides the marble.',
     cul: 'Upgrade: ×5.0 energy to a marble that falls through the tunnel, plus ×0.5 for every string (of the 7) that had its glowing highlight right under the marble as it crossed: 2 strings in the right place is ×6.0, all 7 is ×8.5. Once per marble per Cultivator, and a marble can use at most one Cultivator.',
     spr: 'Upgrade: +2 energy when a marble first lands on its top face, once per marble.',
@@ -8825,8 +8937,8 @@ function pieceInfo(t, ev) {
     big: 'Upgrade: ×' + (1.5 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that rolls through the tunnel, once per marble per BIG-RADER. Any number of different BIG-RADERs can upgrade a marble.',
     spin: 'Upgrade: +15 energy the first time a marble enters its circle, once per marble per Spinner-M. The spinning blades also knock marbles about.',
     cup: 'Upgrade: ×' + (1.3 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that rolls through the whole curve, once per marble.',
-    elz: 'Upgrade: +3 energy to a marble the first time it crosses this beam (3 squares long, passes through pieces). A marble can gain this from at most 5 Energizing Lazers.',
-    rlz: 'Upgrade: ×1.05 energy to a marble the first time it crosses this beam (3 squares long, passes through pieces). A marble can gain this from at most 5 Refining Lazers.',
+    elz: 'Upgrade: +3 energy to a marble the first time it crosses this beam (3 squares long, passes through pieces). A marble can gain this from at most 10 Energizing Lazers.',
+    rlz: 'Upgrade: ×1.05 energy to a marble the first time it crosses this beam (3 squares long, passes through pieces). A marble can gain this from at most 10 Refining Lazers.',
     flt: 'Upgrade: +5 energy and 3 s of floating when a marble touches its centre, once per marble per Floater.',
     ffl: 'Upgrade: +10 energy and 3 s of floating the moment a marble rolls into its square, once per marble per Free-Floater (up to 3 different Free-Floaters per marble). Only works on a marble that is back under normal gravity.',
     mbl: 'Upgrade: ×' + (2.1 + (M.upg - 1.05)).toFixed(2) + ' energy to a marble that is carried through the bowl and out of the chute, once per marble per Mar-Blender. A marble can be upgraded by at most 3 different Mar-Blenders.',
@@ -8851,7 +8963,7 @@ function pieceInfo(t, ev) {
     ast: 'Upgrade: a marble that crosses the star-gate halfway round the bend gains one Stellar stack. The next upgrade it gets from any piece, whether it adds energy or multiplies it, is worth twice as much (three times with 2 stacks, and so on), and uses the stacks up: one stack and a BIG-RADER turn ×1.50 into ×3.00. It gives no energy itself, but the star-gate gives the marble a slight speed boost. Once per marble per Astral Module, with no limit on how many different modules or stacks.',
     zen: 'Upgrade: a marble that crosses the beam (1 wide, 4 squares past the piece) is multiplied by 4 - 4/(x+1), where x is how many Zeniths you own: ×2.00 with one, ×2.67 with two, ×3.00 with three, closing in on ×4. Once per marble per Zenith, and a marble can use any number of different Zeniths. The beam melts Frozen marbles. Rotate it to aim the beam.',
     dcb: 'Upgrade: +45 energy to a marble that drops in from the top of the bowl and falls out through the hole at the bottom, once per marble per Decibowl. A marble can use any number of different Decibowls. It only turns upright or upside down.',
-    pdl: 'Perfume: no body, sits over any piece. Indulgent pulls (as hard as an Aleph-0), Repulsive pushes, Cleansing removes Enflamed, Frozen and Anguished (not Stellar or Perfumed), Sacrifice gives the first marble to touch it Perfumed (the next upgrade is worth 3.8 times, stacking with Stellar). Every marble that passes through an aroma range, or touches the Sacrifice bottle, also gets a plain +38 energy (Stellar and Perfumed stacks are not used up by it, and the same bottle never pays a marble twice). Each range works once per marble. Any number of bottles, but only five on Sacrifice.',
+    pdl: 'Perfume: no body, sits over any piece. Indulgent pulls (as hard as an Aleph-0), Repulsive pushes, Cleansing removes Enflamed, Frozen, Anguished, Small, Reposed and Judged and ends Duality early (not Stellar, Perfumed or speed boosts), Sacrifice gives the first marble to touch it Perfumed (the next upgrade is worth 3.8 times, stacking with Stellar). Every marble that passes through an aroma range, or touches the Sacrifice bottle, also gets a plain +38 energy (Stellar and Perfumed stacks are not used up by it, and the same bottle never pays a marble twice). Each range works once per marble. Any number of bottles, but only five on Sacrifice.',
     dev: 'Upgrade: ×4.333 energy to a marble that cuts the thread across the middle of the diagonal tunnel, with a red slash. Once per marble per Deviation, and a marble can only use one Deviation. The slanted mouths make it hard to line up.',
     al0: 'Upgrade: pulls marbles inside its circle towards the singularity twice as hard as an Aleph-Z. A marble that leaves the circle gains +5 energy for barely entering, growing exponentially to +500 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-0. A marble can be paid by at most 3 Aleph-Zs, Aleph-0s and Aleph-1s in all. Placed over an Aleph-Z (or the other way round) it merges into an Aleph-1.',
     al1: 'Upgrade: pulls marbles 2.5 times as hard as an Aleph-Z. A marble that leaves the circle gains +30 energy for barely entering, growing exponentially to +3000 for just missing the singularity. A marble that touches the singularity is destroyed. Once per marble per Aleph-1. A marble can be paid by at most 3 Aleph-Zs, Aleph-0s and Aleph-1s in all. Remove it to get the Aleph-Z and the Aleph-0 back.',
@@ -8996,7 +9108,7 @@ function simpleMarble(c, S, m, x, y, r, s) {   // Medium: a tint and countdown r
     c.lineWidth = Math.max(1.5, r * .22);
     for (let i = 0, n = lo ? 1 : Math.min(2, st.length); i < n; i++) { c.strokeStyle = st[i][0]; c.beginPath(); c.arc(x, y, r * (1.45 + .4 * i), -1.57, -1.57 + 6.283 * Math.max(0, Math.min(1, st[i][1]))); c.stroke(); }
   }
-  if (s >= 16) { c.fillStyle = uiNight ? '#ece7f8' : '#5b5470'; c.font = '800 ' + Math.round(s * .3) + 'px Nunito, sans-serif'; c.textAlign = 'center'; if (m.gl) glitchLabel(c, x, y - r - 4, S, m, s, uiNight); else c.fillText(Math.floor(m.e), x, y - r - 4); }
+  if (s >= 16) { c.fillStyle = uiNight ? '#ece7f8' : '#5b5470'; c.font = '800 ' + Math.round(s * .3) + 'px Nunito, sans-serif'; c.textAlign = 'center'; if (m.gl) glitchLabel(c, x, y - r - 4, S, m, s, uiNight); else c.fillText(fmtBig(Math.floor(m.e)), x, y - r - 4); }
 }
 const MEDA = { in: 1, out: 1, bst: 1, upg: 1, cup: 1 };   // Medium animations: only the arrow pieces (and the lazer pulses) keep moving
 const FNOFX = {}; for (const k of ['agf', 'smf', 'swf', 'irh', 'irf', 'irr', 'ign', 'stl', 'ast', 'sjd', 'syz', 'cmd', 'ax', 'cuf', 'dsl']) FNOFX[k] = new Map(); FNOFX.chr = null;
@@ -9147,7 +9259,7 @@ function fDraw(c, s, V) {
       if (m.boost > 0) { c.strokeStyle = '#d4102e'; c.lineWidth = Math.max(2, r * .22); c.beginPath(); c.arc(x, y, r * 1.62, -1.57, -1.57 + 6.283 * m.boost / 4); c.stroke(); }
       if (m.fl > 0) { c.strokeStyle = '#ff8fcb'; c.lineWidth = Math.max(2, r * .25); c.beginPath(); c.arc(x, y, r * 1.35, -1.57, -1.57 + 6.283 * m.fl / 3); c.stroke(); }
       c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = Math.max(1.5, r * .22); c.beginPath(); c.arc(x, y, r * .62, 3.6, 4.7); c.stroke();
-      if (s >= 16) { c.fillStyle = uiNight ? '#ece7f8' : '#5b5470'; c.font = '800 ' + Math.round(s * .3) + 'px Nunito, sans-serif'; c.textAlign = 'center'; if (m.gl) glitchLabel(c, x, y - r - 4, S, m, s, uiNight); else c.fillText(Math.floor(m.e), x, y - r - 4); }
+      if (s >= 16) { c.fillStyle = uiNight ? '#ece7f8' : '#5b5470'; c.font = '800 ' + Math.round(s * .3) + 'px Nunito, sans-serif'; c.textAlign = 'center'; if (m.gl) glitchLabel(c, x, y - r - 4, S, m, s, uiNight); else c.fillText(fmtBig(Math.floor(m.e)), x, y - r - 4); }
     }
     for (const q of S.dvgs) drawDvgSpears(c, q, S, s);
     for (let i = S.flashes.length - 1; i >= 0; i--) {   // the Azurify flash: a bloom, a ring and a four-point star
